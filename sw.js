@@ -1,4 +1,4 @@
-const CACHE = "hoc-anh-vui-v3";
+const CACHE = "hoc-anh-vui-v4";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/data-kids.js", "js/data-adult.js", "js/util.js", "js/practice.js", "js/app.js",
@@ -6,21 +6,25 @@ const FILES = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: "reload" để lấy bản mới nhất từ máy chủ, bỏ qua bộ nhớ đệm HTTP
+  e.waitUntil(caches.open(CACHE)
+    .then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-// Ưu tiên mạng để luôn có bản mới, mất mạng thì dùng bản đã lưu
+// Dùng ngay bản đã lưu cho nhanh, đồng thời cập nhật ngầm cho lần mở sau
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(
-    fetch(e.request).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(e.request, copy));
+  e.respondWith(caches.open(CACHE).then(async (cache) => {
+    const cached = await cache.match(e.request, { ignoreSearch: true });
+    const update = fetch(e.request).then((res) => {
+      if (res.ok) cache.put(e.request, res.clone());
       return res;
-    }).catch(() => caches.match(e.request).then((r) => r || caches.match("index.html")))
-  );
+    }).catch(() => cached || cache.match("index.html"));
+    return cached || update;
+  }));
 });
