@@ -6,6 +6,7 @@
 - 5 cấp độ: Bé lớp 1, Bé lớp 3, A1, A2, B1 – mỗi cấp có nhiều chủ đề.
 - Thẻ từ vựng lặp lại ngắt quãng (Leitner), trắc nghiệm hỗn hợp (nghĩa, từ, nghe, điền từ, gõ từ), luyện nghe.
 - Luyện nói với micro (Web Speech API, chấm điểm phát âm; nên dùng Chrome/Edge) và hội thoại mẫu chọn vai A/B.
+- Nhiều người học trên cùng một thiết bị (ví dụ Cún, Tý): mỗi người có tiến độ riêng, không cần mật khẩu. Dữ liệu lưu trong trình duyệt, không đồng bộ giữa các thiết bị (dùng Sao lưu/Khôi phục để chuyển).
 - Sao, XP, chuỗi ngày, mục tiêu hằng ngày, huy hiệu, biểu đồ 14 ngày; sao lưu/khôi phục tiến độ.
 - PWA: cài lên màn hình chính, dùng offline.
 
