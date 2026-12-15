@@ -4,7 +4,7 @@ const { h, say, shuffle } = EN;
 
 EN.pool = () => EN.words(EN.S.level, EN.S.topic);
 const kidsMode = () => EN.levelById(EN.S.level).kids;
-const back = () => h("a", { class: "back", href: "#/home" }, "← Trang chủ");
+const back = () => h("a", { class: "back", href: "#/english" }, "← Tiếng Anh");
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const wordRe = (w) => new RegExp("\\b" + esc(w) + "\\b", "i");
 const emptyState = (root, title, text, extra) =>

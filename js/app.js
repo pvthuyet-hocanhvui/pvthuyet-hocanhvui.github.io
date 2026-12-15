@@ -2,22 +2,14 @@
 (function () {
 const { h } = EN;
 
-/* ================= Trang chủ ================= */
-EN.routes.home = (root) => {
+/* ================= Tiếng Anh (chủ đề + các kiểu luyện tập) ================= */
+EN.routes.english = (root) => {
   const S = EN.S, lv = EN.levelById(S.level), pool = EN.pool();
-  const today = EN.todayCount(), goal = S.set.goal;
-  const rerender = () => { root.textContent = ""; EN.routes.home(root); document.body.classList.toggle("kids", EN.levelById(S.level).kids); };
+  const rerender = () => { root.textContent = ""; EN.routes.english(root); };
 
-  root.append(h("section", { class: "card hero" },
-    h("h1", {}, `Xin chào ${EN.profile().name}! ${EN.profile().avatar}`),
-    h("p", {}, S.streak > 0 ? `🔥 Bạn đã học liên tiếp ${S.streak} ngày. Giữ vững nhé!` : "Bắt đầu một bài ngắn để tạo chuỗi ngày học đầu tiên."),
-    h("div", { class: "muted" }, `Mục tiêu hôm nay: ${Math.min(today, goal)}/${goal} lượt luyện${today >= goal ? " ✅" : ""}`),
-    EN.progressBar(today, goal)));
-
-  root.append(h("h3", {}, "Chọn cấp độ"),
-    h("div", { class: "chips" }, EN.levels.map((l) =>
-      h("button", { class: "pill", type: "button", "aria-pressed": String(l.id === S.level), title: l.desc,
-        onclick: () => { S.level = l.id; S.topic = "all"; EN.save(); rerender(); } }, `${l.icon} ${l.name}`))));
+  root.append(h("a", { class: "back", href: "#/home" }, "← Trang chủ"),
+    h("section", { class: "banner s-en" }, h("div", { class: "bicon" }, "🗣️"),
+      h("div", {}, h("h1", {}, `Tiếng Anh – ${lv.name}`), h("p", {}, lv.desc || "Từ vựng, nghe, nói, hội thoại"))));
 
   root.append(h("h3", {}, "Chủ đề"),
     h("div", { class: "chips" },
@@ -39,6 +31,44 @@ EN.routes.home = (root) => {
       h("a", { class: "tile", href }, h("div", { class: "emoji" }, icon), h("b", {}, title), h("small", {}, sub)))));
 };
 
+/* ================= Trang chủ ================= */
+EN.routes.home = (root) => {
+  const S = EN.S, p = EN.profile(), g = EN.gradeNo(), lv = EN.levelById(S.level);
+  const today = EN.todayCount(), goal = S.set.goal;
+  const pick = (id) => { S.level = id; S.topic = "all"; EN.save(); document.body.classList.toggle("kids", EN.levelById(id).kids); root.textContent = ""; EN.routes.home(root); };
+
+  root.append(h("section", { class: "hero" },
+    h("div", { class: "hello" }, h("div", { class: "avatar" }, p.avatar),
+      h("div", {}, h("h1", {}, `Xin chào ${p.name}!`),
+        h("p", {}, S.streak > 0 ? `🔥 Em đã học liên tiếp ${S.streak} ngày. Giữ vững nhé!` : "Bắt đầu một bài ngắn để có chuỗi ngày học đầu tiên."))),
+    h("div", { class: "goal" }, h("span", {}, `Mục tiêu hôm nay: ${Math.min(today, goal)}/${goal} lượt luyện${today >= goal ? " ✅" : ""}`), EN.progressBar(today, goal))));
+
+  root.append(h("h3", {}, "Em học lớp mấy?"),
+    h("div", { class: "grades" }, [1, 2, 3, 4, 5].map((n) =>
+      h("button", { class: "gbtn", type: "button", "aria-pressed": String(g === n), "aria-label": `Lớp ${n}`, onclick: () => pick("kid" + n) }, h("small", {}, "Lớp"), h("b", {}, String(n))))),
+    h("div", { class: "chips adult" },
+      h("button", { class: "pill", type: "button", "aria-pressed": String(!g), onclick: () => { if (g) pick("a1"); } }, "🎓 Người lớn"),
+      !g && EN.levels.filter((l) => !l.kids).map((l) =>
+        h("button", { class: "pill", type: "button", "aria-pressed": String(l.id === S.level), onclick: () => pick(l.id) }, l.name))));
+
+  const words = EN.words(S.level), got = words.filter((w) => (S.srs[w.id] || { box: 0 }).box >= 3).length;
+  const subjects = [{ href: "#/english", cls: "s-en", icon: "🗣️", name: "Tiếng Anh", sub: `${lv.topics.length} chủ đề · ${words.length} từ`, done: got, total: words.length, unit: "từ đã thuộc" }];
+  if (g) for (const k of ["math", "vi"]) {
+    const ts = EN.topicsOf(k, g), pr = EN.subjProgress(k, g), c = EN.SUBJ[k];
+    subjects.push({ href: `#/${k}`, cls: c.cls, icon: c.icon, name: c.name, sub: ts.length ? `${ts.filter((t) => !t.adv).length} chủ đề · ${ts.filter((t) => t.adv).length} nâng cao` : "Sắp có", done: pr.done, total: pr.total, unit: "chủ đề đã luyện" });
+  }
+  root.append(h("h3", {}, "Môn học"), h("div", { class: "subjects" }, subjects.map((s) =>
+    h("a", { class: `subj ${s.cls}`, href: s.href },
+      h("div", { class: "sicon" }, s.icon),
+      h("div", { class: "sbody" }, h("b", {}, s.name), h("small", {}, s.sub), EN.progressBar(s.done, s.total), h("small", {}, `${s.done}/${s.total} ${s.unit}`)),
+      h("span", { class: "chev", "aria-hidden": "true" }, "›")))));
+  if (!g) root.append(h("p", { class: "muted" }, "Toán và Tiếng Việt dành cho Bé lớp 1–5. Chọn một lớp ở trên để học nhé."));
+
+  const quick = [["#/flash", "🃏", `Ôn ${EN.dueCount(words)} thẻ từ vựng`]];
+  if (g) quick.push(["#/learn/math~mix~basic", "🎲", "Toán 10 câu"], ["#/learn/vi~mix~basic", "✍️", "Tiếng Việt 10 câu"]);
+  root.append(h("h3", {}, "Học nhanh"), h("div", { class: "quick" }, quick.map(([href, icon, t]) => h("a", { class: "qbtn", href }, h("span", {}, icon), t))));
+};
+
 /* ================= Tiến độ ================= */
 EN.routes.progress = (root) => {
   const S = EN.S;
@@ -51,6 +81,12 @@ EN.routes.progress = (root) => {
   root.append(h("h3", {}, "Theo cấp độ"), h("div", { class: "card" }, EN.levels.map((l) => {
     const ws = EN.words(l.id), got = ws.filter((w) => (S.srs[w.id] || { box: 0 }).box >= 3).length;
     return h("div", { class: "lvrow" }, h("div", { class: "row between" }, h("b", {}, `${l.icon} ${l.name}`), h("span", { class: "muted" }, `${got}/${ws.length} từ thuộc`)), EN.progressBar(got, ws.length));
+  })));
+
+  const gn = EN.gradeNo();
+  if (gn) root.append(h("h3", {}, `Lớp ${gn}: Toán & Tiếng Việt`), h("div", { class: "card" }, ["math", "vi"].map((k) => {
+    const pr = EN.subjProgress(k, gn);
+    return h("div", { class: "lvrow" }, h("div", { class: "row between" }, h("b", {}, `${EN.SUBJ[k].icon} ${EN.SUBJ[k].name}`), h("span", { class: "muted" }, `${pr.done}/${pr.total} chủ đề`)), EN.progressBar(pr.done, pr.total));
   })));
 
   const days = [];

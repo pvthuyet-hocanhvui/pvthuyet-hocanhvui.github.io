@@ -51,7 +51,7 @@ const PKEY = "hoc-tieng-anh-profiles";
 const dataKey = (id) => `${LEGACY}:${id}`;
 const defaults = () => ({
   level: "kid1", topic: "all", stars: 0, xp: 0, streak: 0, best: 0, last: "",
-  history: {}, srs: {}, badges: [],
+  history: {}, srs: {}, badges: [], prog: {}, tab: {},
   set: { theme: "auto", rate: 0.9, vi: true, goal: 10, voice: "" }
 });
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
@@ -222,18 +222,20 @@ EN.say = (text, opt = {}) => new Promise((resolve) => {
   const speak = () => {
     if (synth.paused) synth.resume();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
+    const vi = opt.lang === "vi";
+    u.lang = vi ? "vi-VN" : "en-US";
     const kids = EN.levelById(EN.S.level).kids;
     u.rate = Math.max(0.4, EN.S.set.rate * (kids ? 0.92 : 1) * (opt.slow ? 0.7 : 1));
     u.volume = 1;
-    const v = EN.voices().find((x) => x.name === EN.S.set.voice) || EN.bestVoice();
+    const v = vi ? synth.getVoices().find((x) => /^vi/i.test(x.lang))
+      : EN.voices().find((x) => x.name === EN.S.set.voice) || EN.bestVoice();
     if (v) { u.voice = v; u.lang = v.lang; }
     let done = false;
     const end = () => { if (!done) { done = true; if (id === sayId) silentOff(); resolve(); } };
     u.onstart = () => { EN.tts.error = ""; };
     u.onend = end;
     u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled") EN.tts.error = e.error || "error"; end(); };
-    setTimeout(end, 15000);
+    setTimeout(end, Math.max(15000, text.length * 150));
     synth.speak(u);
   };
   // iOS bỏ qua lệnh đọc nếu đứng ngay sau cancel(), nên chờ một nhịp ngắn
@@ -312,5 +314,15 @@ EN.updateHeader = () => {
 EN.progressBar = (value, max) =>
   h("div", { class: "bar", role: "progressbar", "aria-valuenow": value, "aria-valuemax": max },
     h("i", { style: `width:${Math.min(100, max ? (value / max) * 100 : 0)}%` }));
-EN.speakBtn = (text, label = "🔊", slow = false) =>
-  h("button", { class: "btn ghost", type: "button", "aria-label": slow ? "Nghe chậm" : "Nghe", onclick: () => EN.say(text, { slow }) }, label);
+EN.speakBtn = (text, label = "🔊", slow = false, lang) =>
+  h("button", { class: "btn ghost", type: "button", "aria-label": slow ? "Nghe chậm" : "Nghe", onclick: () => EN.say(text, { slow, lang }) }, label);
+
+/* ---------- Lớp học (Bé lớp 1–5 dùng chung cho Tiếng Anh, Toán, Tiếng Việt) ---------- */
+EN.gradeNo = () => { const m = /^kid(\d)$/.exec(EN.S.level); return m ? +m[1] : 0; };
+EN.starsFor = (best) => (best >= 90 ? 3 : best >= 70 ? 2 : best >= 50 ? 1 : 0);
+EN.recordProg = (key, pct) => {
+  const c = EN.S.prog[key] || { best: 0, n: 0 };
+  c.best = Math.max(c.best, pct); c.n++;
+  EN.S.prog[key] = c;
+  EN.save();
+};

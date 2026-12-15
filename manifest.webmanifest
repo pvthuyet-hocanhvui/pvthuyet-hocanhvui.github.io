@@ -1,7 +1,7 @@
 {
-  "name": "Học Tiếng Anh Vui",
-  "short_name": "Học Anh Vui",
-  "description": "Học tiếng Anh miễn phí: từ vựng, trắc nghiệm, nghe nói, hội thoại.",
+  "name": "Học Vui – Tiếng Anh, Toán, Tiếng Việt",
+  "short_name": "Học Vui",
+  "description": "Học vui cho học sinh lớp 1–5: Tiếng Anh, Toán, Tiếng Việt; luyện nghe nói, bài tập cơ bản và nâng cao.",
   "lang": "vi",
   "start_url": "./index.html",
   "scope": "./",

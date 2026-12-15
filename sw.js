@@ -1,7 +1,9 @@
-const CACHE = "hoc-anh-vui-v8";
+const CACHE = "hoc-anh-vui-v10";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
-  "js/data-grade1.js", "js/data-grade2.js", "js/data-grade3.js", "js/data-grade4.js", "js/data-grade5.js", "js/data-adult.js", "js/util.js", "js/practice.js", "js/app.js",
+  "js/data-grade1.js", "js/data-grade2.js", "js/data-grade3.js", "js/data-grade4.js", "js/data-grade5.js", "js/data-adult.js",
+  "js/math-util.js", "js/math-g1.js", "js/math-g2.js", "js/math-g3.js", "js/math-g4.js", "js/math-g5.js",
+  "js/vi-g1.js", "js/vi-g2.js", "js/vi-g3.js", "js/vi-g4.js", "js/vi-g5.js", "js/study.js", "js/util.js", "js/practice.js", "js/app.js",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"
 ];
 
