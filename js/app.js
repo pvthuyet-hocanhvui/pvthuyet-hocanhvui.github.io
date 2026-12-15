@@ -77,7 +77,12 @@ EN.routes.settings = (root) => {
     EN.voices().forEach((v) => voice.append(h("option", { value: v.name, selected: S.set.voice === v.name }, `${v.name} (${v.lang})`)));
   };
   fillVoices();
-  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = fillVoices;
+  const status = h("p", { class: "muted", "aria-live": "polite" });
+  const report = () => {
+    status.textContent = `Hỗ trợ đọc: ${window.speechSynthesis ? "có" : "không"} · giọng tiếng Anh: ${EN.voices().length} · lỗi gần nhất: ${EN.tts.error || "không"}`;
+  };
+  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => { fillVoices(); report(); };
+  report();
   const rate = h("input", { type: "range", min: "0.5", max: "1.3", step: "0.05", value: String(S.set.rate), "aria-label": "Tốc độ đọc",
     oninput: () => { S.set.rate = +rate.value; EN.save(); } });
   const vi = h("input", { type: "checkbox", checked: S.set.vi, onchange: () => { S.set.vi = vi.checked; EN.save(); } });
@@ -103,7 +108,12 @@ EN.routes.settings = (root) => {
     field("Giao diện", theme), field("Giọng đọc", voice), field("Tốc độ đọc", rate),
     field("Mục tiêu mỗi ngày (lượt)", goal),
     h("label", { class: "field row" }, vi, h("span", {}, "Hiện nghĩa tiếng Việt")),
-    h("button", { class: "btn ghost", type: "button", onclick: () => EN.say("Hello! Let's learn English together.") }, "🔊 Thử giọng"),
+    h("button", { class: "btn ghost", type: "button", onclick: async () => {
+      status.textContent = "Đang đọc…";
+      await EN.say("Hello! Let's learn English together.");
+      report();
+    } }, "🔊 Thử giọng"),
+    status,
     h("p", { class: "muted" }, "Không nghe thấy tiếng? Trên iPhone hãy gạt công tắc chuông sang chế độ có tiếng, tăng âm lượng và thử bấm lại nút này.")));
 
   root.append(h("h3", {}, "Dữ liệu"), h("section", { class: "card" },
