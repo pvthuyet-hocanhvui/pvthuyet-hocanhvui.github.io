@@ -127,48 +127,57 @@ EN.dueCount = (pool) => {
 /* ---------- Giọng nói ---------- */
 const synth = window.speechSynthesis;
 EN.voices = () => (synth ? synth.getVoices().filter((v) => /^en/i.test(v.lang)) : []);
-EN.say = (text, opt = {}) => new Promise((resolve) => {
-  if (!synth) return resolve();
-  if (synth.speaking || synth.pending) synth.cancel();
-  if (synth.paused) synth.resume();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  const kids = EN.levelById(EN.S.level).kids;
-  u.rate = Math.max(0.3, EN.S.set.rate * (kids ? 0.85 : 1) * (opt.slow ? 0.6 : 1));
-  u.volume = 1;
-  const vs = EN.voices();
-  const v = vs.find((x) => x.name === EN.S.set.voice) || vs.find((x) => /en-US/i.test(x.lang)) || vs[0];
-  if (v) u.voice = v;
-  let done = false;
-  const end = () => { if (!done) { done = true; resolve(); } };
-  u.onend = end; u.onerror = end;
-  setTimeout(end, 15000);
-  synth.speak(u);
-});
-EN.stopSpeech = () => { if (synth && (synth.speaking || synth.pending)) synth.cancel(); };
+EN.tts = { error: "" };
 
-// iOS Safari chỉ cho đọc giọng nói sau khi có một lần chạm của người dùng, và công tắc im lặng
-// có thể chặn tiếng nên cần "đánh thức" phiên âm thanh bằng một đoạn im lặng.
-(function unlockAudio() {
-  let done = false;
+// Đoạn âm thanh im lặng phát lặp khi đang đọc: trên iOS giúp phiên âm thanh chuyển sang chế độ phát
+// nên giọng đọc vẫn nghe được dù công tắc chuông đang ở chế độ im lặng.
+const silent = (() => {
+  try {
+    const n = 8000, buf = new Uint8Array(44 + n), dv = new DataView(buf.buffer);
+    const w = (o, s) => [...s].forEach((c, i) => dv.setUint8(o + i, c.charCodeAt(0)));
+    w(0, "RIFF"); dv.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); dv.setUint32(16, 16, true);
+    dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, 8000, true); dv.setUint32(28, 8000, true);
+    dv.setUint16(32, 1, true); dv.setUint16(34, 8, true); w(36, "data"); dv.setUint32(40, n, true);
+    buf.fill(128, 44);
+    const a = new Audio(URL.createObjectURL(new Blob([buf], { type: "audio/wav" })));
+    a.loop = true;
+    return a;
+  } catch (e) { return null; }
+})();
+const silentOn = () => { try { if (silent) silent.play().catch(() => {}); } catch (e) { /* bỏ qua */ } };
+const silentOff = () => { try { if (silent) silent.pause(); } catch (e) { /* bỏ qua */ } };
+
+let sayId = 0;
+EN.say = (text, opt = {}) => new Promise((resolve) => {
+  if (!synth) { EN.tts.error = "unsupported"; return resolve(); }
+  const id = ++sayId;
+  silentOn();
+  const speak = () => {
+    if (synth.paused) synth.resume();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    const kids = EN.levelById(EN.S.level).kids;
+    u.rate = Math.max(0.3, EN.S.set.rate * (kids ? 0.85 : 1) * (opt.slow ? 0.6 : 1));
+    const vs = EN.voices();
+    const v = vs.find((x) => x.name === EN.S.set.voice) || vs.find((x) => /en-US/i.test(x.lang)) || vs[0];
+    if (v) u.voice = v;
+    let done = false;
+    const end = () => { if (!done) { done = true; if (id === sayId) silentOff(); resolve(); } };
+    u.onstart = () => { EN.tts.error = ""; };
+    u.onend = end;
+    u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled") EN.tts.error = e.error || "error"; end(); };
+    setTimeout(end, 15000);
+    synth.speak(u);
+  };
+  // iOS bỏ qua lệnh đọc nếu đứng ngay sau cancel(), nên chờ một nhịp ngắn
+  if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(speak, 150); } else speak();
+});
+EN.stopSpeech = () => { sayId++; silentOff(); if (synth && (synth.speaking || synth.pending)) synth.cancel(); };
+
+// iOS Safari chỉ cho phép đọc giọng nói sau khi người dùng chạm vào màn hình
+(function unlockSpeech() {
   const unlock = () => {
-    if (done) return;
-    done = true;
-    try {
-      if (synth) {
-        const u = new SpeechSynthesisUtterance(".");
-        u.volume = 0; u.lang = "en-US";
-        synth.speak(u);
-      }
-      const n = 800, buf = new Uint8Array(44 + n), dv = new DataView(buf.buffer);
-      const w = (o, s) => [...s].forEach((c, i) => dv.setUint8(o + i, c.charCodeAt(0)));
-      w(0, "RIFF"); dv.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); dv.setUint32(16, 16, true);
-      dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, 8000, true); dv.setUint32(28, 8000, true);
-      dv.setUint16(32, 1, true); dv.setUint16(34, 8, true); w(36, "data"); dv.setUint32(40, n, true);
-      buf.fill(128, 44);
-      const a = new Audio(URL.createObjectURL(new Blob([buf], { type: "audio/wav" })));
-      a.play().catch(() => {});
-    } catch (e) { /* bỏ qua */ }
+    try { if (synth) synth.speak(new SpeechSynthesisUtterance("")); } catch (e) { /* bỏ qua */ }
     ["touchend", "pointerdown", "click"].forEach((t) => document.removeEventListener(t, unlock, true));
   };
   ["touchend", "pointerdown", "click"].forEach((t) => document.addEventListener(t, unlock, true));
