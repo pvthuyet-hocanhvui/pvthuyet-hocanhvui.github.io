@@ -1,0 +1,16 @@
+{
+  "name": "Học Tiếng Anh Vui",
+  "short_name": "Học Anh Vui",
+  "description": "Học tiếng Anh miễn phí: từ vựng, trắc nghiệm, nghe nói, hội thoại.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef6fb",
+  "theme_color": "#2f80ed",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
