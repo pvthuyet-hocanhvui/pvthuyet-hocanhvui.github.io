@@ -1,0 +1,26 @@
+# Học Tiếng Anh Vui
+
+Ứng dụng web học tiếng Anh miễn phí, chạy hoàn toàn trên trình duyệt (HTML/CSS/JS thuần, không cần server, không thu thập dữ liệu).
+
+## Tính năng
+- 5 cấp độ: Bé lớp 1, Bé lớp 3, A1, A2, B1 – mỗi cấp có nhiều chủ đề.
+- Thẻ từ vựng lặp lại ngắt quãng (Leitner), trắc nghiệm hỗn hợp (nghĩa, từ, nghe, điền từ, gõ từ), luyện nghe.
+- Luyện nói với micro (Web Speech API, chấm điểm phát âm; nên dùng Chrome/Edge) và hội thoại mẫu chọn vai A/B.
+- Sao, XP, chuỗi ngày, mục tiêu hằng ngày, huy hiệu, biểu đồ 14 ngày; sao lưu/khôi phục tiến độ.
+- PWA: cài lên màn hình chính, dùng offline.
+
+## Chạy thử
+Cần phục vụ qua HTTP (service worker không chạy với `file://`):
+
+    cd English_Web
+    python -m http.server 8000
+
+Mở http://localhost:8000.
+
+## Triển khai miễn phí
+Đẩy thư mục này lên GitHub rồi bật **Settings → Pages** (hoặc dùng Netlify/Cloudflare Pages, chọn thư mục gốc là `English_Web`).
+
+## Thêm nội dung
+Sửa `js/data-kids.js` / `js/data-adult.js`. Mỗi từ: `[tiếng Anh, nghĩa, câu ví dụ, nghĩa câu ví dụ, emoji]`
+(câu ví dụ nên chứa đúng từ đó để có dạng bài điền từ). Hội thoại: `[“A”|“B”, tiếng Anh, tiếng Việt]`.
+Khi đổi file, tăng `CACHE` trong `sw.js` để người dùng nhận bản mới.
