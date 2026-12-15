@@ -45,25 +45,70 @@ EN.words = (levelId, topicId = "all") => {
   return out;
 };
 
-/* ---------- Lưu trữ ---------- */
-const KEY = "hoc-tieng-anh-v1";
+/* ---------- Lưu trữ (mỗi người học có dữ liệu riêng trên thiết bị) ---------- */
+const LEGACY = "hoc-tieng-anh-v1";
+const PKEY = "hoc-tieng-anh-profiles";
+const dataKey = (id) => `${LEGACY}:${id}`;
 const defaults = () => ({
   level: "kid1", topic: "all", stars: 0, xp: 0, streak: 0, best: 0, last: "",
   history: {}, srs: {}, badges: [],
   set: { theme: "auto", rate: 0.9, vi: true, goal: 10, voice: "" }
 });
-function load() {
-  try {
-    const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && typeof s === "object") {
-      const d = defaults();
-      return { ...d, ...s, set: { ...d.set, ...(s.set || {}) } };
-    }
-  } catch (e) { /* dùng mặc định */ }
-  return defaults();
-}
-EN.S = load();
-EN.save = () => { try { localStorage.setItem(KEY, JSON.stringify(EN.S)); } catch (e) { /* bỏ qua */ } };
+const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
+const write = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } };
+const merge = (s) => {
+  const d = defaults();
+  return s && typeof s === "object" ? { ...d, ...s, set: { ...d.set, ...(s.set || {}) } } : d;
+};
+
+EN.AVATARS = ["🐶", "🐱", "🐰", "🐼", "🦊", "🐯", "🐸", "🐵", "🦁", "🐧", "🦄", "🚀", "🌟", "🎈"];
+const loadProfiles = () => {
+  const p = read(PKEY);
+  if (p && Array.isArray(p.list)) return { list: p.list, active: p.active || "" };
+  const out = { list: [], active: "" };
+  const legacy = read(LEGACY);
+  if (legacy) { // chuyển dữ liệu cũ (chưa có người dùng) thành một người học
+    out.list.push({ id: "p1", name: "Người học 1", avatar: "🐶" });
+    write(dataKey("p1"), legacy);
+    try { localStorage.removeItem(LEGACY); } catch (e) { /* bỏ qua */ }
+    write(PKEY, out);
+  }
+  return out;
+};
+EN.profiles = loadProfiles();
+if (!EN.profiles.list.some((p) => p.id === EN.profiles.active)) EN.profiles.active = "";
+const savePro = () => write(PKEY, EN.profiles);
+EN.profile = () => EN.profiles.list.find((p) => p.id === EN.profiles.active) || null;
+EN.S = EN.profile() ? merge(read(dataKey(EN.profiles.active))) : defaults();
+EN.save = () => { if (EN.profiles.active) write(dataKey(EN.profiles.active), EN.S); };
+
+EN.switchProfile = (id) => {
+  EN.save();
+  EN.profiles.active = id;
+  EN.S = id ? merge(read(dataKey(id))) : defaults();
+  savePro();
+  EN.applyTheme();
+  EN.updateHeader();
+};
+EN.addProfile = (name, avatar) => {
+  const id = "p" + Date.now().toString(36);
+  EN.profiles.list.push({ id, name: name.trim().slice(0, 20), avatar });
+  write(dataKey(id), defaults());
+  savePro();
+  return id;
+};
+EN.renameProfile = (id, name, avatar) => {
+  const p = EN.profiles.list.find((x) => x.id === id);
+  if (p) { p.name = name.trim().slice(0, 20) || p.name; if (avatar) p.avatar = avatar; savePro(); EN.updateHeader(); }
+};
+EN.deleteProfile = (id) => {
+  EN.profiles.list = EN.profiles.list.filter((p) => p.id !== id);
+  try { localStorage.removeItem(dataKey(id)); } catch (e) { /* bỏ qua */ }
+  if (EN.profiles.active === id) { EN.profiles.active = ""; EN.S = defaults(); }
+  savePro();
+};
+EN.resetProfileData = () => { EN.S = defaults(); EN.save(); };
+EN.importProfileData = (o) => { EN.S = merge(o); EN.save(); };
 
 const pad = (n) => String(n).padStart(2, "0");
 EN.dateStr = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -235,7 +280,12 @@ EN.updateHeader = () => {
   const s = EN.$("#hdr-stats");
   if (!s) return;
   s.textContent = "";
-  s.append(h("span", { class: "chip", title: "Chuỗi ngày học" }, `🔥 ${EN.S.streak}`), h("span", { class: "chip", title: "Số sao" }, `⭐ ${EN.S.stars}`));
+  const p = EN.profile();
+  if (!p) return;
+  s.append(
+    h("span", { class: "chip", title: "Chuỗi ngày học" }, `🔥 ${EN.S.streak}`),
+    h("span", { class: "chip", title: "Số sao" }, `⭐ ${EN.S.stars}`),
+    h("a", { class: "chip who", href: "#/profiles", title: "Đổi người học" }, `${p.avatar} ${p.name}`));
 };
 EN.progressBar = (value, max) =>
   h("div", { class: "bar", role: "progressbar", "aria-valuenow": value, "aria-valuemax": max },
