@@ -1,0 +1,235 @@
+/* Lõi: DOM helper, lưu trữ, lặp lại ngắt quãng, giọng nói, chấm điểm */
+const EN = window.EN = { routes: {} };
+
+/* ---------- DOM ---------- */
+EN.h = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "value") e.value = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) e.append(c);
+  return e;
+};
+const h = EN.h;
+EN.$ = (s, r = document) => r.querySelector(s);
+
+EN.toast = (msg) => {
+  const t = h("div", { class: "toast", role: "status" }, msg);
+  document.body.append(t);
+  setTimeout(() => t.remove(), 2600);
+};
+
+EN.shuffle = (a) => {
+  a = [...a];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+/* ---------- Dữ liệu ---------- */
+EN.levels = DATA.levels;
+EN.levelById = (id) => EN.levels.find((l) => l.id === id) || EN.levels[0];
+EN.words = (levelId, topicId = "all") => {
+  const lv = EN.levelById(levelId), out = [];
+  for (const t of lv.topics) {
+    if (topicId !== "all" && t.id !== topicId) continue;
+    for (const w of t.words)
+      out.push({ id: lv.id + ":" + w[0], en: w[0], vi: w[1], ex: w[2], exVi: w[3], emoji: w[4] || "", topic: t.id, level: lv.id, kids: lv.kids });
+  }
+  return out;
+};
+
+/* ---------- Lưu trữ ---------- */
+const KEY = "hoc-tieng-anh-v1";
+const defaults = () => ({
+  level: "kid1", topic: "all", stars: 0, xp: 0, streak: 0, best: 0, last: "",
+  history: {}, srs: {}, badges: [],
+  set: { theme: "auto", rate: 0.9, vi: true, goal: 10, voice: "" }
+});
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && typeof s === "object") {
+      const d = defaults();
+      return { ...d, ...s, set: { ...d.set, ...(s.set || {}) } };
+    }
+  } catch (e) { /* dùng mặc định */ }
+  return defaults();
+}
+EN.S = load();
+EN.save = () => { try { localStorage.setItem(KEY, JSON.stringify(EN.S)); } catch (e) { /* bỏ qua */ } };
+
+const pad = (n) => String(n).padStart(2, "0");
+EN.dateStr = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+EN.dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+EN.todayCount = () => EN.S.history[EN.dateStr()] || 0;
+
+/* ---------- Huy hiệu ---------- */
+EN.learnedCount = () => Object.values(EN.S.srs).filter((c) => c.box >= 3).length;
+EN.BADGES = [
+  { id: "s1", icon: "⭐", name: "Ngôi sao đầu tiên", test: (s) => s.stars >= 1 },
+  { id: "s50", icon: "🥈", name: "50 sao", test: (s) => s.stars >= 50 },
+  { id: "s200", icon: "🥇", name: "200 sao", test: (s) => s.stars >= 200 },
+  { id: "s500", icon: "🏆", name: "500 sao", test: (s) => s.stars >= 500 },
+  { id: "k3", icon: "🔥", name: "Chuỗi 3 ngày", test: (s) => s.best >= 3 },
+  { id: "k7", icon: "🚀", name: "Chuỗi 7 ngày", test: (s) => s.best >= 7 },
+  { id: "k30", icon: "👑", name: "Chuỗi 30 ngày", test: (s) => s.best >= 30 },
+  { id: "w20", icon: "📘", name: "Thuộc 20 từ", test: () => EN.learnedCount() >= 20 },
+  { id: "w60", icon: "📚", name: "Thuộc 60 từ", test: () => EN.learnedCount() >= 60 }
+];
+
+/* ---------- Thưởng & chuỗi ngày ---------- */
+EN.reward = (correct = true) => {
+  const S = EN.S, today = EN.dateStr();
+  if (S.last !== today) {
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    S.streak = S.last === EN.dateStr(y) ? S.streak + 1 : 1;
+    S.last = today;
+    S.best = Math.max(S.best, S.streak);
+  }
+  const before = EN.todayCount();
+  S.history[today] = before + 1;
+  S.xp += correct ? 10 : 2;
+  if (correct) S.stars++;
+  for (const b of EN.BADGES)
+    if (!S.badges.includes(b.id) && b.test(S)) { S.badges.push(b.id); EN.toast(`${b.icon} Huy hiệu mới: ${b.name}`); }
+  if (before + 1 === S.set.goal) EN.toast("🎉 Bạn đã đạt mục tiêu hôm nay!");
+  EN.save();
+  EN.updateHeader();
+};
+
+/* ---------- Lặp lại ngắt quãng (Leitner) ---------- */
+const GAP = [0, 1, 2, 4, 8, 16, 32];
+EN.grade = (id, ok) => {
+  const c = EN.S.srs[id] || { box: 0, due: 0 };
+  c.box = ok ? Math.min(c.box + 1, 6) : 0;
+  c.due = EN.dayNum() + (ok ? GAP[c.box] : 0);
+  EN.S.srs[id] = c;
+  EN.save();
+};
+EN.session = (pool, n = 10) => {
+  const day = EN.dayNum();
+  const due = pool.filter((w) => EN.S.srs[w.id] && EN.S.srs[w.id].due <= day);
+  const fresh = pool.filter((w) => !EN.S.srs[w.id]);
+  return [...EN.shuffle(due), ...fresh].slice(0, n);
+};
+EN.dueCount = (pool) => {
+  const day = EN.dayNum();
+  return pool.filter((w) => !EN.S.srs[w.id] || EN.S.srs[w.id].due <= day).length;
+};
+
+/* ---------- Giọng nói ---------- */
+const synth = window.speechSynthesis;
+EN.voices = () => (synth ? synth.getVoices().filter((v) => /^en/i.test(v.lang)) : []);
+EN.say = (text, opt = {}) => new Promise((resolve) => {
+  if (!synth) return resolve();
+  if (synth.speaking || synth.pending) synth.cancel();
+  if (synth.paused) synth.resume();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  const kids = EN.levelById(EN.S.level).kids;
+  u.rate = Math.max(0.3, EN.S.set.rate * (kids ? 0.85 : 1) * (opt.slow ? 0.6 : 1));
+  u.volume = 1;
+  const vs = EN.voices();
+  const v = vs.find((x) => x.name === EN.S.set.voice) || vs.find((x) => /en-US/i.test(x.lang)) || vs[0];
+  if (v) u.voice = v;
+  let done = false;
+  const end = () => { if (!done) { done = true; resolve(); } };
+  u.onend = end; u.onerror = end;
+  setTimeout(end, 15000);
+  synth.speak(u);
+});
+EN.stopSpeech = () => { if (synth && (synth.speaking || synth.pending)) synth.cancel(); };
+
+// iOS Safari chỉ cho đọc giọng nói sau khi có một lần chạm của người dùng, và công tắc im lặng
+// có thể chặn tiếng nên cần "đánh thức" phiên âm thanh bằng một đoạn im lặng.
+(function unlockAudio() {
+  let done = false;
+  const unlock = () => {
+    if (done) return;
+    done = true;
+    try {
+      if (synth) {
+        const u = new SpeechSynthesisUtterance(".");
+        u.volume = 0; u.lang = "en-US";
+        synth.speak(u);
+      }
+      const n = 800, buf = new Uint8Array(44 + n), dv = new DataView(buf.buffer);
+      const w = (o, s) => [...s].forEach((c, i) => dv.setUint8(o + i, c.charCodeAt(0)));
+      w(0, "RIFF"); dv.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); dv.setUint32(16, 16, true);
+      dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, 8000, true); dv.setUint32(28, 8000, true);
+      dv.setUint16(32, 1, true); dv.setUint16(34, 8, true); w(36, "data"); dv.setUint32(40, n, true);
+      buf.fill(128, 44);
+      const a = new Audio(URL.createObjectURL(new Blob([buf], { type: "audio/wav" })));
+      a.play().catch(() => {});
+    } catch (e) { /* bỏ qua */ }
+    ["touchend", "pointerdown", "click"].forEach((t) => document.removeEventListener(t, unlock, true));
+  };
+  ["touchend", "pointerdown", "click"].forEach((t) => document.addEventListener(t, unlock, true));
+})();
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+EN.canListen = !!SR;
+EN.listen = () => new Promise((resolve, reject) => {
+  if (!SR) return reject("unsupported");
+  try {
+    const r = new SR();
+    r.lang = "en-US"; r.maxAlternatives = 3; r.interimResults = false;
+    r.onresult = (e) => resolve([...e.results[0]].map((a) => a.transcript));
+    r.onerror = (e) => reject(e.error || "error");
+    r.onend = () => reject("no-speech");
+    r.start();
+  } catch (e) { reject("error"); }
+});
+
+/* ---------- Chấm điểm phát âm ---------- */
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+function lev(a, b) {
+  const dp = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = dp[0]; dp[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = dp[j];
+      dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return dp[b.length];
+}
+EN.score = (target, heard) => {
+  const t = norm(target);
+  let best = 0;
+  for (const x of heard.map(norm)) {
+    const pct = Math.round(100 * (1 - lev(t, x) / Math.max(t.length, x.length, 1)));
+    best = Math.max(best, pct);
+  }
+  return best;
+};
+
+/* ---------- Điều hướng: huy tác vụ bất đồng bộ khi đổi màn hình ---------- */
+EN.token = 0;
+EN.alive = () => { const t = EN.token; return () => t === EN.token; };
+
+/* ---------- Giao diện chung ---------- */
+EN.applyTheme = () => {
+  const t = EN.S.set.theme;
+  if (t === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", t);
+};
+EN.updateHeader = () => {
+  const s = EN.$("#hdr-stats");
+  if (!s) return;
+  s.textContent = "";
+  s.append(h("span", { class: "chip", title: "Chuỗi ngày học" }, `🔥 ${EN.S.streak}`), h("span", { class: "chip", title: "Số sao" }, `⭐ ${EN.S.stars}`));
+};
+EN.progressBar = (value, max) =>
+  h("div", { class: "bar", role: "progressbar", "aria-valuenow": value, "aria-valuemax": max },
+    h("i", { style: `width:${Math.min(100, max ? (value / max) * 100 : 0)}%` }));
+EN.speakBtn = (text, label = "🔊", slow = false) =>
+  h("button", { class: "btn ghost", type: "button", "aria-label": slow ? "Nghe chậm" : "Nghe", onclick: () => EN.say(text, { slow }) }, label);
