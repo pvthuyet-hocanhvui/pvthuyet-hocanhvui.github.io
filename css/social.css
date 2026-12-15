@@ -1,0 +1,92 @@
+/* Phụ huynh, cửa hàng, bảng xếp hạng, chuyển dữ liệu */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grow{flex:1;min-width:0}
+h4.sub{margin:16px 0 4px;font-size:16px}
+
+/* ----- Bàn phím PIN ----- */
+.pin-wrap{max-width:340px;margin:12px auto;text-align:center}
+.pin-dots{display:flex;justify-content:center;gap:14px;margin:12px 0 4px}
+.pin-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--pri);background:transparent;transition:background .15s}
+.pin-dot.on{background:var(--pri)}
+.pin-err{min-height:24px;margin:4px 0 8px;color:var(--bad);font-weight:700}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px}
+.pin-key{font:inherit;font-size:26px;font-weight:800;min-height:64px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.pin-key:active{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.pin-key:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.pin-err.shake{animation:pin-shake .3s}}
+@keyframes pin-shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ----- Báo cáo ----- */
+.grid.sum{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.grid.sum .stat b{font-size:20px}
+.chart.rp{height:auto;align-items:stretch;gap:6px}
+.chart.rp .col{height:auto;justify-content:flex-start;gap:2px;min-width:0}
+.chart.rp .track{width:100%;height:130px;display:flex;align-items:flex-end}
+.chart.rp .track i{background:var(--line);min-height:3px}
+.chart.rp .track i.on{background:var(--pri)}
+.chart.rp .track i.today{background:var(--acc);box-shadow:0 0 0 2px var(--pri) inset}
+.chart.rp small{font-size:11px;line-height:1.2}
+.chart.rp .v{min-height:14px;font-weight:700;color:var(--ink)}
+.chart.rp .d{font-weight:700;color:var(--ink)}
+.chart.rp .d.now{color:var(--pri)}
+.stack{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--line);margin:4px 0 10px}
+.stack i{display:block;height:100%}
+.legend{list-style:none;margin:0;padding:0}
+.legend li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.legend li:last-child{border-bottom:0}
+.legend .sw{width:14px;height:14px;border-radius:4px;flex:none}
+.rp-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rp-row:last-of-type{border-bottom:0}
+.rp-row .ticon{flex:none}
+.rp-row .tbody b{overflow-wrap:anywhere}
+.rp-bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 0}
+.rp-bar i{display:block;height:100%;border-radius:99px;background:var(--good)}
+.rp-bar i.bad{background:var(--bad)}
+.rp-pct{font-size:18px;flex:none}
+.rp-pct.good{color:var(--good)}.rp-pct.bad{color:var(--bad)}
+
+/* ----- Cửa hàng ----- */
+.shop-bal{display:flex;justify-content:space-between;align-items:center;font-size:20px}
+.shop-bal b{font-size:26px}
+.shop-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.shop-item{gap:8px;justify-content:space-between}
+.shop-item.on{border-color:var(--good);border-width:3px}
+.shop-item .btn{width:100%;padding:8px 10px}
+.shop-item .need{color:var(--bad);font-weight:700}
+.shop-prev{padding:6px 0}
+.shop-prev .avatar{background:var(--bg);color:var(--ink)}
+
+/* ----- Khung ảnh (áp dụng cho .avatar) ----- */
+.avatar.frame-gold{border:4px solid #f5c542;background-color:var(--card);box-shadow:0 0 0 3px rgba(184,134,11,.45),0 0 14px rgba(255,212,71,.8)}
+.avatar.frame-rainbow{border:5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(#ff4d4d,#ffd447,#4cd08a,#2f80ed,#9c5cf5,#ff4d4d) border-box}
+.avatar.frame-neon{border:3px solid #00e5ff;background-color:var(--card);box-shadow:0 0 6px #00e5ff,0 0 16px #ff2bd6,inset 0 0 8px rgba(0,229,255,.5)}
+.avatar.frame-ice{border:4px solid #bfeaff;background-color:var(--card);box-shadow:0 0 0 3px #6cc6f5,0 0 14px rgba(160,225,255,.95),inset 0 0 8px rgba(160,225,255,.6)}
+.avatar.frame-fire{border:5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(160deg,#ffd447,#ff7a00 50%,#e02a1a) border-box;box-shadow:0 0 14px rgba(255,106,0,.85)}
+.avatar.frame-leaf{border:4px solid #2e9e4f;background-color:var(--card);box-shadow:0 0 0 3px #a5e6b4,0 4px 10px rgba(46,158,79,.5)}
+@media(prefers-reduced-motion:no-preference){
+.avatar.frame-gold{animation:frame-shine 2.4s ease-in-out infinite}
+}
+@keyframes frame-shine{50%{box-shadow:0 0 0 3px rgba(184,134,11,.45),0 0 24px rgba(255,236,150,1)}}
+
+/* ----- Bảng xếp hạng ----- */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:14px 0 8px}
+.pod{flex:1;max-width:130px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.pod .crown{min-height:24px;font-size:22px;line-height:1}
+.pod .avatar{width:56px;height:56px;font-size:30px;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.pod .pname{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .step{width:100%;margin-top:4px;border-radius:12px 12px 0 0;display:grid;place-items:center;font-size:26px;color:#16324a}
+.pod.r1 .step{height:84px;background:linear-gradient(#ffe27a,#f5c542)}
+.pod.r2 .step{height:62px;background:linear-gradient(#e3ebf2,#b8c4d0)}
+.pod.r3 .step{height:46px;background:linear-gradient(#f0b27a,#d98e4a)}
+.pod.me .pname{color:var(--pri)}
+.pod.me .avatar{border-color:var(--pri)}
+.rank-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.rank-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 12px;min-height:56px;box-shadow:var(--shadow)}
+.rank-row.me{border-color:var(--pri);border-width:3px;background:var(--bg)}
+.rank-row .rk{width:28px;text-align:center;font-weight:800;font-size:18px;color:var(--muted);flex:none}
+.rank-row .grow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-row .pts{font-size:18px;flex:none}
+.avatar.sm{width:44px;height:44px;font-size:24px;background:var(--bg);color:var(--ink);flex:none}
+
+/* ----- Chuyển dữ liệu ----- */
+.xfer-code{font:12px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all;margin:6px 0}

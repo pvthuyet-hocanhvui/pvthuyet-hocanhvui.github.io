@@ -52,6 +52,7 @@ const dataKey = (id) => `${LEGACY}:${id}`;
 const defaults = () => ({
   level: "kid1", topic: "all", stars: 0, xp: 0, streak: 0, best: 0, last: "",
   history: {}, srs: {}, badges: [], prog: {}, tab: {},
+  log: {}, weak: {}, mistakes: [], spent: 0, owned: [], frame: "", daily: { date: "", done: 0 }, exams: [], times: {},
   set: { theme: "auto", rate: 0.9, vi: true, goal: 10, voice: "" }
 });
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
@@ -109,6 +110,15 @@ EN.deleteProfile = (id) => {
 };
 EN.resetProfileData = () => { EN.S = defaults(); EN.save(); };
 EN.importProfileData = (o) => { EN.S = merge(o); EN.save(); };
+// Dữ liệu của một người học bất kỳ trên thiết bị (dùng cho bảng xếp hạng, chuyển dữ liệu)
+EN.peek = (id) => (id === EN.profiles.active ? EN.S : merge(read(dataKey(id))));
+EN.writeProfileData = (id, o) => { write(dataKey(id), merge(o)); if (id === EN.profiles.active) EN.S = merge(o); };
+EN.addProfileWithData = (name, avatar, data) => {
+  const id = EN.addProfile(name, avatar);
+  write(dataKey(id), merge(data));
+  return id;
+};
+EN.persistProfiles = () => savePro();
 
 const pad = (n) => String(n).padStart(2, "0");
 EN.dateStr = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -126,11 +136,17 @@ EN.BADGES = [
   { id: "k7", icon: "🚀", name: "Chuỗi 7 ngày", test: (s) => s.best >= 7 },
   { id: "k30", icon: "👑", name: "Chuỗi 30 ngày", test: (s) => s.best >= 30 },
   { id: "w20", icon: "📘", name: "Thuộc 20 từ", test: () => EN.learnedCount() >= 20 },
-  { id: "w60", icon: "📚", name: "Thuộc 60 từ", test: () => EN.learnedCount() >= 60 }
+  { id: "w60", icon: "📚", name: "Thuộc 60 từ", test: () => EN.learnedCount() >= 60 },
+  { id: "d1", icon: "🎯", name: "Thử thách đầu tiên", test: (s) => s.daily.done >= 1 },
+  { id: "d7", icon: "🏅", name: "7 thử thách hằng ngày", test: (s) => s.daily.done >= 7 },
+  { id: "d30", icon: "💎", name: "30 thử thách hằng ngày", test: (s) => s.daily.done >= 30 },
+  { id: "x9", icon: "📝", name: "Bài kiểm tra từ 9 điểm", test: (s) => s.exams.some((e) => e.score >= 9) }
 ];
 
 /* ---------- Thưởng & chuỗi ngày ---------- */
-EN.reward = (correct = true) => {
+// tag (tuỳ chọn): "môn:lớp:chủ đề", dùng cho báo cáo phụ huynh. Mặc định lấy theo màn hình hiện tại (EN.ctx).
+EN.ctx = "en";
+EN.reward = (correct = true, tag) => {
   const S = EN.S, today = EN.dateStr();
   if (S.last !== today) {
     const y = new Date(); y.setDate(y.getDate() - 1);
@@ -142,12 +158,36 @@ EN.reward = (correct = true) => {
   S.history[today] = before + 1;
   S.xp += correct ? 10 : 2;
   if (correct) S.stars++;
+
+  if (!S.log[today]) { // giữ nhật ký ~4 tháng để báo cáo
+    S.log[today] = { n: 0, ok: 0, xp: 0, ms: 0, by: {} };
+    const cut = EN.dateStr(new Date(Date.now() - 120 * 864e5));
+    for (const d of Object.keys(S.log)) if (d < cut) delete S.log[d];
+  }
+  const lg = S.log[today], now = Date.now();
+  lg.ms += EN.lastAct ? Math.min(now - EN.lastAct, 90000) : 5000; // thời gian học ước tính, tối đa 90 giây mỗi lượt
+  EN.lastAct = now;
+  lg.n++; if (correct) lg.ok++;
+  lg.xp += correct ? 10 : 2;
+  const subj = (tag || EN.ctx || "en").split(":")[0];
+  lg.by[subj] = (lg.by[subj] || 0) + 1;
+  if (tag) { const w = S.weak[tag] || (S.weak[tag] = { n: 0, ok: 0 }); w.n++; if (correct) w.ok++; }
+
   for (const b of EN.BADGES)
     if (!S.badges.includes(b.id) && b.test(S)) { S.badges.push(b.id); EN.toast(`${b.icon} Huy hiệu mới: ${b.name}`); }
   if (before + 1 === S.set.goal) EN.toast("🎉 Bạn đã đạt mục tiêu hôm nay!");
   EN.save();
   EN.updateHeader();
 };
+EN.checkBadges = () => {
+  const S = EN.S;
+  for (const b of EN.BADGES)
+    if (!S.badges.includes(b.id) && b.test(S)) { S.badges.push(b.id); EN.toast(`${b.icon} Huy hiệu mới: ${b.name}`); }
+  EN.save();
+};
+// Số sao có thể tiêu ở cửa hàng (tổng sao đã kiếm trừ sao đã tiêu)
+EN.balance = () => Math.max(0, EN.S.stars - (EN.S.spent || 0));
+EN.addStars = (n) => { EN.S.stars += n; EN.save(); EN.updateHeader(); };
 
 /* ---------- Lặp lại ngắt quãng (Leitner) ---------- */
 const GAP = [0, 1, 2, 4, 8, 16, 32];
@@ -308,7 +348,7 @@ EN.updateHeader = () => {
   if (!p) return;
   s.append(
     h("span", { class: "chip", title: "Chuỗi ngày học" }, `🔥 ${EN.S.streak}`),
-    h("span", { class: "chip", title: "Số sao" }, `⭐ ${EN.S.stars}`),
+    h("span", { class: "chip", title: "Sao hiện có (dùng để đổi quà ở cửa hàng)" }, `⭐ ${EN.balance()}`),
     h("a", { class: "chip who", href: "#/profiles", title: "Đổi người học" }, `${p.avatar} ${p.name}`));
 };
 EN.progressBar = (value, max) =>

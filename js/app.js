@@ -38,10 +38,16 @@ EN.routes.home = (root) => {
   const pick = (id) => { S.level = id; S.topic = "all"; EN.save(); document.body.classList.toggle("kids", EN.levelById(id).kids); root.textContent = ""; EN.routes.home(root); };
 
   root.append(h("section", { class: "hero" },
-    h("div", { class: "hello" }, h("div", { class: "avatar" }, p.avatar),
+    h("div", { class: "hello" }, h("div", { class: "avatar " + (S.frame || "") }, p.avatar),
       h("div", {}, h("h1", {}, `Xin chào ${p.name}!`),
         h("p", {}, S.streak > 0 ? `🔥 Em đã học liên tiếp ${S.streak} ngày. Giữ vững nhé!` : "Bắt đầu một bài ngắn để có chuỗi ngày học đầu tiên."))),
     h("div", { class: "goal" }, h("span", {}, `Mục tiêu hôm nay: ${Math.min(today, goal)}/${goal} lượt luyện${today >= goal ? " ✅" : ""}`), EN.progressBar(today, goal))));
+
+  const dd = S.daily.date === EN.dateStr();
+  root.append(h("a", { class: "daily" + (dd ? " done" : ""), href: "#/daily" },
+    h("span", { class: "dicon" }, dd ? "✅" : "🎯"),
+    h("div", { class: "sbody" }, h("b", {}, dd ? "Đã xong thử thách hôm nay" : "Thử thách hôm nay"), h("small", {}, dd ? "Mai quay lại nhận thử thách mới nhé!" : "5 câu nhiều môn · nhận thêm 5 ⭐")),
+    h("span", { class: "chev", "aria-hidden": "true" }, "›")));
 
   root.append(h("h3", {}, "Em học lớp mấy?"),
     h("div", { class: "grades" }, [1, 2, 3, 4, 5].map((n) =>
@@ -53,7 +59,7 @@ EN.routes.home = (root) => {
 
   const words = EN.words(S.level), got = words.filter((w) => (S.srs[w.id] || { box: 0 }).box >= 3).length;
   const subjects = [{ href: "#/english", cls: "s-en", icon: "🗣️", name: "Tiếng Anh", sub: `${lv.topics.length} chủ đề · ${words.length} từ`, done: got, total: words.length, unit: "từ đã thuộc" }];
-  if (g) for (const k of ["math", "vi"]) {
+  if (g) for (const k of EN.subjectsFor(g)) {
     const ts = EN.topicsOf(k, g), pr = EN.subjProgress(k, g), c = EN.SUBJ[k];
     subjects.push({ href: `#/${k}`, cls: c.cls, icon: c.icon, name: c.name, sub: ts.length ? `${ts.filter((t) => !t.adv).length} chủ đề · ${ts.filter((t) => t.adv).length} nâng cao` : "Sắp có", done: pr.done, total: pr.total, unit: "chủ đề đã luyện" });
   }
@@ -62,10 +68,13 @@ EN.routes.home = (root) => {
       h("div", { class: "sicon" }, s.icon),
       h("div", { class: "sbody" }, h("b", {}, s.name), h("small", {}, s.sub), EN.progressBar(s.done, s.total), h("small", {}, `${s.done}/${s.total} ${s.unit}`)),
       h("span", { class: "chev", "aria-hidden": "true" }, "›")))));
-  if (!g) root.append(h("p", { class: "muted" }, "Toán và Tiếng Việt dành cho Bé lớp 1–5. Chọn một lớp ở trên để học nhé."));
+  if (!g) root.append(h("p", { class: "muted" }, "Các môn học khác dành cho Bé lớp 1–5. Chọn một lớp ở trên để học nhé."));
 
   const quick = [["#/flash", "🃏", `Ôn ${EN.dueCount(words)} thẻ từ vựng`]];
+  const md = EN.mistakesDue(g).length;
+  if (md) quick.push(["#/mistakes", "📒", `Ôn ${md} câu đã sai`]);
   if (g) quick.push(["#/learn/math~mix~basic", "🎲", "Toán 10 câu"], ["#/learn/vi~mix~basic", "✍️", "Tiếng Việt 10 câu"]);
+  quick.push(["#/more", "🎯", "Luyện thêm"]);
   root.append(h("h3", {}, "Học nhanh"), h("div", { class: "quick" }, quick.map(([href, icon, t]) => h("a", { class: "qbtn", href }, h("span", {}, icon), t))));
 };
 
@@ -84,7 +93,7 @@ EN.routes.progress = (root) => {
   })));
 
   const gn = EN.gradeNo();
-  if (gn) root.append(h("h3", {}, `Lớp ${gn}: Toán & Tiếng Việt`), h("div", { class: "card" }, ["math", "vi"].map((k) => {
+  if (gn) root.append(h("h3", {}, `Lớp ${gn}: các môn học khác`), h("div", { class: "card" }, EN.subjectsFor(gn).map((k) => {
     const pr = EN.subjProgress(k, gn);
     return h("div", { class: "lvrow" }, h("div", { class: "row between" }, h("b", {}, `${EN.SUBJ[k].icon} ${EN.SUBJ[k].name}`), h("span", { class: "muted" }, `${pr.done}/${pr.total} chủ đề`)), EN.progressBar(pr.done, pr.total));
   })));
@@ -164,6 +173,7 @@ EN.routes.settings = (root) => {
       h("button", { class: "btn bad", type: "button", onclick: () => {
         if (confirm(`Xóa toàn bộ tiến độ học của ${EN.profile().name}? Việc này không thể hoàn tác.`)) { EN.resetProfileData(); location.reload(); }
       } }, "🗑️ Xóa tiến độ"), file)));
+  if (EN.extraSettings) EN.extraSettings(root);
 };
 
 /* ================= Chọn người học ================= */
@@ -231,7 +241,11 @@ function route() {
   document.body.classList.toggle("kids", EN.levelById(EN.S.level).kids);
   document.body.classList.toggle("nologin", !EN.profile());
   EN.updateHeader();
-  document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === (["words", "progress", "settings"].includes(name) ? name : "home")));
+  const ENGLISH = ["english", "flash", "quiz", "listen", "speak", "dialogues", "dialogue", "words"];
+  const MORE = ["more", "daily", "mistakes", "exam", "times", "trace", "dictation", "shop", "leaderboard", "parent"];
+  EN.ctx = ENGLISH.includes(name) ? "en" : name;
+  const navOn = MORE.includes(name) ? "more" : name === "progress" || name === "settings" ? name : "home";
+  document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === navOn));
   try { EN.routes[name](root, decodeURIComponent(m[2] || "")); }
   catch (e) { console.error(e); root.append(h("p", { class: "notice" }, "Có lỗi xảy ra. Hãy tải lại trang.")); }
   window.scrollTo(0, 0);
