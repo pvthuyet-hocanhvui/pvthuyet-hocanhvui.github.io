@@ -174,6 +174,28 @@ const synth = window.speechSynthesis;
 EN.voices = () => (synth ? synth.getVoices().filter((v) => /^en/i.test(v.lang)) : []);
 EN.tts = { error: "" };
 
+// Ưu tiên giọng tự nhiên/neural (Edge, Chrome, iOS, macOS), tránh giọng máy eSpeak/compact
+const NOVELTY = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|princess|ralph|superstar|trinoids|whisper|wobble|zarvox|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley)\b/i;
+const voiceScore = (v) => {
+  let s = 0;
+  if (NOVELTY.test(v.name)) s -= 500;
+  if (/siri/i.test(v.name)) s += 70;
+  if (/\b(nicky|aaron|evan|noelle)\b/i.test(v.name)) s += 50;
+  if (/en[-_]US/i.test(v.lang)) s += 30; else if (/en[-_](GB|AU|CA)/i.test(v.lang)) s += 10;
+  if (/natural|neural|online/i.test(v.name)) s += 100;
+  if (/premium|enhanced/i.test(v.name)) s += 80;
+  if (/google/i.test(v.name)) s += 60;
+  if (/\b(aria|jenny|guy|samantha|ava|allison|zira|siri)\b/i.test(v.name)) s += 40;
+  if (/espeak|compact/i.test(v.name)) s -= 100;
+  if (!v.localService) s += 5;
+  return s;
+};
+EN.bestVoice = () => EN.voices().slice().sort((a, b) => voiceScore(b) - voiceScore(a))[0];
+EN.voices = (() => {
+  const all = EN.voices;
+  return () => all().filter((v) => !NOVELTY.test(v.name));
+})();
+
 // Đoạn âm thanh im lặng phát lặp khi đang đọc: trên iOS giúp phiên âm thanh chuyển sang chế độ phát
 // nên giọng đọc vẫn nghe được dù công tắc chuông đang ở chế độ im lặng.
 const silent = (() => {
@@ -202,10 +224,10 @@ EN.say = (text, opt = {}) => new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-US";
     const kids = EN.levelById(EN.S.level).kids;
-    u.rate = Math.max(0.3, EN.S.set.rate * (kids ? 0.85 : 1) * (opt.slow ? 0.6 : 1));
-    const vs = EN.voices();
-    const v = vs.find((x) => x.name === EN.S.set.voice) || vs.find((x) => /en-US/i.test(x.lang)) || vs[0];
-    if (v) u.voice = v;
+    u.rate = Math.max(0.4, EN.S.set.rate * (kids ? 0.92 : 1) * (opt.slow ? 0.7 : 1));
+    u.volume = 1;
+    const v = EN.voices().find((x) => x.name === EN.S.set.voice) || EN.bestVoice();
+    if (v) { u.voice = v; u.lang = v.lang; }
     let done = false;
     const end = () => { if (!done) { done = true; if (id === sayId) silentOff(); resolve(); } };
     u.onstart = () => { EN.tts.error = ""; };

@@ -73,7 +73,8 @@ EN.routes.settings = (root) => {
   const voice = h("select", { class: "input", onchange: () => { S.set.voice = voice.value; EN.save(); } });
   const fillVoices = () => {
     voice.textContent = "";
-    voice.append(h("option", { value: "" }, "Tự động"));
+    const best = EN.bestVoice();
+    voice.append(h("option", { value: "" }, best ? `Tự động (${best.name})` : "Tự động"));
     EN.voices().forEach((v) => voice.append(h("option", { value: v.name, selected: S.set.voice === v.name }, `${v.name} (${v.lang})`)));
   };
   fillVoices();
