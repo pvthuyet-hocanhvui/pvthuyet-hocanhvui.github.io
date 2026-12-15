@@ -76,6 +76,11 @@ EN.routes.home = (root) => {
   if (g) quick.push(["#/learn/math~mix~basic", "🎲", "Toán 10 câu"], ["#/learn/vi~mix~basic", "✍️", "Tiếng Việt 10 câu"]);
   quick.push(["#/more", "🎯", "Luyện thêm"]);
   root.append(h("h3", {}, "Học nhanh"), h("div", { class: "quick" }, quick.map(([href, icon, t]) => h("a", { class: "qbtn", href }, h("span", {}, icon), t))));
+
+  const games = EN.GAMES.filter((x) => g || x[0] !== "#/trace").slice(0, 4);
+  root.append(h("div", { class: "row between" }, h("h3", {}, "🎮 Trò chơi"), h("a", { class: "back", href: "#/games" }, "Xem tất cả ›")),
+    h("div", { class: "grid more" }, games.map(([href, icon, title, sub]) =>
+      h("a", { class: "tile", href }, h("div", { class: "emoji" }, icon), h("b", {}, title), h("small", {}, sub)))));
 };
 
 /* ================= Tiến độ ================= */
@@ -242,9 +247,10 @@ function route() {
   document.body.classList.toggle("nologin", !EN.profile());
   EN.updateHeader();
   const ENGLISH = ["english", "flash", "quiz", "listen", "speak", "dialogues", "dialogue", "words"];
-  const MORE = ["more", "daily", "mistakes", "exam", "times", "trace", "dictation", "shop", "leaderboard", "parent"];
+  const MORE = ["more", "daily", "mistakes", "exam", "shop", "leaderboard", "parent"];
+  const GAMES = ["games", "times", "trace", "dictation", "memory", "scramble", "balloon"];
   EN.ctx = ENGLISH.includes(name) ? "en" : name;
-  const navOn = MORE.includes(name) ? "more" : name === "progress" || name === "settings" ? name : "home";
+  const navOn = GAMES.includes(name) ? "games" : MORE.includes(name) ? "more" : name === "progress" || name === "settings" ? name : "home";
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === navOn));
   try { EN.routes[name](root, decodeURIComponent(m[2] || "")); }
   catch (e) { console.error(e); root.append(h("p", { class: "notice" }, "Có lỗi xảy ra. Hãy tải lại trang.")); }
