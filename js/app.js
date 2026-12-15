@@ -9,7 +9,7 @@ EN.routes.home = (root) => {
   const rerender = () => { root.textContent = ""; EN.routes.home(root); document.body.classList.toggle("kids", EN.levelById(S.level).kids); };
 
   root.append(h("section", { class: "card hero" },
-    h("h1", {}, "Học tiếng Anh vui mỗi ngày 👋"),
+    h("h1", {}, `Xin chào ${EN.profile().name}! ${EN.profile().avatar}`),
     h("p", {}, S.streak > 0 ? `🔥 Bạn đã học liên tiếp ${S.streak} ngày. Giữ vững nhé!` : "Bắt đầu một bài ngắn để tạo chuỗi ngày học đầu tiên."),
     h("div", { class: "muted" }, `Mục tiêu hôm nay: ${Math.min(today, goal)}/${goal} lượt luyện${today >= goal ? " ✅" : ""}`),
     EN.progressBar(today, goal)));
@@ -96,7 +96,7 @@ EN.routes.settings = (root) => {
       try {
         const o = JSON.parse(r.result);
         if (!o || typeof o !== "object" || typeof o.srs !== "object") throw new Error("bad");
-        localStorage.setItem("hoc-tieng-anh-v1", JSON.stringify(o));
+        EN.importProfileData(o);
         EN.toast("✅ Đã khôi phục dữ liệu");
         setTimeout(() => location.reload(), 600);
       } catch (e) { EN.toast("❌ File không hợp lệ"); }
@@ -117,16 +117,69 @@ EN.routes.settings = (root) => {
     h("p", { class: "muted" }, "Không nghe thấy tiếng? Trên iPhone hãy gạt công tắc chuông sang chế độ có tiếng, tăng âm lượng và thử bấm lại nút này.")));
 
   root.append(h("h3", {}, "Dữ liệu"), h("section", { class: "card" },
-    h("p", { class: "muted" }, "Tiến độ được lưu ngay trên trình duyệt của bạn. Hãy sao lưu để chuyển sang thiết bị khác."),
+    h("p", { class: "muted" }, `Tiến độ của ${EN.profile().name} được lưu ngay trên trình duyệt của thiết bị này. Hãy sao lưu để chuyển sang thiết bị khác.`),
     h("div", { class: "row" },
       h("button", { class: "btn", type: "button", onclick: () => {
-        const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify(EN.S, null, 2)], { type: "application/json" })), download: `hoc-tieng-anh-${EN.dateStr()}.json` });
+        const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify(EN.S, null, 2)], { type: "application/json" })), download: `hoc-tieng-anh-${EN.profile().name}-${EN.dateStr()}.json` });
         document.body.append(a); a.click(); a.remove();
       } }, "⬇️ Sao lưu"),
       h("button", { class: "btn", type: "button", onclick: () => file.click() }, "⬆️ Khôi phục"),
       h("button", { class: "btn bad", type: "button", onclick: () => {
-        if (confirm("Xóa toàn bộ tiến độ học? Việc này không thể hoàn tác.")) { localStorage.removeItem("hoc-tieng-anh-v1"); location.reload(); }
-      } }, "🗑️ Xóa dữ liệu"), file)));
+        if (confirm(`Xóa toàn bộ tiến độ học của ${EN.profile().name}? Việc này không thể hoàn tác.`)) { EN.resetProfileData(); location.reload(); }
+      } }, "🗑️ Xóa tiến độ"), file)));
+};
+
+/* ================= Chọn người học ================= */
+EN.routes.profiles = (root) => {
+  const box = h("div");
+  root.append(box);
+  let editing = false;
+
+  const go = (id) => { EN.switchProfile(id); if (location.hash === "#/home") route(); else location.hash = "#/home"; };
+
+  function form(p) {
+    let avatar = p ? p.avatar : EN.AVATARS[EN.profiles.list.length % EN.AVATARS.length];
+    const name = h("input", { class: "input", type: "text", maxlength: "20", placeholder: "Tên (ví dụ: Cún, Tý)", value: p ? p.name : "", "aria-label": "Tên người học" });
+    const picks = h("div", { class: "chips" });
+    const drawPicks = () => {
+      picks.textContent = "";
+      EN.AVATARS.forEach((a) => picks.append(h("button", { class: "pill", type: "button", "aria-pressed": String(a === avatar), "aria-label": `Ảnh ${a}`,
+        onclick: () => { avatar = a; drawPicks(); } }, a)));
+    };
+    drawPicks();
+    box.textContent = "";
+    box.append(h("h2", {}, p ? "✏️ Sửa người học" : "➕ Thêm người học"), h("section", { class: "card" },
+      h("label", { class: "field" }, h("span", {}, "Tên"), name), h("div", { class: "muted" }, "Chọn hình đại diện"), picks,
+      h("div", { class: "row" },
+        h("button", { class: "btn", type: "button", onclick: () => {
+          const n = name.value.trim();
+          if (!n) { EN.toast("Hãy nhập tên"); name.focus(); return; }
+          if (EN.profiles.list.some((x) => x.name.toLowerCase() === n.toLowerCase() && (!p || x.id !== p.id))) { EN.toast("Tên này đã có rồi"); return; }
+          if (p) { EN.renameProfile(p.id, n, avatar); draw(); } else go(EN.addProfile(n, avatar));
+        } }, "Lưu"),
+        EN.profiles.list.length > 0 && h("button", { class: "btn ghost", type: "button", onclick: draw }, "Hủy"))));
+    name.focus();
+  }
+
+  function draw() {
+    box.textContent = "";
+    if (!EN.profiles.list.length) return form(null);
+    box.append(h("h2", {}, "Ai đang học nhé? 👋"));
+    box.append(h("div", { class: "grid" },
+      EN.profiles.list.map((p) => h("div", { class: "tile profile" + (p.id === EN.profiles.active ? " on" : "") },
+        h("button", { class: "ptap", type: "button", onclick: () => go(p.id), "aria-label": `Học với ${p.name}` },
+          h("div", { class: "emoji big" }, p.avatar), h("b", {}, p.name)),
+        editing && h("div", { class: "row center" },
+          h("button", { class: "btn ghost", type: "button", "aria-label": `Sửa ${p.name}`, onclick: () => form(p) }, "✏️"),
+          h("button", { class: "btn ghost", type: "button", "aria-label": `Xóa ${p.name}`, onclick: () => {
+            if (confirm(`Xóa "${p.name}" và toàn bộ tiến độ? Việc này không thể hoàn tác.`)) { EN.deleteProfile(p.id); draw(); }
+          } }, "🗑️")))),
+      h("button", { class: "tile", type: "button", onclick: () => form(null) }, h("div", { class: "emoji" }, "➕"), h("b", {}, "Thêm người học"))));
+    box.append(h("div", { class: "row center" },
+      h("button", { class: "btn ghost", type: "button", onclick: () => { editing = !editing; draw(); } }, editing ? "Xong" : "✏️ Sửa / xóa")),
+      h("p", { class: "muted center" }, "Không cần mật khẩu. Tiến độ của mỗi người được lưu riêng trên thiết bị này."));
+  }
+  draw();
 };
 
 /* ================= Điều hướng ================= */
@@ -134,10 +187,13 @@ function route() {
   EN.token++;
   EN.stopSpeech();
   const m = location.hash.match(/^#\/([^/]*)\/?(.*)$/) || [];
-  const name = EN.routes[m[1]] ? m[1] : "home";
+  let name = EN.routes[m[1]] ? m[1] : "home";
+  if (!EN.profile()) name = "profiles";
   const root = EN.$("#app");
   root.textContent = "";
   document.body.classList.toggle("kids", EN.levelById(EN.S.level).kids);
+  document.body.classList.toggle("nologin", !EN.profile());
+  EN.updateHeader();
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === (["words", "progress", "settings"].includes(name) ? name : "home")));
   try { EN.routes[name](root, decodeURIComponent(m[2] || "")); }
   catch (e) { console.error(e); root.append(h("p", { class: "notice" }, "Có lỗi xảy ra. Hãy tải lại trang.")); }
