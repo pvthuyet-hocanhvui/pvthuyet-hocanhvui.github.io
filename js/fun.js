@@ -8,6 +8,8 @@ const chip = (label, on, fn) => h("button", { class: "pill", type: "button", "ar
 /* ================= Màn hình Trò chơi ================= */
 EN.GAMES = [
   ["#/balloon", "🎈", "Bóng bay toán học", "Chọn đáp án đúng trước khi bóng bay mất"],
+  ["#/chess", "♞", "Cờ vua", "Đấu với máy, có gợi ý nước đi"],
+  ["#/tetris", "🧱", "Xếp hình", "Xếp các khối thành hàng ngang"],
   ["#/memory", "🃏", "Lật thẻ ghi nhớ", "Tìm các cặp hình và từ"],
   ["#/scramble", "🔤", "Xếp chữ cái", "Sắp xếp chữ thành từ tiếng Anh"],
   ["#/times", "✖️", "Bảng cửu chương", "Tính nhanh có bấm giờ"],

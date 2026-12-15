@@ -248,7 +248,7 @@ function route() {
   EN.updateHeader();
   const ENGLISH = ["english", "flash", "quiz", "listen", "speak", "dialogues", "dialogue", "words"];
   const MORE = ["more", "daily", "mistakes", "exam", "shop", "leaderboard", "parent"];
-  const GAMES = ["games", "times", "trace", "dictation", "memory", "scramble", "balloon"];
+  const GAMES = ["games", "times", "trace", "dictation", "memory", "scramble", "balloon", "chess", "tetris"];
   EN.ctx = ENGLISH.includes(name) ? "en" : name;
   const navOn = GAMES.includes(name) ? "games" : MORE.includes(name) ? "more" : name === "progress" || name === "settings" ? name : "home";
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === navOn));
