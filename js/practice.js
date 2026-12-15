@@ -57,8 +57,10 @@ EN.routes.flash = (root) => {
       if (ok) known++;
       i++; show();
     }
+    const speak = (slow) => h("button", { class: "btn ghost", type: "button", "aria-label": slow ? "Nghe chậm" : "Nghe",
+      onclick: () => say(flipped ? w.ex : w.en, { slow }) }, slow ? "🐢 Chậm" : "🔊 Nghe");
     box.append(EN.progressBar(i, words.length), h("p", { class: "muted" }, `Thẻ ${i + 1}/${words.length}`), card,
-      h("div", { class: "row center" }, EN.speakBtn(w.en, "🔊 Nghe"), EN.speakBtn(w.en, "🐢 Chậm", true)), actions);
+      h("div", { class: "row center" }, speak(false), speak(true)), actions);
     say(w.en);
   }
   show();

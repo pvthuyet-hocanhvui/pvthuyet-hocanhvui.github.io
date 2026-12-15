@@ -1,4 +1,4 @@
-const CACHE = "hoc-anh-vui-v7";
+const CACHE = "hoc-anh-vui-v8";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/data-grade1.js", "js/data-grade2.js", "js/data-grade3.js", "js/data-grade4.js", "js/data-grade5.js", "js/data-adult.js", "js/util.js", "js/practice.js", "js/app.js",
