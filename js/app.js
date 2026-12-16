@@ -49,11 +49,6 @@ EN.routes.home = (root) => {
     h("div", { class: "sbody" }, h("b", {}, dd ? "Đã xong thử thách hôm nay" : "Thử thách hôm nay"), h("small", {}, dd ? "Mai quay lại nhận thử thách mới nhé!" : "5 câu nhiều môn · nhận thêm 5 ⭐")),
     h("span", { class: "chev", "aria-hidden": "true" }, "›")));
 
-  const games = EN.GAMES.filter((x) => g || x[0] !== "#/trace");
-  root.append(h("div", { class: "row between" }, h("h3", {}, "🎮 Trò chơi"), h("a", { class: "back", href: "#/games" }, "Xem tất cả ›")),
-    h("div", { class: "game-strip" }, games.map(([href, icon, title]) =>
-      h("a", { class: "game-card", href }, h("span", { class: "gicon" }, icon), h("b", {}, title)))));
-
   root.append(h("h3", {}, "Em học lớp mấy?"),
     h("div", { class: "grades" }, [1, 2, 3, 4, 5].map((n) =>
       h("button", { class: "gbtn", type: "button", "aria-pressed": String(g === n), "aria-label": `Lớp ${n}`, onclick: () => pick("kid" + n) }, h("small", {}, "Lớp"), h("b", {}, String(n))))),
