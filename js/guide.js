@@ -9,7 +9,7 @@ const warn = (t) => h("p", { class: "guide-warn" }, "⚠️ ", t);
 
 const SECTIONS = [
   ["gioi-thieu", "👋", "Ứng dụng này là gì?", () => [
-    p("Học Vui là ứng dụng học miễn phí chạy ngay trên trình duyệt, dành cho học sinh tiểu học lớp 1–5 (người lớn cũng có phần luyện tiếng Anh từ A1 đến B1). Không cần tài khoản, không cần cài đặt phức tạp."),
+    p("Học Vui là ứng dụng học miễn phí chạy ngay trên trình duyệt, dành cho học sinh tiểu học lớp 1–5 (người lớn cũng có phần luyện tiếng Anh từ A1 đến B1 và hai cấp tiếng Anh chuyên ngành IT). Không cần tài khoản, không cần cài đặt phức tạp."),
     ul([
       "Môn học: Tiếng Anh, Toán, Tiếng Việt (lớp 1–5); Tự nhiên và Xã hội (lớp 1–3); Khoa học, Lịch sử và Địa lí (lớp 4–5); Tin học (lớp 3–5).",
       "Mỗi môn có phần Cơ bản (bám chương trình trên lớp) và phần Nâng cao (khó hơn, dành cho bé muốn thử thách).",
