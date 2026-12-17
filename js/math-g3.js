@@ -77,10 +77,10 @@ function timesQ() {
   return any(
     () => mix(`Gấp ${a} lên ${k} lần được số nào?`, a * k, `${a} × ${k} = ${a * k}`),
     () => mix(`Giảm số ${a * k} đi ${k} lần được số nào?`, a, `${a * k} : ${k} = ${a}`),
-    () => mix(`Số lớn là ${a * k}, số bé là ${a}. Số lớn gấp mấy lần số bé?`, k, `${a * k} : ${a} = ${k}`),
+    () => mix(`Số lớn là ${a * k}, số bé là ${a}. Số lớn gấp mấy lần số bé?`, k, `Số lớn gấp số bé bao nhiêu lần thì lấy số bé nhân với số đó được số lớn: ${a} × ${k} = ${a * k}`),
     () => input(`${n1} có ${a} ${obj}. ${n2} có số ${obj} gấp ${k} lần của ${n1}. ${n2} có bao nhiêu ${obj}?`, a * k, `${a} × ${k} = ${a * k}`, { unit: obj }),
     () => input(`${n1} có ${a * k} ${obj}. Số ${obj} của ${n2} bằng số ${obj} của ${n1} giảm đi ${k} lần. ${n2} có bao nhiêu ${obj}?`, a, `${a * k} : ${k} = ${a}`, { unit: obj }),
-    () => input(`${n1} có ${a * k} ${obj}, ${n2} có ${a} ${obj}. Số ${obj} của ${n1} gấp mấy lần số ${obj} của ${n2}?`, k, `${a * k} : ${a} = ${k} (lần)`, { unit: "lần" }),
+    () => input(`${n1} có ${a * k} ${obj}, ${n2} có ${a} ${obj}. Số ${obj} của ${n1} gấp mấy lần số ${obj} của ${n2}?`, k, `Tìm số lần mà ${a} nhân với nó được ${a * k}: ${a} × ${k} = ${a * k} (lần)`, { unit: "lần" }),
     () => choice(`Muốn gấp một số lên ${k} lần, ta làm thế nào?`, `Nhân số đó với ${k}`,
       [`Chia số đó cho ${k}`, `Cộng số đó với ${k}`, `Trừ số đó đi ${k}`], `Gấp lên ${k} lần là lấy số đó nhân với ${k}.`),
     () => choice(`Muốn giảm một số đi ${k} lần, ta làm thế nào?`, `Chia số đó cho ${k}`,
@@ -94,12 +94,19 @@ function timesQ() {
         `Tuổi bố: ${t} × ${g} = ${t * g}; bố hơn con ${t * g} − ${t} = ${t * (g - 1)} (tuổi)`, { unit: "tuổi" });
     },
     () => input(`${n1} có ${small} ${obj}. ${n2} có gấp ${k} lần ${n1}. Cả hai bạn có bao nhiêu ${obj}?`, small * (k + 1), `${n2} có ${small} × ${k} = ${small * k}; cả hai bạn có ${small * k} + ${small} = ${small * (k + 1)}`, { unit: obj }),
-    () => { const A = a * k; return choice(`Số ${A} gấp số ${a} mấy lần?`, `${k} lần`, [`${k + 1} lần`, `${k - 1 > 1 ? k - 1 : k + 2} lần`, `${k * 2} lần`], `${A} : ${a} = ${k}`); }
+    () => { const A = a * k; return choice(`Số ${A} gấp số ${a} mấy lần?`, `${k} lần`, [`${k + 1} lần`, `${k - 1 > 1 ? k - 1 : k + 2} lần`, `${k * 2} lần`], `Vì ${a} × ${k} = ${A} nên ${A} gấp ${a} ${k} lần.`); }
   );
 }
 
 /* ---------- 4. Nhân, chia số có nhiều chữ số với số có một chữ số ---------- */
 function mulDivQ() {
+  // Lời giải nhân tách theo hàng: 47 × 6 = 40 × 6 + 7 × 6
+  const mulEx = (a, b) => {
+    const s = String(a), parts = [...s].map((c, i) => +c * Math.pow(10, s.length - 1 - i)).filter(Boolean);
+    return parts.length < 2 ? `${N(a)} × ${b} = ${N(a * b)}`
+      : `${N(a)} × ${b} = ${parts.map((p) => `${N(p)} × ${b}`).join(" + ")} = ${parts.map((p) => N(p * b)).join(" + ")} = ${N(a * b)}`;
+  };
+  const divEx = (n, d, q) => `${N(n)} : ${d} = ${N(q)}. Thử lại: ${N(q)} × ${d} = ${N(n)}`;
   const b = rnd(2, 9), d = rnd(2, 9);
   const a2 = rnd(11, 99), a3 = rnd(101, 999), a4 = rnd(1000, 9999);
   const q2 = rnd(10, 99), q3 = rnd(100, 999), q4 = rnd(1000, 9999);
@@ -107,15 +114,15 @@ function mulDivQ() {
   const [c, item] = pick(CT);
   const step = pick([1, 10, 100]);
   return any(
-    () => mix(`Đặt tính rồi tính: ${a2} × ${b}`, a2 * b, `${a2} × ${b} = ${N(a2 * b)}`, null, step),
-    () => mix(`Tính: ${a3} × ${b}`, a3 * b, `${a3} × ${b} = ${N(a3 * b)}`, null, step),
+    () => mix(`Đặt tính rồi tính: ${a2} × ${b}`, a2 * b, mulEx(a2, b), null, step),
+    () => mix(`Tính: ${a3} × ${b}`, a3 * b, mulEx(a3, b), null, step),
     () => mix(`Tính: ${N(a4)} × ${b}`, a4 * b, `${N(a4)} × ${b} = ${N(a4 * b)}`, null, step * 10),
     () => input(`Tính nhẩm: ${N(x)} × ${b}`, x * b, `${x / r} × ${b} = ${x / r * b}, thêm ${String(r).length - 1} chữ số 0: ${N(x * b)}`),
-    () => mix(`Tính: ${q2 * d} : ${d}`, q2, `${q2 * d} : ${d} = ${q2}`, null, step),
-    () => mix(`Đặt tính rồi tính: ${q3 * d} : ${d}`, q3, `${N(q3 * d)} : ${d} = ${q3}`, null, step),
-    () => mix(`Tính: ${N(q4 * d)} : ${d}`, q4, `${N(q4 * d)} : ${d} = ${N(q4)}`, null, step * 10),
+    () => mix(`Tính: ${q2 * d} : ${d}`, q2, divEx(q2 * d, d, q2), null, step),
+    () => mix(`Đặt tính rồi tính: ${q3 * d} : ${d}`, q3, divEx(q3 * d, d, q3), null, step),
+    () => mix(`Tính: ${N(q4 * d)} : ${d}`, q4, divEx(q4 * d, d, q4), null, step * 10),
     () => input(`Tính nhẩm: ${N(x * b)} : ${b}`, x, `${x * b / r} : ${b} = ${x / r}, thêm chữ số 0: ${N(x)}`),
-    () => input(`Điền số thích hợp: ${a3} × □ = ${N(a3 * b)}`, b, `${N(a3 * b)} : ${a3} = ${b}`),
+    () => input(`Điền số thích hợp: ${a3} × □ = ${N(a3 * b)}`, b, `Thử các số từ 2 đến 9: ${a3} × ${b} = ${N(a3 * b)}, nên □ = ${b}`),
     () => input(`Điền số thích hợp: □ × ${b} = ${N(a2 * b)}`, a2, `${N(a2 * b)} : ${b} = ${a2}`),
     () => input(`Điền số thích hợp: □ : ${d} = ${q2}`, q2 * d, `Số bị chia là ${q2} × ${d} = ${q2 * d}`),
     () => input(`Mỗi ${c} có ${a3} ${item}. ${b} ${c} như vậy có tất cả bao nhiêu ${item}?`, a3 * b, `${a3} × ${b} = ${N(a3 * b)}`, { unit: item }),
@@ -223,7 +230,7 @@ function numQ() {
       while (set.size < 4) { const m = n + pick([-1, 1]) * rnd(1, 3000); if (m >= 1000 && m < 100000) set.add(m); }
       const arr = [...set], big = Math.random() < 0.5, ans = big ? Math.max(...arr) : Math.min(...arr);
       return choice(`Trong các số ${arr.map(N).join("; ")}, số ${big ? "lớn" : "bé"} nhất là:`, ans, arr.filter((x) => x !== ans),
-        `So sánh các số, số ${big ? "lớn" : "bé"} nhất là ${N(ans)}.`);
+        `So sánh các số từ hàng cao nhất; số ${big ? "lớn" : "bé"} nhất là ${N(ans)}.`);
     },
     () => {
       const k = rnd(0, len - 1), parts = [];
@@ -269,13 +276,13 @@ function numQ() {
     },
     () => {
       const t = pick([
-        ["Số lớn nhất có bốn chữ số là:", 9999, [10000, 999, 9990]],
-        ["Số bé nhất có bốn chữ số là:", 1000, [999, 100, 1010]],
-        ["Số lớn nhất có năm chữ số là:", 99999, [100000, 9999, 99990]],
-        ["Số bé nhất có năm chữ số là:", 10000, [9999, 1000, 10001]],
-        ["Số tròn nghìn lớn nhất có bốn chữ số là:", 9000, [9999, 9900, 10000]]
+        ["Số lớn nhất có bốn chữ số là:", 9999, [10000, 999, 9990], "Mỗi chữ số lớn nhất là 9, số có bốn chữ số nên viết bốn chữ số 9."],
+        ["Số bé nhất có bốn chữ số là:", 1000, [999, 100, 1010], "Chữ số hàng nghìn bé nhất (khác 0) là 1, các hàng còn lại là 0."],
+        ["Số lớn nhất có năm chữ số là:", 99999, [100000, 9999, 99990], "Mỗi chữ số lớn nhất là 9, số có năm chữ số nên viết năm chữ số 9."],
+        ["Số bé nhất có năm chữ số là:", 10000, [9999, 1000, 10001], "Chữ số hàng chục nghìn bé nhất (khác 0) là 1, các hàng còn lại là 0."],
+        ["Số tròn nghìn lớn nhất có bốn chữ số là:", 9000, [9999, 9900, 10000], "Số tròn nghìn có ba chữ số 0 ở cuối; chữ số hàng nghìn lớn nhất là 9."]
       ]);
-      return choice(t[0], t[1], t[2], `Đáp án đúng là ${N(t[1])}.`);
+      return choice(t[0], t[1], t[2], t[3]);
     }
   );
 }
@@ -360,11 +367,11 @@ function unitQ() {
     },
     () => {
       const [d, D] = pick([[2000, 10000], [5000, 20000], [10000, 50000], [5000, 50000], [1000, 5000], [2000, 20000], [20000, 100000], [10000, 100000]]);
-      return input(`Cần mấy tờ ${N(d)} đồng để đổi được một tờ ${N(D)} đồng?`, D / d, `${N(D)} : ${N(d)} = ${D / d}`, { unit: "tờ" });
+      return input(`Cần mấy tờ ${N(d)} đồng để đổi được một tờ ${N(D)} đồng?`, D / d, `${N(d)} × ${D / d} = ${N(D)}`, { unit: "tờ" });
     },
     () => {
       const p = rnd(3, 9) * 1000, m = rnd(3, 9) * 10000, cnt = Math.floor(m / p);
-      return input(`${n1} có ${N(m)} đồng, muốn mua bút giá ${N(p)} đồng một cái. ${n1} mua được nhiều nhất mấy cái bút?`, cnt, `${N(m)} : ${N(p)} = ${cnt}${m - cnt * p ? ` (dư ${N(m - cnt * p)})` : ""}, nên mua được nhiều nhất ${cnt} cái.`, { unit: "cái" });
+      return input(`${n1} có ${N(m)} đồng, muốn mua bút giá ${N(p)} đồng một cái. ${n1} mua được nhiều nhất mấy cái bút?`, cnt, `${m / 1000} nghìn đồng : ${p / 1000} nghìn đồng = ${cnt}${m - cnt * p ? ` (dư ${m / 1000 - cnt * p / 1000} nghìn đồng)` : ""}, nên mua được nhiều nhất ${cnt} cái.`, { unit: "cái" });
     },
     () => {
       const p1 = rnd(2, 9) * 1000, p2 = rnd(2, 9) * 1000, m = pick([20000, 50000]);
@@ -376,7 +383,7 @@ function unitQ() {
 /* ---------- 10. Chu vi, diện tích hình chữ nhật và hình vuông ---------- */
 function areaQ() {
   const u = pick(["cm", "dm", "m"]), u2 = u + "²";
-  const a = rnd(4, 30), b = rnd(2, a - 1), s = rnd(2, 25);
+  const a = rnd(4, 30), b = rnd(2, Math.min(9, a - 1)), s = rnd(2, 10);
   const r = rnd(2, 9), c = rnd(3, 12);
   const P = (a + b) * 2;
   return any(
@@ -386,7 +393,7 @@ function areaQ() {
     () => input(`Hình vuông có cạnh dài ${s} ${u}. Tính diện tích hình vuông.`, s * s, `${s} × ${s} = ${s * s} (${u2})`, { unit: u2 }),
     () => input(`Hình vuông có chu vi ${s * 4} ${u}. Cạnh của hình vuông dài bao nhiêu ${u}?`, s, `${s * 4} : 4 = ${s} (${u})`, { unit: u }),
     () => input(`Hình chữ nhật có chu vi ${P} ${u}, chiều dài ${a} ${u}. Chiều rộng hình chữ nhật dài bao nhiêu ${u}?`, b, `Nửa chu vi: ${P} : 2 = ${a + b}; chiều rộng: ${a + b} − ${a} = ${b} (${u})`, { unit: u }),
-    () => input(`Hình chữ nhật có diện tích ${a * b} ${u2}, chiều dài ${a} ${u}. Chiều rộng hình chữ nhật dài bao nhiêu ${u}?`, b, `${a * b} : ${a} = ${b} (${u})`, { unit: u }),
+    () => input(`Hình chữ nhật có diện tích ${a * b} ${u2}, chiều rộng ${b} ${u}. Chiều dài hình chữ nhật dài bao nhiêu ${u}?`, a, `Diện tích = chiều dài × chiều rộng nên chiều dài = diện tích : chiều rộng: ${a * b} : ${b} = ${a} (${u})`, { unit: u }),
     () => input(`Hình chữ nhật gồm ${r} hàng, mỗi hàng có ${c} ô vuông, mỗi ô vuông có diện tích 1 cm². Diện tích hình chữ nhật là bao nhiêu xăng-ti-mét vuông?`, r * c, `${r} × ${c} = ${r * c} (cm²)`, { unit: "cm²" }),
     () => input(`Mảnh vườn hình chữ nhật dài ${a} m, rộng ${b} m. Người ta rào xung quanh mảnh vườn. Hàng rào dài bao nhiêu mét?`, P, `Chu vi mảnh vườn: (${a} + ${b}) × 2 = ${P} (m)`, { unit: "m" }),
     () => input(`Nền phòng học hình chữ nhật dài ${a} m, rộng ${b} m. Diện tích nền phòng học là bao nhiêu mét vuông?`, a * b, `${a} × ${b} = ${a * b} (m²)`, { unit: "m²" }),
@@ -450,7 +457,7 @@ function timeQ() {
   const [n1] = two();
   const dstr = dur >= 60 ? `${Math.floor(dur / 60)} giờ${dur % 60 ? ` ${dur % 60} phút` : ""}` : `${dur} phút`;
   return any(
-    () => input(`${n1} bắt đầu làm bài lúc ${tStr(start)} và làm xong lúc ${tStr(end)}. ${n1} làm bài trong bao nhiêu phút?`, dur, `Từ ${tStr(start)} đến ${tStr(end)} là ${dur} phút.`, { unit: "phút" }),
+    () => input(`${n1} bắt đầu làm bài lúc ${tStr(start)} và làm xong lúc ${tStr(end)}. ${n1} làm bài trong bao nhiêu phút?`, dur, `Thời gian làm bài = giờ làm xong − giờ bắt đầu: ${tStr(end)} − ${tStr(start)} = ${dur} phút.`, { unit: "phút" }),
     () => {
       const offs = shuffle([-15, -10, -5, 5, 10, 15, 60]).slice(0, 3);
       return choice(`Buổi biểu diễn bắt đầu lúc ${tStr(start)} và kéo dài ${dstr}. Buổi biểu diễn kết thúc lúc mấy giờ?`, tStr(end), offs.map((o) => tStr(end + o)),
@@ -458,7 +465,7 @@ function timeQ() {
     },
     () => input(`Điền số thích hợp: ${hh} giờ ${mm} phút = … phút`, hh * 60 + mm, `${hh} giờ = ${hh * 60} phút; ${hh * 60} + ${mm} = ${hh * 60 + mm}`),
     () => input(`Điền số thích hợp: ${k} giờ = … phút`, k * 60, `1 giờ = 60 phút nên ${k} giờ = ${k} × 60 = ${k * 60} phút`),
-    () => input(`Điền số thích hợp: ${k * 60} phút = … giờ`, k, `1 giờ = 60 phút nên ${k * 60} phút = ${k * 60} : 60 = ${k} giờ`),
+    () => input(`Điền số thích hợp: ${k * 60} phút = … giờ`, k, `${k * 60} phút = ${k} giờ vì ${k} × 60 = ${k * 60}`),
     () => input(`Điền số thích hợp: ${k} ngày = … giờ`, k * 24, `1 ngày = 24 giờ nên ${k} ngày = ${k} × 24 = ${k * 24} giờ`),
     () => input(`Điền số thích hợp: ${k} tuần lễ = … ngày`, k * 7, `1 tuần lễ có 7 ngày nên ${k} tuần lễ có ${k} × 7 = ${k * 7} ngày`),
     () => input(`Điền số thích hợp: ${hh + 5} giờ ${60 - mm} phút còn gọi là ${hh + 6} giờ kém … phút`, mm, `${hh + 6} giờ kém ${mm} phút là ${hh + 5} giờ ${60 - mm} phút`),
@@ -536,14 +543,15 @@ function statQ() {
     () => input(`${ptable}\n${pk[0][0]} ứng với bao nhiêu ${pc.unit}?`, cnt[0] * per, `${cnt[0]} hình × ${per} = ${cnt[0] * per} ${pc.unit}`, { unit: pc.unit }),
     () => choice(`${ptable}\nMục nào có nhiều ${pc.unit} nhất?`, pk[pm][0], pk.filter((_, t) => t !== pm).map((x) => x[0]), `${pk[pm][0]} có nhiều hình nhất (${cnt[pm]} hình).`),
     () => input(`${ptable}\nTất cả có bao nhiêu ${pc.unit}?`, cnt.reduce((p, q) => p + q, 0) * per, `${cnt.join(" + ")} = ${cnt.reduce((p, q) => p + q, 0)} hình; ${cnt.reduce((p, q) => p + q, 0)} × ${per} = ${cnt.reduce((p, q) => p + q, 0) * per}`, { unit: pc.unit }),
-    () => { const t = pick(FACTS); return choice(`Em hãy chọn mức độ cho sự kiện sau:\n"${t[0]}"`, t[1], SURE.filter((x) => x !== t[1]), `Đáp án: ${t[1]}.`); },
+    () => { const t = pick(FACTS); return choice(`Em hãy chọn mức độ cho sự kiện sau:\n"${t[0]}"`, t[1], SURE.filter((x) => x !== t[1]), `${t[1] === "chắc chắn" ? "Sự kiện này luôn xảy ra" : t[1] === "có thể" ? "Sự kiện này có thể xảy ra, cũng có thể không xảy ra" : "Sự kiện này không bao giờ xảy ra"} nên đáp án là: ${t[1]}.`); },
     () => {
       const ans = kk <= 6 ? "có thể" : "không thể";
-      return choice(`Tung một con xúc xắc có 6 mặt (từ 1 đến 6 chấm). Khả năng xuất hiện mặt có ${kk} chấm là:`, ans, SURE.filter((x) => x !== ans), `Xúc xắc chỉ có các mặt từ 1 đến 6 chấm.`);
+      return choice(`Tung một con xúc xắc có 6 mặt (từ 1 đến 6 chấm). Khả năng xuất hiện mặt có ${kk} chấm là:`, ans, SURE.filter((x) => x !== ans), kk <= 6 ? `Xúc xắc có mặt ${kk} chấm nên có thể xuất hiện mặt đó, nhưng không chắc chắn vì còn các mặt khác.` : `Xúc xắc chỉ có các mặt từ 1 đến 6 chấm, không có mặt ${kk} chấm nên không thể xuất hiện.`);
     },
     () => {
       const ans = kk === 1 ? "không thể" : kk <= 6 ? "có thể" : "chắc chắn";
-      return choice(`Tung một con xúc xắc có 6 mặt (từ 1 đến 6 chấm). Khả năng xuất hiện mặt có số chấm bé hơn ${kk} là:`, ans, SURE.filter((x) => x !== ans), `Các mặt có số chấm từ 1 đến 6.`);
+      return choice(`Tung một con xúc xắc có 6 mặt (từ 1 đến 6 chấm). Khả năng xuất hiện mặt có số chấm bé hơn ${kk} là:`, ans, SURE.filter((x) => x !== ans),
+        kk === 1 ? "Không có mặt nào có số chấm bé hơn 1 nên không thể xảy ra." : kk <= 6 ? `Có các mặt bé hơn ${kk} chấm nhưng cũng có các mặt từ ${kk} chấm trở lên, nên có thể xảy ra.` : `Cả 6 mặt (từ 1 đến 6 chấm) đều bé hơn ${kk} nên chắc chắn xảy ra.`);
     },
     () => {
       const mode = rnd(0, 2);
@@ -595,14 +603,14 @@ function wordQ() {
 /* ---------- A1. Tìm x ---------- */
 function findXQ() {
   const a = rnd(2, 9), b = rnd(2, 9), x = rnd(2, 40), c = rnd(2, 60);
-  const q = rnd(2, 20), big = rnd(100, 5000), big2 = rnd(100, 5000);
+  const q = rnd(2, 20), q1 = rnd(2, 9), big = rnd(100, 5000), big2 = rnd(100, 5000);
   const m = rnd(2, 9), [n1] = two();
   const T = (s) => `Tìm x: ${s}`;
   return any(
     () => input(T(`${a} × x = ${a * x}`), x, `x = ${a * x} : ${a} = ${x}`),
     () => input(T(`x × ${a} = ${a * x}`), x, `x = ${a * x} : ${a} = ${x}`),
     () => input(T(`x : ${a} = ${q}`), a * q, `x = ${q} × ${a} = ${a * q}`),
-    () => input(T(`${x * q} : x = ${q}`), x, `x = ${x * q} : ${q} = ${x}`),
+    () => input(T(`${x * q1} : x = ${q1}`), x, `Số chia = số bị chia : thương: x = ${x * q1} : ${q1} = ${x}`),
     () => input(T(`x + ${big} = ${big + big2}`), big2, `x = ${N(big + big2)} − ${N(big)} = ${N(big2)}`),
     () => input(T(`x − ${big} = ${big2}`), big + big2, `x = ${N(big2)} + ${N(big)} = ${N(big + big2)}`),
     () => input(T(`${big + big2} − x = ${big}`), big2, `x = ${N(big + big2)} − ${N(big)} = ${N(big2)}`),
@@ -622,11 +630,11 @@ function findXQ() {
 
 /* ---------- A2. Rút về đơn vị ---------- */
 function unitaryQ() {
-  const a = rnd(2, 9); let b = rnd(2, 12); while (b === a) b = rnd(2, 12);
-  const u = rnd(3, 15), [c, item] = pick(CT), it = pick(ITEMS);
+  const a = rnd(2, 9); let b = rnd(2, 10); while (b === a) b = rnd(2, 10);
+  const u = rnd(3, 9), [c, item] = pick(CT), it = pick(ITEMS);
   const pu = rnd(2, 12) * 1000;
   const di = [2, 3, 4, 6], aa = pick(di), dd = rnd(2, 9), tot = aa * dd;
-  const bb = pick([1, 2, 3, 4, 6, 8, 9, 12, 18].filter((v) => v !== aa && tot % v === 0 && v <= 18 && v >= 1));
+  const bb = pick([1, 2, 3, 4, 6, 8, 9].filter((v) => v !== aa && tot % v === 0));
   return any(
     () => input(`Mua ${a} ${it} hết ${N(a * pu)} đồng. Hỏi mua ${b} ${it} như vậy hết bao nhiêu đồng?`, b * pu, `Giá một cái: ${N(a * pu)} : ${a} = ${N(pu)} đồng; ${b} cái: ${N(pu)} × ${b} = ${N(b * pu)} đồng`, { unit: "đồng" }),
     () => input(`${a} ${c} như nhau có tất cả ${a * u} ${item}. Hỏi ${b} ${c} như vậy có bao nhiêu ${item}?`, b * u, `Mỗi ${c} có ${a * u} : ${a} = ${u} ${item}; ${b} ${c} có ${u} × ${b} = ${b * u} ${item}`, { unit: item }),
@@ -660,7 +668,7 @@ function timesMoreQ() {
 
 /* ---------- A4. Quy luật dãy số ---------- */
 function patternQ() {
-  const s = rnd(1, 40), d = rnd(2, 12), n = rnd(8, 25);
+  const s = rnd(1, 40), d = rnd(2, 9), n = rnd(8, 25);
   const ar = (i) => s + i * d;
   const j = rnd(1, 4);
   return any(
@@ -670,7 +678,7 @@ function patternQ() {
     () => { const e = rnd(2, 9), t = [s, s + d, s + d + e, s + 2 * d + e, s + 2 * d + 2 * e]; return input(`Tìm số tiếp theo của dãy số: ${t.join("; ")}; …`, s + 3 * d + 2 * e, `Dãy cộng lần lượt thêm ${d}, thêm ${e}, thêm ${d}, thêm ${e}, … Số tiếp theo: ${t[4]} + ${d} = ${s + 3 * d + 2 * e}`); },
     () => { const e = pick([1, 2, 3]), t = [s]; for (let i = 1; i <= 4; i++) t.push(t[i - 1] + e * i); return input(`Tìm số tiếp theo của dãy số: ${t.join("; ")}; …`, t[4] + 5 * e, `Các số được cộng thêm ${e}, ${2 * e}, ${3 * e}, ${4 * e}, … Số tiếp theo: ${t[4]} + ${5 * e} = ${t[4] + 5 * e}`); },
     () => { const x = rnd(1, 6), y = rnd(1, 6), t = [x, y]; for (let i = 2; i < 6; i++) t.push(t[i - 1] + t[i - 2]); return input(`Tìm số tiếp theo của dãy số: ${t.join("; ")}; … (mỗi số kể từ số thứ ba bằng tổng hai số đứng ngay trước nó)`, t[5] + t[4], `${t[4]} + ${t[5]} = ${t[4] + t[5]}`); },
-    () => { const c = rnd(0, 5); return input(`Tìm số tiếp theo của dãy số: ${[1, 2, 3, 4, 5].map((i) => i * i + c).join("; ")}; …`, 36 + c, `Các số là 1 × 1, 2 × 2, 3 × 3, … cộng thêm ${c}. Số tiếp theo: 6 × 6 + ${c} = ${36 + c}`); },
+    () => { const c = rnd(0, 5); return input(`Tìm số tiếp theo của dãy số: ${[1, 2, 3, 4, 5].map((i) => i * i + c).join("; ")}; …`, 36 + c, `Mỗi số bằng một số nhân với chính nó${c ? ` rồi cộng thêm ${c}` : ""}: 1 × 1${c ? ` + ${c}` : ""}, 2 × 2${c ? ` + ${c}` : ""}, 3 × 3${c ? ` + ${c}` : ""}, … Số tiếp theo: 6 × 6${c ? ` + ${c}` : ""} = ${36 + c}`); },
     () => { const t = [0, 1, 2, 3, 4, 5].map(ar); return input(`Tìm số còn thiếu trong dãy số: ${t.map((v, i) => (i === j + 1 ? "□" : v)).join("; ")}`, t[j + 1], `Mỗi số hơn số liền trước ${d} đơn vị: ${t[j]} + ${d} = ${t[j + 1]}`); },
     () => input(`Cho dãy số: ${ar(0)}; ${ar(1)}; ${ar(2)}; ${ar(3)}; … Số hạng thứ ${n} của dãy là số nào?`, ar(n - 1), `Số hạng thứ ${n} bằng ${ar(0)} + ${n - 1} × ${d} = ${ar(n - 1)}`),
     () => input(`Dãy số ${ar(0)}; ${ar(1)}; ${ar(2)}; …; ${ar(n - 1)} (mỗi số hơn số liền trước ${d} đơn vị) có bao nhiêu số hạng?`, n, `(${ar(n - 1)} − ${ar(0)}) : ${d} + 1 = ${n - 1} + 1 = ${n}`, { unit: "số" }),
@@ -680,7 +688,7 @@ function patternQ() {
 
 /* ---------- A5. Chu vi, diện tích nâng cao ---------- */
 function areaAdvQ() {
-  const a = rnd(6, 24), b = rnd(3, a - 1), s = rnd(3, 15), c = rnd(2, Math.min(b - 1, 5)), n = rnd(2, 6), e = rnd(2, 12), k = rnd(2, 5);
+  const a = rnd(6, 24), b = rnd(3, Math.min(a - 1, 9)), s = rnd(3, 10), c = rnd(2, Math.min(b - 1, 5)), n = rnd(2, 6), e = rnd(2, 9), k = rnd(2, 5);
   const P = (a + b) * 2;
   const m = rnd(2, 6), r = rnd(2, 5), g = rnd(2, 4), sq = rnd(2, 9);
   return any(
@@ -734,8 +742,8 @@ function brainQ() {
     () => input(`Người ta trồng cây dọc một cạnh đường dài ${per * mm} m, cây đầu tiên ở đầu đường và cây cuối cùng ở cuối đường, hai cây liền nhau cách nhau ${per} m. Cần trồng bao nhiêu cây?`, mm + 1, `Số khoảng cách: ${per * mm} : ${per} = ${mm}; số cây nhiều hơn số khoảng cách 1: ${mm} + 1 = ${mm + 1}`, { unit: "cây" }),
     () => input(`Người ta trồng cây dọc một cạnh đường dài ${per * mm} m, hai cây liền nhau cách nhau ${per} m, hai đầu đường đều không trồng cây. Cần trồng bao nhiêu cây?`, mm - 1, `Số khoảng cách: ${per * mm} : ${per} = ${mm}; vì hai đầu không trồng nên số cây ít hơn số khoảng cách 1: ${mm} − 1 = ${mm - 1}`, { unit: "cây" }),
     () => input(`Viết liền các số từ 1 đến ${n10}. Hỏi đã dùng bao nhiêu chữ số?`, 9 + 2 * (n10 - 9), `Từ 1 đến 9 có 9 số, mỗi số 1 chữ số: 9 chữ số; từ 10 đến ${n10} có ${n10 - 9} số, mỗi số 2 chữ số: ${2 * (n10 - 9)} chữ số; tất cả ${9 + 2 * (n10 - 9)} chữ số.`),
-    () => input(`Số lớn nhất có bốn chữ số mà tổng các chữ số bằng ${S} là số nào?`, digit(S), `Chọn các chữ số lớn từ hàng nghìn: dùng chữ số 9 nhiều nhất có thể, phần còn lại điền hàng tiếp theo.`),
-    () => input(`Số bé nhất có bốn chữ số mà tổng các chữ số bằng ${S} là số nào?`, digitMin(S), `Hàng nghìn bé nhất nhưng ít nhất bằng 1; các hàng bên phải chọn chữ số 9 nhiều nhất có thể.`),
+    () => input(`Số lớn nhất có bốn chữ số mà tổng các chữ số bằng ${S} là số nào?`, digit(S),     `Chọn chữ số hàng nghìn lớn nhất có thể (không quá 9), rồi lần lượt các hàng sau, sao cho tổng đúng bằng ${S}: ${String(digit(S)).split("").join(" + ")} = ${S}. Số cần tìm: ${N(digit(S))}.`),
+        () => input(`Số bé nhất có bốn chữ số mà tổng các chữ số bằng ${S} là số nào?`, digitMin(S), `Hàng nghìn bé nhất nhưng ít nhất bằng 1; các hàng bên phải chọn chữ số lớn nhất có thể (tính từ hàng đơn vị): ${String(digitMin(S)).split("").join(" + ")} = ${S}. Số cần tìm: ${N(digitMin(S))}.`),
     () => input(`Có bao nhiêu số có ba chữ số mà chữ số hàng trăm là ${k + 4}?`, 100, `Các số từ ${(k + 4) * 100} đến ${(k + 4) * 100 + 99}: có 100 số.`, { unit: "số" }),
     () => input(`Có bao nhiêu số có hai chữ số?`, 90, `Từ 10 đến 99 có 99 − 10 + 1 = 90 số.`, { unit: "số" })
   );
