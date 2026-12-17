@@ -1,0 +1,60 @@
+/* Khoa học lớp 5 – bổ sung các chủ đề nâng cao */
+EXT.items("kh", 5, "thi-nghiem", [
+  { q: "Hai cốc nước muối cùng nồng độ: cốc A đặt dưới nắng, cốc B đặt trong bóng râm. Sau một ngày, nước ở cốc A cạn nhiều hơn. Kết luận nào đúng?", choices: ["Nước bay hơi nhanh hơn khi nóng hơn", "Nước bay hơi nhanh hơn khi lạnh hơn", "Nắng làm muối biến mất"], a: 0, explain: "Hai cốc chỉ khác nhau về nhiệt độ nên nhiệt độ cao làm nước bay hơi nhanh hơn.", emoji: "☀️" },
+  { q: "Muốn so sánh khả năng thấm nước của đất sét và đất cát, em cần giữ nguyên yếu tố nào?", choices: ["Lượng đất và lượng nước đổ vào", "Loại đất", "Màu của đất"], a: 0, explain: "Chỉ thay đổi loại đất, các yếu tố còn lại phải giữ nguyên.", emoji: "🧪" },
+  { q: "Đổ nước vào hai phễu có đất cát và đất sét, lượng nước như nhau. Nước ở phễu đất cát chảy xuống nhanh và nhiều hơn. Kết luận nào đúng?", choices: ["Đất sét giữ nước tốt hơn đất cát", "Đất cát giữ nước tốt hơn đất sét", "Hai loại đất giữ nước như nhau"], a: 0, explain: "Nước chảy qua đất cát nhiều hơn nên đất cát giữ nước kém hơn đất sét." },
+  { q: "Cho đường vào cốc nước nóng và cốc nước lạnh, đường tan nhanh hơn ở cốc nước nóng. Kết luận nào đúng?", choices: ["Nước lạnh hoà tan đường nhanh hơn", "Nhiệt độ càng cao, đường tan càng nhanh", "Đường chỉ tan trong nước lạnh"], a: 1, explain: "Hai cốc chỉ khác nhau về nhiệt độ nước." },
+  { q: "Bỏ một cây nến nhỏ vào hai lọ thuỷ tinh úp ngược: lọ nhỏ và lọ to. Nến trong lọ nhỏ tắt trước. Điều này cho thấy gì?", choices: ["Lọ nhỏ có ít không khí hơn nên nến tắt sớm hơn", "Lọ nhỏ làm nến cháy mạnh hơn", "Không khí trong lọ to bị mất"], a: 0, explain: "Lượng không khí (ô-xi) trong lọ nhỏ ít hơn nên bị dùng hết sớm hơn." },
+  { q: "Thả một cục nam châm lại gần các vật: chiếc đinh sắt bị hút, chiếc thìa nhựa và đồng xu nhôm thì không. Kết luận nào đúng?", choices: ["Nam châm hút mọi kim loại", "Nam châm hút được vật làm bằng sắt", "Nam châm hút được vật làm bằng nhựa"], a: 1, explain: "Nhôm là kim loại nhưng không bị nam châm hút, còn sắt thì có." },
+  { q: "Một bạn đặt hai hạt đậu: hạt A trong bông ẩm ở chỗ ấm, hạt B trong bông khô cũng ở chỗ ấm. Chỉ hạt A nảy mầm. Hai hạt khác nhau ở yếu tố nào? (gõ 1 từ)", answer: "nước", alts: ["nuoc", "độ ẩm", "do am"], explain: "Chỉ có lượng nước khác nhau nên nước cần cho sự nảy mầm." },
+  { q: "Hai thìa, một bằng kim loại, một bằng nhựa, cùng nhúng vào cốc nước nóng. Sau một lúc, cán thìa kim loại nóng hơn. Kết luận nào đúng?", choices: ["Nhựa dẫn nhiệt tốt hơn kim loại", "Kim loại dẫn nhiệt tốt hơn nhựa", "Hai vật liệu dẫn nhiệt như nhau"], a: 1, explain: "Cán thìa kim loại nóng nhanh hơn nên kim loại dẫn nhiệt tốt hơn." },
+  { q: "Lắp mạch điện gồm pin, bóng đèn và dây dẫn, thay một đoạn dây bằng các vật khác nhau. Đèn sáng khi dùng đoạn dây đồng, không sáng khi dùng sợi dây len. Kết luận nào đúng?", choices: ["Len dẫn điện, đồng cách điện", "Cả hai đều dẫn điện", "Đồng dẫn điện, len không dẫn điện"], a: 2, explain: "Đèn chỉ sáng khi có dòng điện chạy qua vật dẫn điện.", emoji: "💡" },
+  { q: "Lọc nước đục bằng cát và sỏi, nước chảy ra trong hơn. Điều này cho thấy gì?", choices: ["Cát và sỏi giữ lại phần lớn các hạt cặn", "Cát và sỏi làm nước đục hơn", "Cát và sỏi biến nước thành nước tinh khiết hoàn toàn"], a: 0, explain: "Lọc chỉ tách được các hạt không tan, chưa chắc diệt được vi khuẩn." },
+  { q: "Hai chậu cây giống nhau, cùng chỗ sáng. Chậu A tưới nước hằng ngày, chậu B không tưới. Sau một tuần cây ở chậu B héo. Kết luận nào đúng?", choices: ["Cây không cần nước", "Cây cần nước để sống", "Cây chỉ cần ánh sáng"], a: 1, explain: "Hai chậu chỉ khác nhau về nước nên thiếu nước làm cây héo." },
+  { q: "Hai đinh sắt cùng loại: đinh A để trong nước, đinh B để chỗ khô. Sau vài ngày đinh A bị hiện tượng gì? (gõ 1 từ)", answer: "gỉ", alts: ["gỉ sét", "gi", "bị gỉ"], explain: "Sắt tiếp xúc với nước và không khí sẽ bị gỉ." }
+]);
+
+  EXT.items("kh", 5, "phan-loai", [
+    { q: "Nhóm nào gồm toàn vật liệu dẫn điện tốt?", choices: ["Đồng, nhôm, sắt", "Nhựa, cao su, gỗ khô", "Thuỷ tinh, sứ, đồng"], a: 0, explain: "Kim loại như đồng, nhôm, sắt dẫn điện tốt." },
+    { q: "Nhóm nào gồm toàn vật liệu dẫn nhiệt tốt?", choices: ["Gỗ, xốp, len", "Nhôm, đồng, sắt", "Nhựa, cao su, xốp"], a: 1, explain: "Kim loại dẫn nhiệt tốt; xốp, len, gỗ dẫn nhiệt kém." },
+    { q: "Nhóm nào gồm toàn vật liệu trong suốt hoặc gần như trong suốt?", choices: ["Thuỷ tinh, nhựa trong, nước sạch", "Gỗ, gạch, đá", "Thép, đồng, nhôm"], a: 0, explain: "Ánh sáng đi qua được thuỷ tinh, nhựa trong và nước sạch." },
+    { q: "Nhóm nào gồm toàn vật liệu có sẵn trong tự nhiên?", choices: ["Nhựa, thép, xi măng", "Gỗ, đá, cát", "Gạch, thuỷ tinh, cao su nhân tạo"], a: 1, explain: "Nhựa, thép, xi măng, gạch, thuỷ tinh do con người sản xuất." },
+    { q: "Nhóm nào gồm toàn nguồn năng lượng dùng để chạy máy phát điện mà không tạo khói thải từ đốt nhiên liệu?", choices: ["Than đá, dầu mỏ", "Gió, Mặt Trời, nước chảy", "Khí tự nhiên, than đá"], a: 1, explain: "Gió, Mặt Trời, nước chảy là năng lượng tái tạo, không cần đốt nhiên liệu." },
+    { q: "Nhóm nào gồm toàn động vật có vòng đời qua giai đoạn trứng, sâu (ấu trùng), nhộng, trưởng thành?", choices: ["Bướm, ruồi, ong", "Ếch, cá, rùa", "Gà, vịt, ngỗng"], a: 0, explain: "Bướm, ruồi, ong có giai đoạn nhộng; ếch có nòng nọc, gà vịt thì không." },
+    { q: "Cây nào thường nhân giống bằng cách giâm cành hoặc trồng bằng thân, củ (không phải bằng hạt)?", choices: ["Ngô", "Mía", "Đậu xanh"], a: 1, explain: "Mía thường được trồng bằng đoạn thân; ngô và đậu xanh trồng bằng hạt." },
+    { q: "Hoa nào dưới đây là hoa đơn tính (chỉ có nhị hoặc chỉ có nhuỵ trên một hoa)?", choices: ["Hoa bí ngô", "Hoa dâm bụt (râm bụt)", "Hoa sen"], a: 0, explain: "Hoa bí ngô có hoa đực và hoa cái riêng; dâm bụt và sen là hoa lưỡng tính." },
+    { q: "Loại rác nào có thể tái chế?", choices: ["Vỏ chai nhựa, giấy, vỏ lon", "Pin cũ, bóng đèn huỳnh quang", "Vỏ chuối, lá rau"], a: 0, explain: "Nhựa, giấy, kim loại có thể tái chế; vỏ chuối là rác hữu cơ, pin cũ là rác nguy hại." },
+    { q: "Thứ nào sau đây là hỗn hợp, không phải dung dịch?", choices: ["Nước muối", "Nước pha dầu ăn", "Nước đường"], a: 1, explain: "Dầu không tan trong nước nên chỉ tạo hỗn hợp, còn muối và đường tan tạo dung dịch." },
+    { q: "Ở người, giai đoạn nào đứng sau tuổi dậy thì? (gõ 1 từ: trưởng thành hay trẻ em)", answer: "trưởng thành", alts: ["truong thanh", "người trưởng thành"], explain: "Tuổi dậy thì là giai đoạn chuyển từ trẻ em sang người trưởng thành." },
+    { q: "Chất nào sau đây là chất tan trong nước, không phải chất không tan? (gõ 1 từ: muối hay cát)", answer: "muối", alts: ["muoi", "nước muối"], explain: "Muối tan trong nước, còn cát không tan." }
+  ]);
+
+  EXT.items("kh", 5, "nguyen-nhan", [
+    { q: "Vì sao ở nơi có nhiều cây xanh, trời thường mát hơn nơi trống trải?", choices: ["Cây che nắng và thoát hơi nước làm mát không khí", "Cây toả nhiệt vào ban ngày", "Cây hút hết ánh sáng nên trời lạnh"], a: 0, explain: "Tán cây che nắng và hơi nước từ lá làm không khí dịu mát." },
+    { q: "Vì sao nước biển, ao hồ bốc hơi nhiều hơn vào những ngày nắng nóng?", choices: ["Nắng làm nước nặng hơn", "Nhiệt độ cao làm nước bay hơi nhanh hơn", "Nắng sinh thêm nước"], a: 1, explain: "Nóng hơn thì nước bay hơi nhanh hơn." },
+    { q: "Vì sao tiếng sấm thường nghe sau tia chớp?", choices: ["Vì ánh sáng truyền nhanh hơn âm thanh", "Vì âm thanh truyền nhanh hơn ánh sáng", "Vì sấm xảy ra sau chớp rất lâu"], a: 0, explain: "Ánh sáng đến mắt ta gần như tức thì, còn âm thanh chậm hơn nhiều." },
+    { q: "Vì sao cần chọn quần áo màu sáng khi đi nắng nóng?", choices: ["Màu sáng hút nhiều nhiệt hơn", "Màu sáng làm cơ thể lạnh đi", "Màu sáng phản xạ nhiều ánh sáng nên đỡ nóng hơn"], a: 2, explain: "Màu sáng hấp thụ ít nhiệt hơn màu sẫm." },
+    { q: "Vì sao không nên đổ dầu mỡ, hoá chất xuống ao, hồ, sông?", choices: ["Làm nước trong hơn", "Làm cá lớn nhanh hơn", "Gây ô nhiễm nước, ảnh hưởng đến sinh vật sống dưới nước"], a: 2, explain: "Dầu mỡ và hoá chất làm nước ô nhiễm, sinh vật có thể chết." },
+    { q: "Đốt rừng làm nương rẫy gây hậu quả nào?", choices: ["Làm rừng phát triển hơn", "Mất rừng, ô nhiễm không khí và đất dễ bị xói mòn", "Làm không khí sạch hơn"], a: 1, explain: "Đốt rừng thải khói bụi, làm mất cây che phủ đất." },
+    { q: "Vì sao hạt giống bị mốc, thối khi để trong chỗ quá ẩm?", choices: ["Nấm mốc phát triển mạnh nơi ẩm", "Hạt hút quá nhiều ánh sáng", "Hạt thiếu bóng tối"], a: 0, explain: "Nấm mốc ưa ẩm nên làm hạt hỏng." },
+    { q: "Vì sao tuổi dậy thì cần giữ vệ sinh cơ thể sạch sẽ hơn?", choices: ["Vì cơ thể không ra mồ hôi nữa", "Vì da không cần được làm sạch", "Vì tuyến mồ hôi, tuyến nhờn hoạt động mạnh hơn"], a: 2, explain: "Da tiết nhiều mồ hôi, chất nhờn nên dễ bẩn và có mùi, nổi mụn." },
+    { q: "Vì sao bướm thường bay đến những bông hoa có màu sắc, mùi hương?", choices: ["Để hút mật, giúp hoa được thụ phấn", "Để làm hoa héo", "Để lấy ánh sáng"], a: 0, explain: "Bướm hút mật hoa và vô tình mang phấn từ hoa này sang hoa khác." },
+    { q: "Không khí bị ô nhiễm bởi khói xe, khói nhà máy gây ảnh hưởng gì đến sức khoẻ con người?", choices: ["Giúp phổi khoẻ hơn", "Gây các bệnh về đường hô hấp", "Không ảnh hưởng gì"], a: 1, explain: "Khói bụi và khí độc làm hại đường hô hấp." },
+    { q: "Dùng quá nhiều nước ngọt có ga, đồ ngọt thường xuyên có thể gây hậu quả nào?", choices: ["Xương chắc khoẻ hơn", "Sâu răng và thừa cân", "Tăng chiều cao nhanh"], a: 1, explain: "Đường nhiều gây sâu răng và dễ béo phì." },
+    { q: "Khi trời mưa liên tục, đất dốc không có cây che phủ có thể bị gì? (gõ 1 từ: sạt lở hay xói mòn)", answer: "xói mòn", alts: ["xoi mon", "sạt lở", "sat lo"], explain: "Mưa cuốn trôi lớp đất mặt gây xói mòn, có thể gây sạt lở." }
+  ]);
+
+  EXT.items("kh", 5, "bai-toan", [
+    { q: "Một bóng đèn 10 W thắp sáng 8 giờ mỗi ngày. Trong 5 ngày, bóng đèn tiêu thụ bao nhiêu Wh?", choices: ["80 Wh", "400 Wh", "50 Wh"], a: 1, explain: "10 × 8 × 5 = 400 Wh." },
+    { q: "Một nồi cơm điện 600 W nấu cơm trong 30 phút (0,5 giờ). Điện năng tiêu thụ là bao nhiêu Wh?", choices: ["300 Wh", "600 Wh", "1200 Wh"], a: 0, explain: "600 × 0,5 = 300 Wh." },
+    { q: "Một tivi 100 W xem 3 giờ mỗi ngày. Trong 10 ngày tiêu thụ bao nhiêu kWh?", choices: ["30 kWh", "3 kWh", "300 kWh"], a: 1, explain: "100 × 3 × 10 = 3000 Wh = 3 kWh." },
+    { q: "Giả sử 1 kWh điện giá 2500 đồng. Dùng 4 kWh thì phải trả bao nhiêu tiền?", choices: ["6500 đồng", "1000 đồng", "10 000 đồng"], a: 2, explain: "4 × 2500 = 10 000 đồng." },
+    { q: "Một bể nước có 360 lít. Mỗi ngày gia đình dùng 45 lít. Nước đủ dùng bao nhiêu ngày? (gõ số)", answer: "8", alts: ["8 ngày", "tám"], explain: "360 : 45 = 8 ngày." },
+    { q: "Pha 15 g muối vào 135 g nước. Khối lượng nước muối thu được là bao nhiêu?", choices: ["120 g", "150 g", "135 g"], a: 1, explain: "15 + 135 = 150 g." },
+    { q: "Hoà tan 25 g đường vào nước để được 200 g dung dịch. Khối lượng nước đã dùng là bao nhiêu gam? (gõ số)", answer: "175", alts: ["175 g", "175g"], explain: "200 − 25 = 175 g." },
+    { q: "Ấp trứng vịt khoảng 28 ngày. Bắt đầu ấp ngày 3 tháng 4 thì vịt con nở vào khoảng ngày nào?", choices: ["1 tháng 5", "28 tháng 4", "31 tháng 4"], a: 0, explain: "Tháng 4 có 30 ngày: 3 + 28 = 31, tức ngày 1 tháng 5." },
+    { q: "Gieo 200 hạt, có 170 hạt nảy mầm. Tỉ lệ nảy mầm là bao nhiêu?", choices: ["30%", "17%", "85%"], a: 2, explain: "170 : 200 = 0,85 = 85%." },
+    { q: "Vòi nước nhỏ giọt làm mất 2 lít nước mỗi giờ. Trong 1 ngày (24 giờ) mất bao nhiêu lít nước? (gõ số)", answer: "48", alts: ["48 lít", "48 lit"], explain: "2 × 24 = 48 lít." },
+    { q: "Mỗi bạn trong lớp 32 học sinh mang 3 vỏ lon để tái chế. Cả lớp mang được bao nhiêu vỏ lon?", choices: ["35 vỏ lon", "96 vỏ lon", "64 vỏ lon"], a: 1, explain: "32 × 3 = 96 vỏ lon." },
+    { q: "Một cây ăn quả cho 25 kg quả mỗi mùa. Một vườn có 12 cây như vậy cho bao nhiêu kg quả mỗi mùa?", choices: ["300 kg", "37 kg", "250 kg"], a: 0, explain: "25 × 12 = 300 kg." }
+  ]);
