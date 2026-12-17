@@ -1,4 +1,25 @@
-/* Gợi ý Toán, Ghép câu, Robot lập trình */
+/* Gợi ý Toán, Ghép câu, Robot lập trình, Kể chuyện theo tranh, Gợi ý hôm nay, Đố vui dân gian */
+
+/* ----- Kể chuyện theo tranh ----- */
+.story-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.story-panel{text-align:center;margin:0}
+.story-no{font-weight:800;color:var(--pri)}
+.story-scene{font-size:56px;line-height:1.2;margin:6px 0;background:var(--bg);border-radius:14px;padding:8px}
+.story-panel .hint-box{text-align:left}
+.story-check ul{margin:6px 0 0 18px;padding:0}
+.chip{display:inline-block;margin:2px 4px 2px 0}
+
+/* ----- Gợi ý hôm nay ----- */
+.suggest h3{margin-top:0}
+.suggest-list{display:grid;gap:8px}
+.suggest-item{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.suggest-item .sicon{font-size:28px}
+.suggest-item .sbody{display:flex;flex-direction:column;line-height:1.3}
+.suggest-item:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* ----- Đố vui dân gian ----- */
+.riddle-text{font-size:21px;line-height:1.6;white-space:pre-line;font-weight:700}
+.riddle-card .emoji.big{font-size:56px}
 
 /* ----- Gợi ý Toán ----- */
 .hint-panel{margin:8px 0}
