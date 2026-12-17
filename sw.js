@@ -1,8 +1,8 @@
-const CACHE = "hoc-anh-vui-v18";
+const CACHE = "hoc-anh-vui-v20";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css", "css/quest.css", "css/games.css", "css/fun.css", "css/board.css", "css/social.css", "css/extra.css",
   "js/data-grade1.js", "js/data-grade2.js", "js/data-grade3.js", "js/data-grade4.js", "js/data-grade5.js", "js/data-adult.js", "js/data-extra.js",
-  "js/math-util.js", "js/math-g1.js", "js/math-g2.js", "js/math-g3.js", "js/math-g4.js", "js/math-g5.js", "js/math-hints.js",
+  "js/math-util.js", "js/math-g1.js", "js/math-g2.js", "js/math-g3.js", "js/math-g4.js", "js/math-g5.js", "js/math-hints.js", "js/math-tips-g1.js", "js/math-tips-g2.js", "js/math-tips-g3.js", "js/math-tips-g3b.js", "js/math-tips-g3c.js", "js/math-tips-g4a.js", "js/math-tips-g4b.js", "js/math-tips-g4c.js", "js/math-tips-g4d.js", "js/math-tips-g5.js",
   "js/vi-g1.js", "js/vi-g2.js", "js/vi-g3.js", "js/vi-g4.js", "js/vi-g5.js",
   "js/qb-tnxh-g1.js", "js/qb-tnxh-g2.js", "js/qb-tnxh-g3.js", "js/qb-kh-g4.js", "js/qb-kh-g5.js",
   "js/qb-lsdl-g4.js", "js/qb-lsdl-g5.js", "js/qb-tin-g3.js", "js/qb-tin-g4.js", "js/qb-tin-g5.js",
@@ -10,7 +10,7 @@ const FILES = [
   "js/ext-tnxh-g1.js", "js/ext-tnxh-g2.js", "js/ext-tnxh-g3.js", "js/ext-kh-g4.js", "js/ext-kh-g5.js", "js/ext-kh-g5b.js", "js/ext-kh-g5c.js",
   "js/ext-lsdl-g4.js", "js/ext-lsdl-g4b.js", "js/ext-lsdl-g4c.js", "js/ext-lsdl-g5.js", "js/ext-lsdl-g5b.js", "js/ext-lsdl-g5c.js",
   "js/ext-tin-g3.js", "js/ext-tin-g3b.js", "js/ext-tin-g4.js", "js/ext-tin-g4b.js", "js/ext-tin-g5.js", "js/folk-data.js", "js/vi-story.js",
-  "js/util.js", "js/practice.js", "js/study.js", "js/quest.js", "js/games.js", "js/fun.js", "js/chess-engine.js", "js/chess-ui.js", "js/blocks.js", "js/robot.js", "js/sentence.js", "js/smart.js", "js/folk.js", "js/social.js", "js/app.js",
+  "js/util.js", "js/practice.js", "js/study.js", "js/quest.js", "js/games.js", "js/fun.js", "js/chess-engine.js", "js/chess-ui.js", "js/blocks.js", "js/robot.js", "js/sentence.js", "js/smart.js", "js/folk.js", "js/social.js", "js/guide.js", "js/app.js",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"
 ];
 
