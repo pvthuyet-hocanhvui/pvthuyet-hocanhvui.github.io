@@ -134,12 +134,21 @@ const mask = (explain, answer) => {
   return out + text.slice(last);
 };
 
+// Gợi ý của một chủ đề có thể là một chuỗi, hoặc danh sách [[mẫu regex theo đề bài, gợi ý], ...] để gợi ý đúng dạng câu hỏi
+// (phần tử cuối với mẫu rỗng "" là gợi ý mặc định). Gợi ý từ MATH_TIPS (js/math-tips-g*.js) được ưu tiên hơn TIPS.
+const pickTip = (entry, text) => {
+  if (typeof entry === "string") return entry;
+  if (Array.isArray(entry)) for (const [re, tip] of entry) if (!re || new RegExp(re, "i").test(text)) return tip;
+  return null;
+};
+
 // Trả về { tip, steps } cho một câu Toán (steps có thể rỗng)
 EN.mathHint = (q) => {
   if (!q || q.subj !== "math") return null;
-  const tip = TIPS[`${q.g}:${q.tid}`] || GENERIC;
+  const k = `${q.g}:${q.tid}`, text = String(q.text || "");
+  const tip = pickTip((window.MATH_TIPS || {})[k], text) || pickTip(TIPS[k], text) || GENERIC;
   const steps = mask(q.explain, q.answer);
   return { tip: q.hint ? `${q.hint} ${tip}` : tip, steps };
 };
-EN.mathHintTest = { TIPS, mask };
+EN.mathHintTest = { TIPS, mask, pickTip };
 })();
