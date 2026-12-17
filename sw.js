@@ -1,7 +1,7 @@
-const CACHE = "hoc-anh-vui-v20";
+const CACHE = "hoc-anh-vui-v21";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css", "css/quest.css", "css/games.css", "css/fun.css", "css/board.css", "css/social.css", "css/extra.css",
-  "js/data-grade1.js", "js/data-grade2.js", "js/data-grade3.js", "js/data-grade4.js", "js/data-grade5.js", "js/data-adult.js", "js/data-extra.js",
+  "js/data-grade1.js", "js/data-grade2.js", "js/data-grade3.js", "js/data-grade4.js", "js/data-grade5.js", "js/data-adult.js", "js/data-extra.js", "js/data-it1.js", "js/data-it2.js",
   "js/math-util.js", "js/math-g1.js", "js/math-g2.js", "js/math-g3.js", "js/math-g4.js", "js/math-g5.js", "js/math-hints.js", "js/math-tips-g1.js", "js/math-tips-g2.js", "js/math-tips-g3.js", "js/math-tips-g3b.js", "js/math-tips-g3c.js", "js/math-tips-g4a.js", "js/math-tips-g4b.js", "js/math-tips-g4c.js", "js/math-tips-g4d.js", "js/math-tips-g5.js",
   "js/vi-g1.js", "js/vi-g2.js", "js/vi-g3.js", "js/vi-g4.js", "js/vi-g5.js",
   "js/qb-tnxh-g1.js", "js/qb-tnxh-g2.js", "js/qb-tnxh-g3.js", "js/qb-kh-g4.js", "js/qb-kh-g5.js",
