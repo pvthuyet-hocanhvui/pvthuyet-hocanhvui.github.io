@@ -15,6 +15,11 @@ EN.h = (tag, attrs, ...kids) => {
   return e;
 };
 const h = EN.h;
+// append(null/false) mặc định in ra chữ "null"/"false": bỏ qua các giá trị rỗng cho toàn ứng dụng
+for (const m of ["append", "prepend"]) {
+  const orig = Element.prototype[m];
+  Element.prototype[m] = function (...kids) { return orig.apply(this, kids.filter((c) => c != null && c !== false)); };
+}
 EN.$ = (s, r = document) => r.querySelector(s);
 
 EN.toast = (msg) => {
