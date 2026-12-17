@@ -239,7 +239,7 @@ const barRow = (label, pct, cls) => h("div", { class: "rp-bar", role: "img", "ar
 EN.routes.parent = (root) => {
   const alive = EN.alive();
   const box = h("div");
-  root.append(h("a", { class: "back", href: "#/more" }, "← Luyện thêm"), box);
+  root.append(h("a", { class: "back", href: "#/more" }, "← Thêm"), box);
   let viewId = EN.profiles.active, fails = 0, lockUntil = 0;
 
   // Tạo mã PIN mới (nhập hai lần)
@@ -423,7 +423,7 @@ EN.routes.shop = (root) => {
         : h("button", { class: "btn", type: "button", onclick: use }, "Dùng");
     };
 
-    root.append(h("a", { class: "back", href: "#/more" }, "← Luyện thêm"), h("h2", {}, "🛍️ Cửa hàng"),
+    root.append(h("a", { class: "back", href: "#/more" }, "← Thêm"), h("h2", {}, "🛍️ Cửa hàng"),
       h("section", { class: "card shop-bal" }, h("span", {}, "Sao hiện có"), h("b", {}, `⭐ ${bal}`)),
       h("p", { class: "muted" }, "Kiếm sao khi trả lời đúng, rồi đổi lấy nhân vật và khung ảnh mới!"),
       h("div", { class: "seg", role: "tablist" }, [["av", "Nhân vật"], ["fr", "Khung ảnh"]].map(([k, t]) =>
@@ -456,7 +456,7 @@ EN.routes.leaderboard = (root) => {
     const rows = rank(learners, tab, lastDays(7)), active = EN.profiles.active;
     const unit = tab === "week" ? "điểm tuần này" : "điểm";
 
-    root.append(h("a", { class: "back", href: "#/more" }, "← Luyện thêm"), h("h2", {}, "🏆 Bảng xếp hạng"),
+    root.append(h("a", { class: "back", href: "#/more" }, "← Thêm"), h("h2", {}, "🏆 Bảng xếp hạng"),
       h("div", { class: "seg", role: "tablist" }, [["week", "Tuần này"], ["all", "Tổng"]].map(([k, t]) =>
         h("button", { type: "button", role: "tab", "aria-selected": String(tab === k), onclick: () => { tab = k; draw(); } }, t))));
 
@@ -529,7 +529,7 @@ const importItems = (items) => {
 EN.extraSettings = (root) => {
   root.append(h("h3", {}, "Phụ huynh"), h("section", { class: "card" },
     h("p", { class: "muted" }, "Xem báo cáo học tập, đặt mục tiêu và quản lý nhật ký (cần mã PIN)."),
-    h("a", { class: "btn", href: "#/parent" }, "👪 Dành cho phụ huynh")));
+    h("div", { class: "row" }, h("a", { class: "btn", href: "#/parent" }, "👪 Dành cho phụ huynh"), h("a", { class: "btn ghost", href: "#/guide" }, "📘 Hướng dẫn sử dụng"))));
 
   const out = h("textarea", { class: "input area xfer-code", readonly: true, rows: "4", hidden: true, "aria-label": "Mã chuyển dữ liệu", onfocus: (e) => e.target.select() });
   const actions = h("div", { class: "row", hidden: true });
