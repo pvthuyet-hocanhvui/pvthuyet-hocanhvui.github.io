@@ -87,7 +87,7 @@ const genSoThapPhan = G(
     return choice(`Giá trị của chữ số ${d[k]} trong số ${dstr(d)} là:`, fmt(r6(d[k] * PVAL[k])), shuffle(others).slice(0, 3).map((i) => fmt(r6(d[k] * PVAL[i]))),
       `Chữ số ${d[k]} ở ${PLACES[k]} nên có giá trị ${fmt(r6(d[k] * PVAL[k]))}.`); },
   () => { const t = rnd(1, 9), u = rnd(0, 9), a = rnd(0, 9), b = rnd(1, 9), v = t * 10 + u + (a * 10 + b) / 100;
-    return input(`Viết số thập phân gồm: ${t} chục, ${u} đơn vị, ${a} phần mười, ${b} phần trăm.`, v, `${t * 10 + u} + ${a * 10 + b} phần trăm = ${fmt(v)}.`); },
+    return input(`Viết số thập phân gồm: ${t} chục, ${u} đơn vị, ${a} phần mười, ${b} phần trăm.`, v, `${t * 10 + u} + ${a} phần mười + ${b} phần trăm = ${t * 10 + u} + ${fmt(a / 10)} + ${fmt(b / 100)} = ${fmt(v)}.`); },
   () => { const [ip, ds] = randDecParts(), s = ip + "," + ds;
     const wr = new Set(); while (wr.size < 3) { const [i2, d2] = randDecParts(); if (i2 + "," + d2 !== s) wr.add(readDec(i2, d2)); }
     return choice(`Số ${s} đọc là:`, readDec(ip, ds), [...wr], `Phần nguyên đọc trước, rồi đọc "phẩy", sau đó đọc phần thập phân.`); },
@@ -113,7 +113,7 @@ const genSoThapPhan = G(
   () => { const p = rnd(1, 3), d = Math.pow(10, p); let n; do { n = rnd(1, d * 2); } while (n % 10 === 0);
     return input(`Viết ${f(n, d)} dưới dạng số thập phân.`, r6(n / d), `Phân số thập phân có mẫu số ${d} nên có ${p} chữ số ở phần thập phân.`); },
   () => { const p = rnd(1, 2), d = Math.pow(10, p); let n; do { n = rnd(1, d * 3); } while (n % d === 0 || n % 10 === 0);
-    return input(`Viết số thập phân ${fmt(n / d)} thành phân số tối giản.`, fr(n, d), `${fmt(n / d)} = ${f(n, d)} = ${fr(n, d)}.`); },
+    return input(`Viết số thập phân ${fmt(n / d)} thành phân số tối giản.`, fr(n, d), `${fmt(n / d)} = ${f(n, d)}${fr(n, d) === f(n, d) ? "" : " = " + fr(n, d)}.`); },
   () => { const d = pick([2, 4, 5, 8, 20, 25, 50]), n = rnd(1, d * 2); let m = n; if (n % d === 0) m = n + 1;
     return input(`Viết phân số ${f(m, d)} dưới dạng số thập phân.`, r6(m / d), `${m} : ${d} = ${fmt(r6(m / d))}.`); }
 );
@@ -154,7 +154,7 @@ const genNhan = G(
   () => { const a = dec(1, 9, rnd(1, 2), 0), b = dec(1, 9, 1, 0);
     return input(`Tính: ${fmt(a)} × ${fmt(b)}`, r6(a * b), `Nhân như số tự nhiên, rồi đếm tổng số chữ số ở phần thập phân của hai thừa số để đặt dấu phẩy.`); },
   () => { const a = rnd(11, 99), b = rnd(11, 99), P = a * b;
-    return input(`Biết ${a} × ${b} = ${P}. Hãy tính ${fmt(a / 10)} × ${fmt(b / 10)}.`, r6(P / 100), `Hai thừa số đều có 1 chữ số thập phân nên tích có 2 chữ số thập phân: ${fmt(r6(P / 100))}.`); },
+    return input(`Biết ${a} × ${b} = ${P}. Hãy tính ${fmt(a / 10)} × ${fmt(b / 10)}.`, r6(P / 100), `${fmt(a / 10)} = ${a} : 10 và ${fmt(b / 10)} = ${b} : 10 nên tích mới giảm đi 10 × 10 = 100 lần so với ${P}: ${P} : 100 = ${fmt(r6(P / 100))}.`); },
   () => { const w = dec(2, 9, 2, 0), n = rnd(6, 24);
     return input(`Mỗi hộp sữa nặng ${fmt(w)} kg. ${n} hộp sữa như thế nặng bao nhiêu ki-lô-gam?`, r6(w * n), `${fmt(w)} × ${n} = ${fmt(r6(w * n))} (kg).`, { unit: "kg" }); },
   () => { const a = dec(2, 30, 1, 0), b = dec(2, 20, 1, 0);
@@ -174,7 +174,7 @@ const genChia = G(
   () => { const d = pick([2, 4, 5, 8, 20, 25]); let n; do { n = rnd(3, 200); } while (n % d === 0);
     return input(`Tính: ${n} : ${d} (thương là số thập phân)`, r6(n / d), `Chia ${n} cho ${d}, thêm dấu phẩy và chữ số 0 vào số bị chia để chia tiếp: ${fmt(r6(n / d))}.`); },
   () => { const D = rnd(2, 99) / 10, q = rnd(2, 30), n = r6(D * q);
-    return input(`Tính: ${fmt(n)} : ${fmt(D)}`, q, `Nhân cả số bị chia và số chia với 10 rồi chia: ${fmt(r6(n * 10))} : ${fmt(r6(D * 10))} = ${q}.`); },
+    return input(`Tính: ${fmt(n)} : ${fmt(D)}`, q, Number.isInteger(D) ? `${fmt(n)} : ${fmt(D)} = ${q}.` : `Nhân cả số bị chia và số chia với 10 để số chia thành số tự nhiên: ${fmt(r6(n * 10))} : ${fmt(r6(D * 10))} = ${q}.`); },
   () => { const D = pick([0.1, 0.01, 0.5, 0.25, 0.2, 0.05]), m = r6(1 / D), x = dec(1, 99, 1);
     return input(`Tính: ${fmt(x)} : ${fmt(D)}`, r6(x * m), `Chia cho ${fmt(D)} cũng là nhân với ${fmt(m)}: ${fmt(x)} × ${fmt(m)} = ${fmt(r6(x * m))}.`); },
   () => { const q = rnd(11, 99), D = rnd(11, 40), P = q * D;
@@ -221,11 +221,11 @@ const genDoiDonVi = G(
     () => { const a = rnd(1, 9), b = rnd(1, 59); return input(`${a} phút ${b} giây = ? giây`, a * 60 + b, `${a} phút = ${a * 60} giây.`, { unit: "giây" }); },
     () => { const a = rnd(1, 9), b = rnd(1, 11); return input(`${a} năm ${b} tháng = ? tháng`, a * 12 + b, `1 năm = 12 tháng nên ${a} năm = ${a * 12} tháng.`, { unit: "tháng" }); },
     () => { const m = 3 * rnd(5, 80); return input(`${m} phút = ? giờ`, r6(m / 60), `${m} : 60 = ${fmt(r6(m / 60))} (giờ).`, { unit: "giờ" }); },
-    () => { const x = dec(1, 50, 1, 0); return input(`${fmt(x)} ha = ? m²`, r6(x * 10000), `1 ha = 10 000 m².`, { unit: "m²" }); },
+    () => { const x = dec(1, 50, 1, 0); return input(`${fmt(x)} ha = ? m²`, r6(x * 10000), `1 ha = 10 000 m² nên nhân với 10 000: ${fmt(x)} × 10 000 = ${fmt(r6(x * 10000))}.`, { unit: "m²" }); },
     () => { const v = rnd(1, 500) * 100; return input(`${fmt(v)} m² = ? ha`, r6(v / 10000), `1 ha = 10 000 m² nên chia cho 10 000.`, { unit: "ha" }); },
-    () => { const x = dec(1, 20, 2, 0); return input(`${fmt(x)} m³ = ? lít`, r6(x * 1000), `1 m³ = 1000 lít.`, { unit: "lít" }); },
+    () => { const x = dec(1, 20, 2, 0); return input(`${fmt(x)} m³ = ? lít`, r6(x * 1000), `1 m³ = 1000 lít nên nhân với 1000: ${fmt(x)} × 1000 = ${fmt(r6(x * 1000))}.`, { unit: "lít" }); },
     () => { const v = rnd(1, 500) * 10; return input(`${fmt(v)} lít = ? m³`, r6(v / 1000), `1000 lít = 1 m³ nên chia cho 1000.`, { unit: "m³" }); },
-    () => { const x = dec(1, 9, 2, 0); return input(`${fmt(x)} lít = ? ml`, r6(x * 1000), `1 lít = 1000 ml.`, { unit: "ml" }); }
+    () => { const x = dec(1, 9, 2, 0); return input(`${fmt(x)} lít = ? ml`, r6(x * 1000), `1 lít = 1000 ml nên nhân với 1000: ${fmt(x)} × 1000 = ${fmt(r6(x * 1000))}.`, { unit: "ml" }); }
   ])()
 );
 
@@ -289,9 +289,9 @@ const genTiLe = G(
   () => { const N = pick([50000, 100000, 20000]), x = rnd(2, 30), km = r6(x * N / 100000);
     return input(`Bản đồ có tỉ lệ 1 : ${fmt(N)}. Quãng đường từ nhà đến trường vẽ trên bản đồ dài ${x} cm. Quãng đường thực tế dài bao nhiêu ki-lô-mét?`, km, `${x} × ${fmt(N)} = ${fmt(x * N)} cm = ${fmt(km)} km.`, { unit: "km" }); },
   () => { const a = rnd(1, 6), b = rnd(a + 1, 9), k = rnd(2, 12), S = k * (a + b), lg = Math.random() < 0.5;
-    return input(`Tổng của hai số là ${S}. Tỉ số của hai số là ${a}:${b} (số thứ nhất là ${a} phần, số thứ hai là ${b} phần). Tìm số ${lg ? "lớn" : "bé"}.`, lg ? k * b : k * a, `Tổng số phần: ${a} + ${b} = ${a + b}; mỗi phần: ${S} : ${a + b} = ${k}.`); },
+    return input(`Tổng của hai số là ${S}. Tỉ số của hai số là ${a}:${b} (số thứ nhất là ${a} phần, số thứ hai là ${b} phần). Tìm số ${lg ? "lớn" : "bé"}.`, lg ? k * b : k * a, `Tổng số phần: ${a} + ${b} = ${a + b}; mỗi phần: ${S} : ${a + b} = ${k}; số ${lg ? "lớn" : "bé"} có ${lg ? b : a} phần: ${k} × ${lg ? b : a} = ${lg ? k * b : k * a}.`); },
   () => { const a = rnd(1, 6), b = rnd(a + 1, 9), k = rnd(2, 12), D = k * (b - a);
-    return input(`Hiệu của hai số là ${D}. Tỉ số của số bé và số lớn là ${a}:${b}. Tìm số lớn.`, k * b, `Hiệu số phần: ${b} − ${a} = ${b - a}; mỗi phần: ${D} : ${b - a} = ${k}.`); },
+    return input(`Hiệu của hai số là ${D}. Tỉ số của số bé và số lớn là ${a}:${b}. Tìm số lớn.`, k * b, `Hiệu số phần: ${b} − ${a} = ${b - a}; mỗi phần: ${D} : ${b - a} = ${k}; số lớn có ${b} phần: ${k} × ${b} = ${k * b}.`); },
   () => { let a, b; do { a = rnd(2, 40); b = rnd(2, 40); } while (a === b || gcd(a, b) === 1);
     return input(`Tìm tỉ số của ${a} và ${b} (viết dưới dạng phân số tối giản).`, fr(a, b), `${a} : ${b} = ${eq(a, b)}.`); }
 );
@@ -339,7 +339,7 @@ const genHinhTron = G(
 const dimv = () => (Math.random() < 0.25 ? dec(2, 15, 1, 0) : rnd(2, 20));
 const genHinhHop = G(
   () => { const a = dimv(), b = dimv(), h = dimv(), s = r6((a + b) * 2 * h); return input(`Hình hộp chữ nhật có chiều dài ${fmt(a)} cm, chiều rộng ${fmt(b)} cm, chiều cao ${fmt(h)} cm. Tính diện tích xung quanh.`, s, `Sxq = (dài + rộng) × 2 × cao = (${fmt(a)} + ${fmt(b)}) × 2 × ${fmt(h)} = ${fmt(s)} (cm²).`, { unit: "cm²" }); },
-  () => { const a = dimv(), b = dimv(), h = dimv(), sx = r6((a + b) * 2 * h), st = r6(sx + 2 * a * b); return input(`Hình hộp chữ nhật có chiều dài ${fmt(a)} dm, chiều rộng ${fmt(b)} dm, chiều cao ${fmt(h)} dm. Tính diện tích toàn phần.`, st, `Sxq = ${fmt(sx)}; hai đáy: 2 × ${fmt(a)} × ${fmt(b)} = ${fmt(r6(2 * a * b))}; Stp = ${fmt(st)} (dm²).`, { unit: "dm²" }); },
+  () => { const a = dimv(), b = dimv(), h = dimv(), sx = r6((a + b) * 2 * h), st = r6(sx + 2 * a * b); return input(`Hình hộp chữ nhật có chiều dài ${fmt(a)} dm, chiều rộng ${fmt(b)} dm, chiều cao ${fmt(h)} dm. Tính diện tích toàn phần.`, st, `Sxq = (${fmt(a)} + ${fmt(b)}) × 2 × ${fmt(h)} = ${fmt(sx)}; diện tích hai đáy: 2 × ${fmt(a)} × ${fmt(b)} = ${fmt(r6(2 * a * b))}; Stp = Sxq + diện tích hai đáy = ${fmt(sx)} + ${fmt(r6(2 * a * b))} = ${fmt(st)} (dm²).`, { unit: "dm²" }); },
   () => { const a = dimv(), b = dimv(), h = dimv(), V = r6(a * b * h); return input(`Tính thể tích hình hộp chữ nhật có chiều dài ${fmt(a)} cm, chiều rộng ${fmt(b)} cm, chiều cao ${fmt(h)} cm.`, V, `V = dài × rộng × cao = ${fmt(a)} × ${fmt(b)} × ${fmt(h)} = ${fmt(V)} (cm³).`, { unit: "cm³" }); },
   () => { const a = Math.random() < 0.3 ? dec(2, 12, 1, 0) : rnd(1, 15); return input(`Tính diện tích xung quanh của hình lập phương có cạnh ${fmt(a)} cm.`, r6(4 * a * a), `Sxq = cạnh × cạnh × 4 = ${fmt(a)} × ${fmt(a)} × 4 = ${fmt(r6(4 * a * a))} (cm²).`, { unit: "cm²" }); },
   () => { const a = Math.random() < 0.3 ? dec(2, 12, 1, 0) : rnd(1, 15); return input(`Một hình lập phương có cạnh ${fmt(a)} dm. Tính diện tích toàn phần của hình đó.`, r6(6 * a * a), `Stp = cạnh × cạnh × 6 = ${fmt(a)} × ${fmt(a)} × 6 = ${fmt(r6(6 * a * a))} (dm²).`, { unit: "dm²" }); },
@@ -360,23 +360,23 @@ const timeWrongs = (T, fmtT) => {
 const hm = (T) => ts(Math.floor(T / 60), T % 60);
 const ms = (T) => tss(Math.floor(T / 60), T % 60);
 const genThoiGian = G(
-  () => { const a = rnd(10, 400), b = rnd(10, 400), T = a + b;
-    return choice(`Tính: ${hm(a)} + ${hm(b)}`, hm(T), timeWrongs(T, hm), `Cộng giờ với giờ, phút với phút (60 phút = 1 giờ): ${hm(T)}.`); },
-  () => { let a = rnd(60, 500), b = rnd(10, 300); if (a <= b) [a, b] = [b + 20, a]; const T = a - b;
-    return choice(`Tính: ${hm(a)} − ${hm(b)}`, hm(T), timeWrongs(T, hm), `Đổi 1 giờ ra 60 phút khi cần để trừ: kết quả ${hm(T)}.`); },
+  () => { const a = rnd(10, 400), b = rnd(10, 400), T = a + b, raw = ts(Math.floor(a / 60) + Math.floor(b / 60), a % 60 + b % 60);
+    return choice(`Tính: ${hm(a)} + ${hm(b)}`, hm(T), timeWrongs(T, hm), `Cộng giờ với giờ, phút với phút: ${hm(a)} + ${hm(b)} = ${raw}${raw !== hm(T) ? `; đổi 60 phút = 1 giờ được ${hm(T)}` : ""}.`); },
+  () => { let a = rnd(60, 500), b = rnd(10, 300); if (a <= b) [a, b] = [b + 20, a]; const T = a - b, borrow = a % 60 < b % 60;
+    return choice(`Tính: ${hm(a)} − ${hm(b)}`, hm(T), timeWrongs(T, hm), `Trừ giờ với giờ, phút với phút. ${borrow ? `Phút không đủ trừ nên đổi 1 giờ = 60 phút: ${ts(Math.floor(a / 60) - 1, a % 60 + 60)} − ${hm(b)} = ` : `${hm(a)} − ${hm(b)} = `}${hm(T)}.`); },
   () => { const a = rnd(20, 130), n = rnd(2, 5), T = a * n;
     return choice(`Tính: ${hm(a)} × ${n}`, hm(T), timeWrongs(T, hm), `${hm(a)} × ${n} = ${T} phút = ${hm(T)}.`); },
   () => { const n = rnd(2, 5), q = rnd(15, 120), T = q * n;
-    return choice(`Tính: ${hm(T)} : ${n}`, hm(q), timeWrongs(q, hm), `Đổi ${hm(T)} = ${T} phút; ${T} : ${n} = ${q} phút = ${hm(q)}.`); },
+    return choice(`Tính: ${hm(T)} : ${n}`, hm(q), timeWrongs(q, hm), `${T >= 60 ? `Đổi ${hm(T)} = ${T} phút; ` : ""}${T} : ${n} = ${q} phút${q >= 60 ? ` = ${hm(q)}` : ""}.`); },
   () => { const a = rnd(2, 9), b = rnd(10, 59), c = rnd(2, 9), d = rnd(10, 59), T = (a + c) * 60 + b + d;
     return input(`${a} giờ ${b} phút + ${c} giờ ${d} phút = ? phút`, T, `Đổi ra phút: ${a * 60 + b} + ${c * 60 + d} = ${T} (phút).`, { unit: "phút" }); },
-  () => { const a = rnd(5, 59), b = rnd(5, 59), T = a * 60 + b + rnd(10, 100);
-    return choice(`Tính: ${ms(a * 60 + b)} + ${ms(T - a * 60 - b)}`, ms(T), timeWrongs(T, ms), `Cộng giây với giây (60 giây = 1 phút): ${ms(T)}.`); },
+  () => { const a = rnd(5, 59), b = rnd(5, 59), T = a * 60 + b + rnd(10, 100), s2 = T - a * 60 - b, raw = tss(a + Math.floor(s2 / 60), b + s2 % 60);
+    return choice(`Tính: ${ms(a * 60 + b)} + ${ms(s2)}`, ms(T), timeWrongs(T, ms), `Cộng phút với phút, giây với giây: ${ms(a * 60 + b)} + ${ms(s2)} = ${raw}${raw !== ms(T) ? `; đổi 60 giây = 1 phút được ${ms(T)}` : ""}.`); },
   () => { const h = rnd(6, 15), m = rnd(1, 11) * 5, d = rnd(20, 200), T = h * 60 + m + d, end = (T / 60 | 0) + "|" + (T % 60);
     const f2 = (x) => ts(Math.floor(x / 60), x % 60), nm = pick(names);
     return choice(`${nm} bắt đầu làm bài lúc ${f2(h * 60 + m)} và làm trong ${f2(d)}. Hỏi ${nm} nộp bài lúc mấy giờ?`, f2(T), timeWrongs(T, f2), `${f2(h * 60 + m)} + ${f2(d)} = ${f2(T)}.`); },
   () => { const h = rnd(6, 16), m = rnd(0, 11) * 5, d = rnd(20, 240), s = h * 60 + m;
-    return input(`Một chuyến tàu khởi hành lúc ${ts(h, m)} và đến ga cuối lúc ${ts(Math.floor((s + d) / 60), (s + d) % 60)}. Chuyến tàu đó đi hết bao nhiêu phút?`, d, `Lấy thời điểm đến trừ thời điểm đi: ${d} phút.`, { unit: "phút" }); },
+    return input(`Một chuyến tàu khởi hành lúc ${ts(h, m)} và đến ga cuối lúc ${ts(Math.floor((s + d) / 60), (s + d) % 60)}. Chuyến tàu đó đi hết bao nhiêu phút?`, d, `Thời gian đi = giờ đến − giờ khởi hành: ${ts(Math.floor((s + d) / 60), (s + d) % 60)} − ${ts(h, m)} = ${hm(d)}${d >= 60 ? ` = ${d} phút` : ""}.`, { unit: "phút" }); },
   () => { const a = rnd(2, 5), n = rnd(3, 6), b = rnd(0, 5) * 10;
     return input(`Mỗi buổi tập bơi của ${pick(names)} kéo dài ${ts(a, b)}. Hỏi ${n} buổi tập như thế kéo dài bao nhiêu phút?`, (a * 60 + b) * n, `Mỗi buổi ${a * 60 + b} phút; ${n} buổi: ${(a * 60 + b) * n} phút.`, { unit: "phút" }); },
   () => { const T = rnd(5, 40) * 6, n = pick([2, 3, 4, 5, 6]), tot = T * n;
@@ -402,13 +402,13 @@ const genVanToc = G(
   () => { const k = rnd(1, 20);
     return input(`Đổi vận tốc: ${18 * k} km/giờ = ? m/giây`, 5 * k, `1 km/giờ = 1000 m : 3600 giây; ${18 * k} × 1000 : 3600 = ${5 * k} (m/giây).`, { unit: "m/giây" }); },
   () => { const k = rnd(1, 20);
-    return input(`Đổi vận tốc: ${k} m/giây = ? km/giờ`, r6(k * 3.6), `${k} m/giây = ${k} × 3600 m/giờ = ${fmt(k * 3.6)} km/giờ.`, { unit: "km/giờ" }); },
+    return input(`Đổi vận tốc: ${k} m/giây = ? km/giờ`, r6(k * 3.6), `1 m/giây = 3600 m/giờ = 3,6 km/giờ; ${k} × 3600 : 1000 = ${fmt(k * 3.6)} (km/giờ).`, { unit: "km/giờ" }); },
   () => { const t1 = pick([1, 2, 2.5, 3, 4]), t2 = pick([1.5, 2, 2.5, 3, 5]), v1 = rnd(8, 18) * 5, v2 = rnd(8, 18) * 5, s1 = r6(v1 * t1), s2 = r6(v2 * t2);
     if (v1 === v2) return input(`Xe A đi ${fmt(s1)} km trong ${fmt(t1)} giờ. Tính vận tốc của xe A.`, v1, `${fmt(s1)} : ${fmt(t1)} = ${v1} (km/giờ).`, { unit: "km/giờ" });
     return choice(`Xe A đi ${fmt(s1)} km hết ${fmt(t1)} giờ, xe B đi ${fmt(s2)} km hết ${fmt(t2)} giờ. Xe nào đi nhanh hơn?`, v1 > v2 ? "Xe A" : "Xe B", ["Xe A", "Xe B", "Hai xe nhanh như nhau"].filter((x) => x !== (v1 > v2 ? "Xe A" : "Xe B")), `Vận tốc xe A: ${v1} km/giờ; xe B: ${v2} km/giờ.`); },
   () => { const h = rnd(6, 9), m = rnd(0, 5) * 10, v = rnd(6, 15) * 4, t = pick([1, 1.5, 2, 2.5, 3]), s = r6(v * t), st = h * 60 + m, T = st + t * 60;
     const f2 = (x) => ts(Math.floor(x / 60), x % 60);
-    return choice(`Một ô tô khởi hành lúc ${f2(st)}, đi với vận tốc ${v} km/giờ để đến nơi cách đó ${fmt(s)} km. Hỏi ô tô đến nơi lúc mấy giờ?`, f2(T), timeWrongs(T, f2), `Thời gian đi: ${fmt(s)} : ${v} = ${fmt(t)} giờ = ${f2(t * 60)}; đến lúc ${f2(T)}.`); }
+    return choice(`Một ô tô khởi hành lúc ${f2(st)}, đi với vận tốc ${v} km/giờ để đến nơi cách đó ${fmt(s)} km. Hỏi ô tô đến nơi lúc mấy giờ?`, f2(T), timeWrongs(T, f2), `Thời gian đi: ${fmt(s)} : ${v} = ${fmt(t)} giờ${t % 1 ? ` = ${f2(t * 60)}` : ""}; đến lúc ${f2(st)} + ${f2(t * 60)} = ${f2(T)}.`); }
 );
 
 // ---------- 14. Thống kê và xác suất ----------
@@ -485,9 +485,9 @@ const genPhanTramNC = G(
   () => { const a = pick([10, 20, 30, 40]);
     return input(`Giá một mặt hàng tăng ${a}%, sau đó lại giảm ${a}% so với giá đã tăng. Cuối cùng giá mặt hàng đó giảm bao nhiêu phần trăm so với giá ban đầu?`, a * a / 100, `Giả sử giá ban đầu là 100: sau khi tăng được ${100 + a}; giảm ${a}% còn ${100 + a} × ${100 - a} : 100 = ${(100 + a) * (100 - a) / 100}. Giảm ${100 - (100 + a) * (100 - a) / 100}%.`, { unit: "%" }); },
   () => { const P = rnd(1, 50) * 1000000, r = rnd(4, 9), t = rnd(1, 3);
-    return input(`Bác Lan gửi tiết kiệm ${tien(P)} với lãi suất ${r}% một năm (lãi mỗi năm tính theo số tiền gửi ban đầu). Sau ${t} năm, bác nhận được tiền lãi là bao nhiêu đồng?`, P / 100 * r * t, `Lãi một năm: ${fmt(P)} × ${r} : 100 = ${fmt(P / 100 * r)} đồng; ${t} năm: ${fmt(P / 100 * r * t)} đồng.`, { unit: "đồng" }); },
+    return input(`Bác Lan gửi tiết kiệm ${tien(P)} với lãi suất ${r}% một năm (lãi mỗi năm tính theo số tiền gửi ban đầu). Sau ${t} năm, bác nhận được tiền lãi là bao nhiêu đồng?`, P / 100 * r * t, `Lãi một năm: ${fmt(P)} × ${r} : 100 = ${fmt(P / 100 * r)} đồng${t > 1 ? `; ${t} năm: ${fmt(P / 100 * r)} × ${t} = ${fmt(P / 100 * r * t)} đồng` : ""}.`, { unit: "đồng" }); },
   () => { const P = rnd(1, 50) * 1000000, r = rnd(4, 9);
-    return input(`Gửi tiết kiệm ${tien(P)} với lãi suất ${r}% một năm. Hết 1 năm, cả tiền gốc lẫn lãi là bao nhiêu đồng?`, P + P / 100 * r, `Tiền lãi: ${fmt(P / 100 * r)} đồng; gốc và lãi: ${fmt(P + P / 100 * r)} (đồng).`, { unit: "đồng" }); },
+    return input(`Gửi tiết kiệm ${tien(P)} với lãi suất ${r}% một năm. Hết 1 năm, cả tiền gốc lẫn lãi là bao nhiêu đồng?`, P + P / 100 * r, `Tiền lãi: ${fmt(P)} × ${r} : 100 = ${fmt(P / 100 * r)} đồng; gốc và lãi: ${fmt(P)} + ${fmt(P / 100 * r)} = ${fmt(P + P / 100 * r)} (đồng).`, { unit: "đồng" }); },
   () => { const b = rnd(5, 40) * 100, p = pick([4, 5, 8, 10, 12, 15, 20]);
     return input(`Dân số một xã năm ngoái là ${fmt(b)} người, năm nay tăng ${p}%. Dân số của xã năm nay là bao nhiêu người?`, b + b / 100 * p, `Số người tăng thêm: ${fmt(b)} × ${p} : 100 = ${fmt(b / 100 * p)}; dân số năm nay: ${fmt(b + b / 100 * p)} (người).`, { unit: "người" }); },
   () => { const B = rnd(1, 15) * 20, p = pick([40, 45, 50, 60, 65, 70, 75, 80]), A = B * p / 100, w = Math.random() < 0.5;
@@ -573,21 +573,23 @@ const genTinhNhanhTimX = G(
 );
 
 // ---------- Nâng cao 5. Năng suất, làm chung ----------
+const sumF = (a, b, op) => { const l = lcm(a, b), x = l / a, y = l / b, n = op === "+" ? x + y : x - y, head = `${f(1, a)} ${op} ${f(1, b)}`;
+  return x === 1 && y === 1 ? `${head} = ${eq(n, l)}` : `${head} = ${f(x, l)} ${op} ${f(y, l)} = ${eq(n, l)}`; };
 const genNangSuat = G(
   () => { const m = rnd(1, 3), n = rnd(1, 3), k = rnd(1, 2), a = k * m * (m + n), b = k * n * (m + n), t = k * m * n, [x, y] = two();
-    return input(`${x} làm một mình xong một công việc trong ${a} giờ, ${y} làm một mình xong công việc đó trong ${b} giờ. Nếu hai bạn cùng làm thì sau mấy giờ xong công việc?`, t, `Mỗi giờ ${x} làm được ${f(1, a)}, ${y} làm được ${f(1, b)} công việc; cả hai làm được ${f(b + a, a * b)} = ${fr(a + b, a * b)} công việc mỗi giờ. Thời gian: ${t} giờ.`, { unit: "giờ" }); },
+    return input(`${x} làm một mình xong một công việc trong ${a} giờ, ${y} làm một mình xong công việc đó trong ${b} giờ. Nếu hai bạn cùng làm thì sau mấy giờ xong công việc?`, t, `Mỗi giờ ${x} làm được ${f(1, a)}, ${y} làm được ${f(1, b)} công việc; cả hai làm được ${sumF(a, b, "+")} công việc mỗi giờ. Thời gian: ${t} giờ.`, { unit: "giờ" }); },
   () => { const m = rnd(1, 3), n = rnd(1, 3), k = rnd(1, 2), a = k * m * (m + n), b = k * n * (m + n), t = k * m * n;
-    return input(`Vòi thứ nhất chảy một mình đầy bể trong ${a} giờ, vòi thứ hai chảy một mình đầy bể trong ${b} giờ. Nếu mở cả hai vòi cùng lúc thì sau bao nhiêu giờ bể đầy?`, t, `Một giờ vòi thứ nhất chảy ${f(1, a)} bể, vòi thứ hai chảy ${f(1, b)} bể. Cả hai: ${f(1, a)} + ${f(1, b)} = ${fr(a + b, a * b)} bể. Thời gian đầy bể: ${t} giờ.`, { unit: "giờ" }); },
+    return input(`Vòi thứ nhất chảy một mình đầy bể trong ${a} giờ, vòi thứ hai chảy một mình đầy bể trong ${b} giờ. Nếu mở cả hai vòi cùng lúc thì sau bao nhiêu giờ bể đầy?`, t, `Một giờ vòi thứ nhất chảy ${f(1, a)} bể, vòi thứ hai chảy ${f(1, b)} bể. Cả hai: ${sumF(a, b, "+")} bể. Thời gian đầy bể: ${t} giờ.`, { unit: "giờ" }); },
   () => { const m = rnd(1, 3), n = rnd(m + 1, 4), k = rnd(2, 3), a = k * m * (n - m), b = k * n * (n - m), t = k * m * n;
-    return input(`Một bể có hai vòi: vòi chảy vào làm đầy bể không nước trong ${a} giờ, vòi xả làm cạn bể đầy nước trong ${b} giờ. Bể đang cạn, nếu mở cả hai vòi cùng lúc thì sau mấy giờ bể đầy?`, t, `Mỗi giờ vòi chảy vào ${f(1, a)} bể, vòi xả ${f(1, b)} bể. Mỗi giờ bể đầy thêm ${f(1, a)} − ${f(1, b)} = ${fr(b - a, a * b)} bể, nên cần ${t} giờ.`, { unit: "giờ" }); },
+    return input(`Một bể có hai vòi: vòi chảy vào làm đầy bể không nước trong ${a} giờ, vòi xả làm cạn bể đầy nước trong ${b} giờ. Bể đang cạn, nếu mở cả hai vòi cùng lúc thì sau mấy giờ bể đầy?`, t, `Mỗi giờ vòi chảy vào ${f(1, a)} bể, vòi xả ${f(1, b)} bể. Mỗi giờ bể đầy thêm ${sumF(a, b, "−")} bể, nên cần ${t} giờ.`, { unit: "giờ" }); },
   () => { let n1, d1, n2, W; do { n1 = pick([4, 5, 6, 8, 10, 12, 15]); d1 = rnd(4, 20); W = n1 * d1; n2 = n1 + pick([-2, 2, 3, 4, 5, 6]); } while (n2 < 2 || W % n2 !== 0);
     return input(`${n1} công nhân làm xong một đoạn đường trong ${d1} ngày. Hỏi nếu có ${n2} công nhân (năng suất mỗi người như nhau) thì làm xong đoạn đường đó trong bao nhiêu ngày?`, W / n2, `Tổng số công: ${n1} × ${d1} = ${W}. ${n2} công nhân làm xong trong ${W} : ${n2} = ${W / n2} (ngày).`, { unit: "ngày" }); },
   () => { const p = rnd(4, 40) * 2, t = pick([1.5, 2, 2.5, 3, 3.5, 4, 5, 6]), N = r6(p * t);
     return input(`Một máy làm được ${p} sản phẩm mỗi giờ. Hỏi máy đó làm xong ${fmt(N)} sản phẩm trong bao nhiêu giờ?`, t, `${fmt(N)} : ${p} = ${fmt(t)} (giờ).`, { unit: "giờ" }); },
   () => { const [a, b] = pick([[1, 3], [2, 5], [3, 4], [2, 3], [1, 4], [3, 5], [1, 5]]), k = rnd(1, 6), d = a * k, T = b * k, ask = rnd(0, 1);
-    return input(`Một người làm ${f(a, b)} công việc trong ${d} ngày. Nếu giữ nguyên năng suất, ${ask ? `người đó cần làm thêm bao nhiêu ngày nữa để xong công việc?` : `người đó làm xong cả công việc trong bao nhiêu ngày?`}`, ask ? T - d : T, `${d} ngày làm được ${f(a, b)} công việc nên 1 ngày làm được ${f(1, T)} công việc. Cả công việc: ${T} ngày${ask ? `; còn lại ${T} − ${d} = ${T - d} ngày` : ""}.`, { unit: "ngày" }); },
+    return input(`Một người làm ${f(a, b)} công việc trong ${d} ngày. Nếu giữ nguyên năng suất, ${ask ? `người đó cần làm thêm bao nhiêu ngày nữa để xong công việc?` : `người đó làm xong cả công việc trong bao nhiêu ngày?`}`, ask ? T - d : T, `${d} ngày làm được ${f(a, b)} công việc${d > 1 ? ` nên 1 ngày làm được ${f(1, T)} công việc` : ""}. Cả công việc: ${T} ngày${ask ? `; còn lại ${T} − ${d} = ${T - d} ngày` : ""}.`, { unit: "ngày" }); },
   () => { let a, b, c; do { a = pick([6, 10, 12, 15, 20, 30]); b = pick([6, 10, 12, 15, 20, 30]); c = rnd(1, 5); } while (c * (a + b) >= a * b);
-    return input(`Làm một mình, Hoa xong việc trong ${a} ngày, Lan xong việc trong ${b} ngày. Nếu hai bạn cùng làm ${c} ngày thì được bao nhiêu phần công việc? (viết phân số tối giản)`, fr(c * (a + b), a * b), `Mỗi ngày làm được ${f(1, a)} + ${f(1, b)} = ${fr(a + b, a * b)}; ${c} ngày: ${eq(c * (a + b), a * b)} công việc.`); },
+    return input(`Làm một mình, Hoa xong việc trong ${a} ngày, Lan xong việc trong ${b} ngày. Nếu hai bạn cùng làm ${c} ngày thì được bao nhiêu phần công việc? (viết phân số tối giản)`, fr(c * (a + b), a * b), `Mỗi ngày làm được ${sumF(a, b, "+")}${c > 1 ? `; ${c} ngày: ${c} × ${fr(a + b, a * b)} = ${fr(c * (a + b), a * b)}` : ""} công việc.`); },
   () => { const a = pick([5, 6, 10, 12, 15, 20, 30]), n = rnd(1, 5), N = n * 60 / a;
     return input(`Một thợ làm xong 1 sản phẩm hết ${a} phút. Hỏi trong ${n} giờ làm liên tục, người thợ đó làm được bao nhiêu sản phẩm?`, N, `${n} giờ = ${n * 60} phút; ${n * 60} : ${a} = ${N} (sản phẩm).`, { unit: "sản phẩm" }); }
 );
