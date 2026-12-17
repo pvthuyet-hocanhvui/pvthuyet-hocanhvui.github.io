@@ -1,0 +1,59 @@
+/* Gợi ý Toán, Ghép câu, Robot lập trình */
+
+/* ----- Gợi ý Toán ----- */
+.hint-panel{margin:8px 0}
+.btn.small{min-height:36px;padding:6px 12px;font-size:15px}
+.hint-text{background:var(--paper,#fffbea);border:1px solid var(--paperline,#f3dc8a);border-radius:14px;padding:10px 14px;margin:8px auto;max-width:560px;text-align:left;line-height:1.55}
+.hint-text.steps{font-weight:600}
+
+/* ----- Ghép câu ----- */
+.sentence-en{font-size:24px;font-weight:700}
+.sent-answer{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px;margin:10px 0;background:var(--card);border:2px dashed var(--line);border-radius:16px}
+.sent-answer.ok{border-color:var(--good);background:var(--goodbg)}
+.sent-answer.no{border-color:var(--bad);background:var(--badbg)}
+.sent-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0;min-height:48px}
+.word-chip{font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--pri);border-radius:12px;padding:8px 14px;min-height:46px;cursor:pointer;box-shadow:var(--shadow)}
+.word-chip:disabled{opacity:.85;cursor:default}
+.word-chip:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.placeholder{color:var(--muted);font-size:15px}
+
+/* ----- Robot lập trình ----- */
+.robot-hero{display:flex;gap:14px;align-items:center}
+.robot-preview{flex:0 0 auto;display:flex;justify-content:center;align-items:center;min-width:90px}
+.robot-preview.big{padding:14px}
+.robot-levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.robot-level{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;background:var(--card);border:2px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;text-align:center}
+.robot-level b{font-size:26px}
+.robot-level small{font-size:13px;line-height:1.2}
+.robot-level.done{border-color:var(--good)}
+.robot-level.lock{opacity:.5}
+.robot-level .rs{font-size:13px}
+.robot-board{position:relative;display:grid;grid-template-columns:repeat(var(--cols),var(--cell));grid-auto-rows:var(--cell);margin:8px auto;width:max-content;background:#cfe8d5;border:3px solid var(--line);border-radius:14px;overflow:hidden}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .robot-board{background:#274a3a}}
+:root[data-theme="dark"] .robot-board{background:#274a3a}
+.robot-cell{position:relative;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cell) * .55);border:1px solid rgba(0,0,0,.08);line-height:1}
+.robot-cell.wall{background:#a98467}
+.robot-cell .flag,.robot-cell .star{position:absolute;font-size:calc(var(--cell) * .6)}
+.robot-cell .star.got{opacity:.15;transform:scale(.7)}
+.robot-sprite{position:absolute;left:0;top:0;transition:transform .4s ease;display:flex;align-items:center;justify-content:center;z-index:2;pointer-events:none}
+.robot-body{display:flex;align-items:center;justify-content:center}
+.robot-arrow{position:absolute;inset:0;transition:transform .3s ease;color:#ff5722;font-size:calc(var(--cell) * .28);line-height:1;text-align:center;text-shadow:0 0 3px #fff}
+.robot-sprite.bump{animation:rbump .35s}
+@keyframes rbump{0%,100%{margin-left:0}25%{margin-left:-6px}75%{margin-left:6px}}
+.robot-prog{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;min-height:56px}
+.robot-palette{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.rb-reps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;width:100%}
+.rb{font:inherit;font-weight:700;color:#fff;border:0;border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer}
+.rb.big{font-size:17px;min-height:52px;padding:10px 16px}
+.rb-F{background:#2f80ed}
+.rb-L{background:#f5a623;color:#2b2a1c}
+.rb-R{background:#ab47bc}
+.rb-rep-add{background:#26a69a}
+.rb-out{background:#546e7a}
+.rb:focus-visible,.rb-head:focus-visible,.rb-del:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rb-rep{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;border:2px solid #26a69a;border-radius:14px;background:rgba(38,166,154,.1)}
+.rb-rep.on{box-shadow:0 0 0 3px var(--acc)}
+.rb-head{font:inherit;font-weight:700;border:0;background:#26a69a;color:#fff;border-radius:10px;padding:6px 10px;min-height:40px;cursor:pointer}
+.rb-body{display:flex;flex-wrap:wrap;gap:6px;min-width:80px}
+.rb-del{font:inherit;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;padding:4px 8px;min-height:40px}
+@media(prefers-reduced-motion:reduce){.robot-sprite,.robot-arrow{transition:none}.robot-sprite.bump{animation:none}}
