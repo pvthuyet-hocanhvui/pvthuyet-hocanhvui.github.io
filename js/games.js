@@ -2,7 +2,7 @@
 (function () {
 const { h } = EN;
 
-const back = () => h("a", { class: "back", href: "#/more" }, "← Luyện thêm");
+const back = () => h("a", { class: "back", href: "#/games" }, "← Trò chơi");
 const starsLine = (pct) => {
   const n = EN.starsFor(pct);
   return h("div", { class: "stars big" + (n ? " on" : ""), "aria-label": `${n} trên 3 sao` }, "★".repeat(n) + "☆".repeat(3 - n));
@@ -219,7 +219,7 @@ function runTimes(root, T) {
       h("div", { class: "row center" },
         h("button", { class: "btn good", type: "button", onclick: () => runTimes(root, T) }, "🔁 Chơi lại"),
         h("button", { class: "btn ghost", type: "button", onclick: () => { root.textContent = ""; EN.routes.times(root); } }, "⚙️ Đổi bảng"),
-        h("a", { class: "btn ghost", href: "#/more" }, "← Luyện thêm"))));
+        h("a", { class: "btn ghost", href: "#/games" }, "← Trò chơi"))));
   }
 
   root.textContent = "";
@@ -528,7 +528,7 @@ EN.routes.dictation = (root) => {
       h("div", { class: "list" }, res.map((r) => h("div", { class: "item" }, h("b", {}, `${r.pct}%`), r.text))),
       h("div", { class: "row center" },
         h("button", { class: "btn good", type: "button", onclick: start }, "🔁 Chơi lại"),
-        h("a", { class: "btn ghost", href: "#/more" }, "← Luyện thêm"))));
+        h("a", { class: "btn ghost", href: "#/games" }, "← Trò chơi"))));
   }
 
   root.append(back(), h("h2", {}, "🎧 Luyện nghe chính tả"), chips, box);
