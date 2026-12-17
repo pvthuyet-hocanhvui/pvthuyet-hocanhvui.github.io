@@ -49,6 +49,8 @@ EN.routes.home = (root) => {
     h("span", { class: "dicon" }, dd ? "✅" : "🎯"),
     h("div", { class: "sbody" }, h("b", {}, dd ? "Đã xong thử thách hôm nay" : "Thử thách hôm nay"), h("small", {}, dd ? "Mai quay lại nhận thử thách mới nhé!" : "5 câu nhiều môn · nhận thêm 5 ⭐")),
     h("span", { class: "chev", "aria-hidden": "true" }, "›")));
+  const sg = EN.suggestionCard && EN.suggestionCard();
+  if (sg) root.append(sg);
 
   root.append(h("h3", {}, "Em học lớp mấy?"),
     h("div", { class: "grades" }, [1, 2, 3, 4, 5].map((n) =>
@@ -244,7 +246,7 @@ function route() {
   EN.updateHeader();
   const ENGLISH = ["english", "flash", "quiz", "listen", "sentence", "speak", "dialogues", "dialogue", "words"];
   const MORE = ["more", "daily", "mistakes", "exam", "shop", "leaderboard", "parent"];
-  const GAMES = ["games", "times", "trace", "dictation", "memory", "scramble", "balloon", "chess", "tetris", "robot", "robotbuild"];
+  const GAMES = ["games", "times", "trace", "dictation", "memory", "scramble", "balloon", "chess", "tetris", "robot", "robotbuild", "riddle"];
   EN.ctx = ENGLISH.includes(name) ? "en" : name;
   const navOn = GAMES.includes(name) ? "games" : MORE.includes(name) ? "more" : name === "progress" || name === "settings" ? name : "home";
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === navOn));
