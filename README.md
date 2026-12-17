@@ -10,7 +10,7 @@
 - **Luyện thông minh** và thẻ **Hôm nay em nên làm gì?**: chọn câu theo chủ đề bé hay sai, nhắc ôn lỗi sai và thẻ từ vựng đến hạn, chỉ mở chủ đề nâng cao khi cơ bản đã vững. Chạy ngay trên máy, không cần máy chủ.
 - Trò chơi **Đố vui dân gian**: câu đố theo 6 nhóm, 3 mức khó, có gợi ý.
 - **Trò chơi** (tab riêng): **robot lập trình** (lắp ráp robot, ghép khối lệnh tiến/quay/lặp qua 10 màn, nhận sao theo số khối lệnh), cờ vua (đấu với máy 3 mức, có gợi ý và đi lại), xếp hình kiểu Tetris, bóng bay toán học, lật thẻ ghi nhớ, xếp chữ cái, bảng cửu chương tính nhanh, tập viết chữ và số bằng ngón tay, nghe viết chính tả (tiếng Việt và tiếng Anh).
-- **Luyện thêm**: thử thách hằng ngày (5 câu nhiều môn, thưởng sao), sổ tay lỗi sai (nhắc ôn theo lịch), đề kiểm tra có bấm giờ (học kì 1, học kì 2, cả năm), cửa hàng, bảng xếp hạng, khu vực phụ huynh.
+- **Thử thách** (tab riêng cạnh Trang chủ): thử thách hằng ngày (5 câu nhiều môn, thưởng sao), gợi ý "Hôm nay em nên làm gì?", luyện thông minh, sổ tay lỗi sai (nhắc ôn theo lịch), đề kiểm tra có bấm giờ (học kì 1, học kì 2, cả năm). **Thêm**: cửa hàng, bảng xếp hạng, khu vực phụ huynh, hướng dẫn cho phụ huynh (`#/guide`), danh sách từ vựng.
 - **Gia đình**: cửa hàng đổi sao lấy nhân vật và khung ảnh, bảng xếp hạng giữa các bé trên cùng thiết bị, khu vực phụ huynh có mã PIN (báo cáo 7 ngày, chủ đề mạnh/yếu, đặt mục tiêu), chuyển dữ liệu sang thiết bị khác bằng mã hoặc tệp (không dùng máy chủ).
 - Nhiều người học trên cùng một thiết bị (ví dụ Cún, Tý): mỗi người có tiến độ riêng, không cần mật khẩu. Dữ liệu lưu trong trình duyệt, không đồng bộ giữa các thiết bị (dùng Chuyển dữ liệu hoặc Sao lưu/Khôi phục để chuyển).
 - Sao, XP, chuỗi ngày, mục tiêu hằng ngày, huy hiệu, biểu đồ 14 ngày; sao theo từng chủ đề; sao lưu/khôi phục tiến độ.
@@ -36,6 +36,6 @@ Mở http://localhost:8000.
 - Khi đổi tệp, tăng `CACHE` trong `sw.js` để máy đã cài nhận bản mới.
 - Tiếng Việt: `js/vi-g1.js` … `js/vi-g5.js`. Chủ đề dạng `quiz` (câu hỏi), `read` (bài đọc hiểu) hoặc `write` (tập làm văn).
 - Tự nhiên và Xã hội, Khoa học, Lịch sử và Địa lí, Tin học: `js/qb-<môn>-g<lớp>.js` (cùng định dạng `quiz`/`read` như Tiếng Việt).
-- Tính năng: `js/quest.js` (thử thách, sổ lỗi sai, đề kiểm tra), `js/games.js` (cửu chương, tập viết, chính tả), `js/fun.js` (bóng bay, lật thẻ, xếp chữ, màn hình Trò chơi), `js/chess-engine.js` + `js/chess-ui.js` (cờ vua), `js/blocks.js` (xếp hình), `js/social.js` (phụ huynh, cửa hàng, xếp hạng, chuyển dữ liệu).
+- Tính năng: `js/quest.js` (thử thách, sổ lỗi sai, đề kiểm tra), `js/games.js` (cửu chương, tập viết, chính tả), `js/fun.js` (bóng bay, lật thẻ, xếp chữ, màn hình Trò chơi), `js/chess-engine.js` + `js/chess-ui.js` (cờ vua), `js/blocks.js` (xếp hình), `js/social.js` (phụ huynh, cửa hàng, xếp hạng, chuyển dữ liệu), `js/guide.js` (hướng dẫn cho phụ huynh, sửa nội dung tại mảng SECTIONS).
 
 Khi đổi file, tăng `CACHE` trong `sw.js` để người dùng nhận bản mới.
