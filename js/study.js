@@ -194,12 +194,13 @@ function runQuestions(root, o) {
     box.textContent = "";
     if (i >= qs.length) return result();
     const q = qs[i], numeric = NUM.test(canon(q.answer));
-    let locked = false;
+    let locked = false, hintPanel = null;
     const fb = h("div", { class: "fb", "aria-live": "polite" });
     const next = h("button", { class: "btn", type: "button", hidden: true, onclick: () => { i++; show(); } }, i + 1 === qs.length ? "Xem kết quả" : "Câu tiếp ➜");
     const finish = (ok, given) => {
       if (locked) return;
       locked = true;
+      if (hintPanel) hintPanel.hidden = true;
       EN.reward(ok, q.tag || o.progKey);
       EN.noteAnswer(q, ok);
       if (ok) right++; else wrong.push(q);
@@ -221,6 +222,20 @@ function runQuestions(root, o) {
       q.visual && h("div", { class: "visual" }, q.visual),
       h("div", { class: "qtext" }, rich(q.text)),
       q.say && h("div", { class: "row center" }, EN.speakBtn(q.say, "🔊 Nghe", false, q.lang || "vi"))));
+
+    const mh = EN.mathHint && EN.mathHint(q);
+    if (mh) {
+      const tipEl = h("div", { class: "hint-text", hidden: true, role: "note" }, "💡 ", mh.tip);
+      const stepEl = h("div", { class: "hint-text steps", hidden: true, role: "note" }, "🔍 Các bước: ", mh.steps ? rich(mh.steps) : "");
+      const tipBtn = h("button", { class: "btn ghost small", type: "button", "aria-expanded": "false", onclick: () => {
+        tipEl.hidden = !tipEl.hidden; tipBtn.setAttribute("aria-expanded", String(!tipEl.hidden));
+      } }, "💡 Gợi ý cách làm");
+      const stepBtn = mh.steps && h("button", { class: "btn ghost small", type: "button", "aria-expanded": "false", onclick: () => {
+        stepEl.hidden = !stepEl.hidden; stepBtn.setAttribute("aria-expanded", String(!stepEl.hidden));
+      } }, "🔍 Xem các bước");
+      hintPanel = h("div", { class: "hint-panel" }, h("div", { class: "row center" }, tipBtn, stepBtn), tipEl, stepEl);
+      box.append(hintPanel);
+    }
 
     if (q.choices) {
       const opts = h("div", { class: "options" }, q.choices.map((c) => {
