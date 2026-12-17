@@ -22,6 +22,7 @@ EN.routes.english = (root) => {
     ["#/flash", "🃏", "Thẻ từ vựng", `${due} thẻ cần học/ôn`],
     ["#/quiz", "📝", "Trắc nghiệm", "10 câu hỗn hợp"],
     ["#/listen", "🎧", "Luyện nghe", "Nghe và chọn đáp án"],
+    ["#/sentence", "🧩", "Ghép câu", "Sắp xếp từ, nghe và chọn nghĩa"],
     ["#/speak", "🎤", "Luyện nói", EN.canListen ? "Chấm điểm phát âm" : "Nghe mẫu & tự đọc"],
     ["#/dialogues", "💬", "Hội thoại", `${lv.dialogues.length} bài mẫu`],
     ["#/words", "📖", "Danh sách từ", `${pool.length} từ`]
@@ -241,9 +242,9 @@ function route() {
   document.body.classList.toggle("kids", EN.levelById(EN.S.level).kids);
   document.body.classList.toggle("nologin", !EN.profile());
   EN.updateHeader();
-  const ENGLISH = ["english", "flash", "quiz", "listen", "speak", "dialogues", "dialogue", "words"];
+  const ENGLISH = ["english", "flash", "quiz", "listen", "sentence", "speak", "dialogues", "dialogue", "words"];
   const MORE = ["more", "daily", "mistakes", "exam", "shop", "leaderboard", "parent"];
-  const GAMES = ["games", "times", "trace", "dictation", "memory", "scramble", "balloon", "chess", "tetris"];
+  const GAMES = ["games", "times", "trace", "dictation", "memory", "scramble", "balloon", "chess", "tetris", "robot", "robotbuild"];
   EN.ctx = ENGLISH.includes(name) ? "en" : name;
   const navOn = GAMES.includes(name) ? "games" : MORE.includes(name) ? "more" : name === "progress" || name === "settings" ? name : "home";
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === navOn));
