@@ -315,6 +315,7 @@ EN.routes.learn = (root, arg = "") => {
   if (!t) return notice(root, "Không tìm thấy chủ đề", "Hãy quay lại danh sách và chọn lại nhé.");
   const progKey = key(subj, g, t.id), title = `${t.icon} ${t.name}`;
   if (t.kind === "write") return runWrite(root, { ...base, topic: t, progKey });
+  if (t.kind === "story" && EN.runStory) return EN.runStory(root, { ...base, topic: t, progKey });
   if (t.kind === "read") {
     let last = -1;
     const start = () => {
@@ -331,5 +332,7 @@ EN.routes.learn = (root, arg = "") => {
   start();
 };
 EN.runQuestions = runQuestions;
+// n câu hỏi của một chủ đề dạng trắc nghiệm/Toán (dùng cho luyện thông minh)
+EN.topicQuestions = (subj, g, t, n) => subj === "math" ? mathQuestions(g, [t], n) : shuffle(t.items || []).slice(0, n).map((it) => fromItem(it, subj, g, t));
 EN.starsText = stars;
 })();
