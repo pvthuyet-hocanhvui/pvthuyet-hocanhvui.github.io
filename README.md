@@ -3,7 +3,7 @@
 Ứng dụng web học miễn phí cho học sinh tiểu học (và người lớn học tiếng Anh), chạy hoàn toàn trên trình duyệt (HTML/CSS/JS thuần, không cần server, không thu thập dữ liệu).
 
 ## Tính năng
-- Chọn lớp 1–5 rồi chọn môn: **Tiếng Anh**, **Toán**, **Tiếng Việt**, **Tự nhiên và Xã hội** (lớp 1–3), **Khoa học** và **Lịch sử và Địa lí** (lớp 4–5), **Tin học** (lớp 3–5). Mỗi môn có phần **Cơ bản** (bám chương trình GDPT 2018, bộ Kết nối tri thức với cuộc sống) và **Nâng cao**. Người lớn có thêm A1, A2, B1 cho tiếng Anh.
+- Chọn lớp 1–5 rồi chọn môn: **Tiếng Anh**, **Toán**, **Tiếng Việt**, **Tự nhiên và Xã hội** (lớp 1–3), **Khoa học** và **Lịch sử và Địa lí** (lớp 4–5), **Tin học** (lớp 3–5). Mỗi môn có phần **Cơ bản** (bám chương trình GDPT 2018, bộ Kết nối tri thức với cuộc sống) và **Nâng cao**. Người lớn có thêm A1, A2, B1 và hai cấp **IT cơ bản**, **IT System** (tiếng Anh cho IT support, quản trị hệ thống, DevOps).
 - Tiếng Anh: thẻ từ vựng lặp lại ngắt quãng (Leitner), trắc nghiệm hỗn hợp, luyện nghe, luyện nói với micro (Web Speech API, chấm điểm phát âm), hội thoại mẫu chọn vai A/B và **Ghép câu** (sắp xếp từ thành câu theo nghĩa, nghe rồi sắp xếp, chọn nghĩa của câu; lấy câu từ ví dụ và hội thoại).
 - Toán: đề sinh ngẫu nhiên theo từng chủ đề nên không bao giờ hết bài; trắc nghiệm hoặc gõ đáp án, có lời giải sau mỗi câu. Trước khi trả lời có nút **Gợi ý cách làm** (mẹo theo chủ đề) và **Xem các bước** (lời giải đã che đáp án).
 - Tiếng Việt: chính tả, từ và câu, đọc hiểu (có nghe đọc), tập làm văn có gợi ý, dàn ý và bài mẫu, **Xem tranh kể chuyện** lớp 1–5 (tranh minh họa, gợi ý từng tranh, kể bằng giọng nói hoặc viết, kiểm tra các ý chính, bài mẫu).
@@ -27,7 +27,7 @@ Mở http://localhost:8000.
 Đẩy thư mục này lên GitHub rồi bật **Settings → Pages** (hoặc dùng Netlify/Cloudflare Pages).
 
 ## Thêm nội dung
-- Tiếng Anh: sửa `js/data-grade1.js` … `js/data-grade5.js`, `js/data-adult.js`, hoặc thêm chủ đề và hội thoại vào `js/data-extra.js` (hàm `add(mã cấp độ, [chủ đề], [hội thoại])`). Mỗi từ: `[tiếng Anh, nghĩa, câu ví dụ, nghĩa câu ví dụ, emoji]`
+- Tiếng Anh: sửa `js/data-grade1.js` … `js/data-grade5.js`, `js/data-adult.js`, `js/data-it1.js` (IT cơ bản), `js/data-it2.js` (IT System), hoặc thêm chủ đề và hội thoại vào `js/data-extra.js` (hàm `add(mã cấp độ, [chủ đề], [hội thoại])`). Mỗi từ: `[tiếng Anh, nghĩa, câu ví dụ, nghĩa câu ví dụ, emoji]`
   (câu ví dụ nên chứa đúng từ đó để có dạng bài điền từ). Hội thoại: `[“A”|“B”, tiếng Anh, tiếng Việt]`.
 - Toán: `js/math-g1.js` … `js/math-g5.js`. Mỗi chủ đề có hàm `gen()` trả về một câu hỏi ngẫu nhiên, dùng các hàm trợ giúp trong `js/math-util.js`. Gợi ý cách làm của từng chủ đề nằm trong `js/math-hints.js` (khoá `"lớp:mã chủ đề"`).
 - Robot lập trình: các màn chơi là mảng `LEVELS` trong `js/robot.js` (bản đồ chữ, hướng, lời giải mẫu); chạy lại bộ kiểm tra để chắc chắn màn mới giải được.
