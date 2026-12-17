@@ -27,7 +27,7 @@ EN.routes.riddle = (root) => {
       h("div", { class: "chips" }, LEVELS.map(([v, t]) =>
         h("button", { class: "pill", type: "button", "aria-pressed": String(v === level), onclick: () => { level = v; S.times.riddleLevel = v; EN.save(); setup(); } }, t))),
       h("p", { class: "muted" }, `Có ${n} câu đố phù hợp.`),
-      S.prog["games:riddle"] ? h("p", { class: "muted" }, `Điểm cao nhất: ${S.prog["games:riddle"].best}%`) : null,
+      S.prog["games:riddle"] && h("p", { class: "muted" }, `Điểm cao nhất: ${S.prog["games:riddle"].best}%`),
       h("div", { class: "row center" }, h("button", { class: "btn", type: "button", disabled: n < 4, onclick: play }, "▶ Bắt đầu")));
   }
 
