@@ -154,11 +154,11 @@ topic("cong-tru-100", "Cộng, trừ có nhớ trong 100", "🧮", false, "Cộn
   return [
     () => { const [a, b] = addP(); return input(`${a} + ${b} = ?`, a + b, `${a % 10} + ${b % 10} = ${a % 10 + b % 10}, viết ${(a + b) % 10} nhớ 1. Kết quả ${a + b}.`); },
     () => { const [a, b] = subP(); return input(`${a} − ${b} = ?`, a - b, `Hàng đơn vị không đủ trừ nên mượn 1 chục. Kết quả ${a - b}.`); },
-    () => { const [a, b] = addP(); return input(`Đặt tính rồi tính: ${a} + ${b}`, a + b, `${a} + ${b} = ${a + b}`); },
-    () => { const [a, b] = subP(); return input(`Đặt tính rồi tính: ${a} − ${b}`, a - b, `${a} − ${b} = ${a - b}`); },
-    () => { const [a, b] = addP(); return input(`${a} + ... = ${a + b}`, b, `${a + b} − ${a} = ${b}`); },
-    () => { const [a, b] = subP(); return input(`... − ${b} = ${a - b}`, a, `${a - b} + ${b} = ${a}`); },
-    () => { const [a, b] = subP(); return input(`${a} − ... = ${a - b}`, b, `${a} − ${a - b} = ${b}`); },
+    () => { const [a, b] = addP(); return input(`Đặt tính rồi tính: ${a} + ${b}`, a + b, `Đặt tính thẳng cột, cộng từ phải sang trái (nhớ khi cần): ${a} + ${b} = ${a + b}`); },
+    () => { const [a, b] = subP(); return input(`Đặt tính rồi tính: ${a} − ${b}`, a - b, `Đặt tính thẳng cột, trừ từ phải sang trái (mượn khi cần): ${a} − ${b} = ${a - b}`); },
+    () => { const [a, b] = addP(); return input(`${a} + ... = ${a + b}`, b, `Số hạng chưa biết = tổng − số hạng đã biết: ${a + b} − ${a} = ${b}`); },
+    () => { const [a, b] = subP(); return input(`... − ${b} = ${a - b}`, a, `Số bị trừ = hiệu + số trừ: ${a - b} + ${b} = ${a}`); },
+    () => { const [a, b] = subP(); return input(`${a} − ... = ${a - b}`, b, `Số trừ = số bị trừ − hiệu: ${a} − ${a - b} = ${b}`); },
     () => {
       const [a, b] = addP(), [n1, n2] = two(), [o] = pick(OBJ);
       return input(`${n1} có ${a} ${o}, ${n2} có ${b} ${o}. Hỏi hai bạn có tất cả bao nhiêu ${o}?`, a + b, `${a} + ${b} = ${a + b}`);
@@ -235,8 +235,8 @@ topic("phep-chia", "Phép chia – bảng chia 2, 5", "➗", false, "Chia đều
 topic("nhan-chia-3-4", "Bảng nhân, chia 3 và 4", "🧩", false, "Bảng nhân 3, 4 và bảng chia 3, 4", [
   () => { const t = pick([3, 4]), k = rnd(1, 10), sw = Math.random() < 0.3; return input(sw ? `${k} × ${t} = ?` : `${t} × ${k} = ?`, t * k, `${t} × ${k} = ${t * k}`); },
   () => { const t = pick([3, 4]), q = rnd(1, 10); return input(`${t * q} : ${t} = ?`, q, `${t} × ${q} = ${t * q} nên ${t * q} : ${t} = ${q}.`); },
-  () => { const t = pick([3, 4]), k = rnd(1, 10); return input(`${t} × ... = ${t * k}`, k, `${t * k} : ${t} = ${k}`); },
-  () => { const t = pick([3, 4]), q = rnd(1, 10); return input(`${t * q} : ... = ${q}`, t, `${t * q} : ${q} = ${t}`); },
+  () => { const t = pick([3, 4]), k = rnd(1, 10); return input(`${t} × ... = ${t * k}`, k, `Tìm thừa số chưa biết: ${t * k} : ${t} = ${k}, vì ${t} × ${k} = ${t * k}.`); },
+  () => { const t = pick([3, 4]), q = rnd(1, 10); return input(`${t * q} : ... = ${q}`, t, `${t} × ${q} = ${t * q} nên ${t * q} : ${t} = ${q}.`); },
   () => { const t = pick([3, 4]), k = rnd(2, 10); return input(`${t} × ${k} = ${t} × ${k - 1} + ?`, t, `Thêm một lần ${t}: ${t} × ${k} = ${t} × ${k - 1} + ${t}.`); },
   () => {
     const t = pick([3, 4]), k = rnd(2, 10), [c, th] = pick(CONT);
@@ -291,7 +291,7 @@ topic("so-den-1000", "Các số đến 1000", "💯", false, "Đọc, viết, so
 ]),
 
 topic("don-vi-do", "Đơn vị đo lường", "📏", false, "dm, m, km, mm, kg, lít – đổi và so sánh đơn vị", (() => {
-  const conv = [["m", "dm", 10, 1, 10], ["m", "cm", 100, 1, 9], ["dm", "cm", 10, 1, 9], ["cm", "mm", 10, 1, 9], ["km", "m", 1000, 1, 9]];
+  const conv = [["m", "dm", 10, 1, 10], ["m", "cm", 100, 1, 9], ["dm", "cm", 10, 1, 9], ["cm", "mm", 10, 1, 9], ["km", "m", 1000, 1, 1]];
   return [
     () => { const [a, b, r, lo, hi] = pick(conv), k = rnd(lo, hi); return input(`${k} ${a} = ... ${b}`, k * r, `1 ${a} = ${r} ${b} nên ${k} ${a} = ${k * r} ${b}.`, { unit: b }); },
     () => { const [a, b, r, lo, hi] = pick(conv), k = rnd(lo, hi); return input(`${k * r} ${b} = ... ${a}`, k, `${r} ${b} = 1 ${a} nên ${k * r} ${b} = ${k} ${a}.`, { unit: a }); },
@@ -376,11 +376,11 @@ topic("ngay-thang", "Ngày, tháng và lịch", "📅", false, "Thứ trong tu�
   () => { const w = rnd(0, 6), n = rnd(1, 14); return dayChoice(`Hôm nay là ${DAYS[w]}. Sau ${n} ngày nữa là thứ mấy?`, (w + n) % 7, `Đếm tiếp ${n} ngày từ ${DAYS[w]}.`); },
   () => { const w = rnd(0, 6); return dayChoice(`Hôm nay là ${DAYS[w]}. Ngày mai là thứ mấy?`, (w + 1) % 7, `Sau ${DAYS[w]} là ${DAYS[(w + 1) % 7]}.`); },
   () => { const w = rnd(0, 6); return dayChoice(`Hôm nay là ${DAYS[w]}. Hôm qua là thứ mấy?`, (w + 6) % 7, `Trước ${DAYS[w]} là ${DAYS[(w + 6) % 7]}.`); },
-  () => { const d = rnd(2, 28), w = rnd(0, 6); return dayChoice(`Ngày 1 của tháng này là ${DAYS[w]}. Ngày ${d} của tháng này là thứ mấy?`, (w + d - 1) % 7, `Cứ 7 ngày thì thứ lặp lại.`); },
+  () => { const d = rnd(2, 28), w = rnd(0, 6); const base = 1 + 7 * Math.floor((d - 1) / 7); return dayChoice(`Ngày 1 của tháng này là ${DAYS[w]}. Ngày ${d} của tháng này là thứ mấy?`, (w + d - 1) % 7, `Cứ 7 ngày thì thứ lặp lại: ngày 1, 8, 15, 22 cùng là ${DAYS[w]}. ${d === base ? `Ngày ${d} cùng thứ với ngày 1.` : `Ngày ${base} là ${DAYS[w]}, đếm tiếp ${d - base} ngày đến ngày ${d}.`}`); },
   () => { const d = rnd(1, 15), n = rnd(2, 13), m = rnd(1, 12); return input(`Hôm nay là ngày ${d} tháng ${m}. ${n} ngày nữa là ngày mấy của tháng ${m}?`, d + n, `${d} + ${n} = ${d + n}`); },
   () => { const a = rnd(1, 20), b = rnd(a + 2, 28); return input(`Hôm nay là ngày ${a}. Còn mấy ngày nữa thì đến ngày ${b} cùng tháng?`, b - a, `${b} − ${a} = ${b - a}`, { unit: "ngày" }); },
-  () => { const k = rnd(2, 6); return input(`1 tuần lễ có 7 ngày. ${k} tuần lễ có bao nhiêu ngày?`, 7 * k, `7 × ${k} = ${7 * k}`, { unit: "ngày" }); },
-  () => { const k = rnd(2, 5); return input(`${7 * k} ngày bằng mấy tuần lễ?`, k, `${7 * k} : 7 = ${k}`, { unit: "tuần" }); },
+  () => { const k = rnd(2, 6); return input(`1 tuần lễ có 7 ngày. ${k} tuần lễ có bao nhiêu ngày?`, 7 * k,   `${rep("7 + ", k - 1)}7 = ${7 * k}`, { unit: "ngày" }); },
+    () => { const k = rnd(2, 5); return input(`${7 * k} ngày bằng mấy tuần lễ?`, k, `Cứ 7 ngày là 1 tuần lễ: đếm thêm 7 (${Array.from({ length: k }, (_, i) => 7 * (i + 1)).join(", ")}) được ${k} lần nên là ${k} tuần.`, { unit: "tuần" }); },
   () => { const m = rnd(1, 12); return input(`Tháng liền sau tháng ${m} là tháng mấy?`, (m % 12) + 1, `Một năm có 12 tháng, sau tháng ${m} là tháng ${(m % 12) + 1}.`); },
   () => { const m = rnd(1, 12); return input(`Tháng liền trước tháng ${m} là tháng mấy?`, m === 1 ? 12 : m - 1, `Tháng liền trước tháng ${m} là tháng ${m === 1 ? 12 : m - 1}.`); },
   () => { const a = rnd(1, 11), b = rnd(a + 1, 12); return input(`Từ tháng ${a} đến tháng ${b} của cùng một năm cách nhau mấy tháng?`, b - a, `${b} − ${a} = ${b - a}`, { unit: "tháng" }); },
@@ -392,8 +392,8 @@ topic("cong-tru-1000", "Cộng, trừ trong 1000", "🏔️", false, "Cộng, tr
   return [
     () => { const [a, b] = addP(); return input(`${a} + ${b} = ?`, a + b, `Cộng từ phải sang trái, nhớ sang hàng liền trước: ${a + b}.`); },
     () => { const [a, b] = subP(); return input(`${a} − ${b} = ?`, a - b, `Trừ từ phải sang trái, mượn khi cần: ${a - b}.`); },
-    () => { const [a, b] = addP(); return input(`Đặt tính rồi tính: ${a} + ${b}`, a + b, `${a} + ${b} = ${a + b}`); },
-    () => { const [a, b] = subP(); return input(`Đặt tính rồi tính: ${a} − ${b}`, a - b, `${a} − ${b} = ${a - b}`); },
+    () => { const [a, b] = addP(); return input(`Đặt tính rồi tính: ${a} + ${b}`, a + b, `Đặt tính thẳng cột, cộng từ phải sang trái (nhớ khi cần): ${a} + ${b} = ${a + b}`); },
+    () => { const [a, b] = subP(); return input(`Đặt tính rồi tính: ${a} − ${b}`, a - b, `Đặt tính thẳng cột, trừ từ phải sang trái (mượn khi cần): ${a} − ${b} = ${a - b}`); },
     () => { const a = rnd(1, 6) * 100, b = rnd(1, 9 - a / 100) * 100; return input(`Tính nhẩm: ${a} + ${b} = ?`, a + b, `${a / 100} trăm + ${b / 100} trăm = ${(a + b) / 100} trăm.`); },
     () => { const a = rnd(3, 9) * 100, b = rnd(1, a / 100 - 1) * 100; return input(`Tính nhẩm: ${a} − ${b} = ?`, a - b, `${a / 100} trăm − ${b / 100} trăm = ${(a - b) / 100} trăm.`); },
     () => { const [a, b] = addP(); return input(`${a} + ... = ${a + b}`, b, `${a + b} − ${a} = ${b}`); },
@@ -461,14 +461,14 @@ topic("toan-loi-van", "Bài toán có lời văn", "📖", false, "Giải bài t
 
 /* ---------- NÂNG CAO ---------- */
 topic("tim-x", "Tìm x", "❓", true, "Tìm số chưa biết trong phép cộng, trừ, nhân, chia", [
-  () => { const x = rnd(3, 70), a = rnd(5, 100 - x); return input(`Tìm x: x + ${a} = ${x + a}`, x, `x = ${x + a} − ${a} = ${x}`); },
-  () => { const x = rnd(3, 70), a = rnd(5, 100 - x); return input(`Tìm x: ${a} + x = ${x + a}`, x, `x = ${x + a} − ${a} = ${x}`); },
-  () => { const a = rnd(5, 50), b = rnd(5, 100 - a); return input(`Tìm x: x − ${a} = ${b}`, a + b, `x = ${b} + ${a} = ${a + b}`); },
-  () => { const a = rnd(20, 100), b = rnd(5, a - 5); return input(`Tìm x: ${a} − x = ${b}`, a - b, `x = ${a} − ${b} = ${a - b}`); },
-  () => { const t = rnd(2, 5), x = rnd(1, 10); return input(`Tìm x: x × ${t} = ${t * x}`, x, `x = ${t * x} : ${t} = ${x}`); },
-  () => { const t = rnd(2, 5), x = rnd(1, 10); return input(`Tìm x: ${t} × x = ${t * x}`, x, `x = ${t * x} : ${t} = ${x}`); },
-  () => { const t = rnd(2, 5), q = rnd(1, 10); return input(`Tìm x: x : ${t} = ${q}`, t * q, `x = ${q} × ${t} = ${t * q}`); },
-  () => { const t = rnd(2, 5), q = rnd(2, 10); return input(`Tìm x: ${t * q} : x = ${q}`, t, `x = ${t * q} : ${q} = ${t}`); },
+  () => { const x = rnd(3, 70), a = rnd(5, 100 - x); return input(`Tìm x: x + ${a} = ${x + a}`, x, `x là số hạng chưa biết: x = tổng − số hạng đã biết = ${x + a} − ${a} = ${x}`); },
+  () => { const x = rnd(3, 70), a = rnd(5, 100 - x); return input(`Tìm x: ${a} + x = ${x + a}`, x, `x là số hạng chưa biết: x = tổng − số hạng đã biết = ${x + a} − ${a} = ${x}`); },
+  () => { const a = rnd(5, 50), b = rnd(5, 100 - a); return input(`Tìm x: x − ${a} = ${b}`, a + b, `x là số bị trừ: x = hiệu + số trừ = ${b} + ${a} = ${a + b}`); },
+  () => { const a = rnd(20, 100), b = rnd(5, a - 5); return input(`Tìm x: ${a} − x = ${b}`, a - b, `x là số trừ: x = số bị trừ − hiệu = ${a} − ${b} = ${a - b}`); },
+  () => { const t = rnd(2, 5), x = rnd(1, 10); return input(`Tìm x: x × ${t} = ${t * x}`, x, `x là thừa số chưa biết: x = tích : thừa số đã biết = ${t * x} : ${t} = ${x}`); },
+  () => { const t = rnd(2, 5), x = rnd(1, 10); return input(`Tìm x: ${t} × x = ${t * x}`, x, `x là thừa số chưa biết: x = tích : thừa số đã biết = ${t * x} : ${t} = ${x}`); },
+  () => { const t = rnd(2, 5), q = rnd(1, 10); return input(`Tìm x: x : ${t} = ${q}`, t * q, `x là số bị chia: x = thương × số chia = ${q} × ${t} = ${t * q}`); },
+  () => { const t = rnd(2, 5), q = rnd(2, 10); return input(`Tìm x: ${t * q} : x = ${q}`, t, `x là số chia: x = số bị chia : thương = ${t * q} : ${q} = ${t}, vì ${t} × ${q} = ${t * q}`); },
   () => { const a = rnd(5, 30), b = rnd(5, 30), c = rnd(2, a + b - 2); return input(`Tìm x: x + ${c} = ${a} + ${b}`, a + b - c, `x = ${a + b} − ${c} = ${a + b - c}`); },
   () => { const [n1] = two(), x = rnd(5, 60), a = rnd(5, 100 - x), [o] = pick(OBJ); return input(`${n1} có một số ${o}. Được cho thêm ${a} ${o} thì có ${x + a} ${o}. Lúc đầu ${n1} có bao nhiêu ${o}?`, x, `${x + a} − ${a} = ${x}`); },
   () => { const [n1] = two(), a = rnd(5, 40), b = rnd(5, 50), [o] = pick(OBJ); return input(`${n1} có một số ${o}, cho bạn ${a} ${o} thì còn ${b} ${o}. Lúc đầu ${n1} có bao nhiêu ${o}?`, a + b, `${b} + ${a} = ${a + b}`); },
@@ -494,7 +494,7 @@ topic("quy-luat-day-so", "Quy luật dãy số", "🔁", true, "Tìm số hoặc
     const seq = Array.from({ length: n }, (_, i) => e[pat[i % 3]]), ans = e[pat[n % 3]];
     return choice(`Hình nào tiếp theo?\n${seq.join(" ")} ?`, ans, e.filter((x) => x !== ans), `Các hình lặp lại theo nhóm ${pat.length} hình.`, { visual: seq.join(" ") });
   },
-  () => { const d = rnd(2, 9), n = rnd(6, Math.floor(100 / d) > 10 ? 10 : Math.floor(100 / d)); return input(`Dãy số: ${d}, ${2 * d}, ${3 * d}, ${4 * d}, ... Số thứ ${n} của dãy là số nào?`, d * n, `Số thứ ${n} là ${d} × ${n} = ${d * n}.`); },
+  () => { const d = rnd(2, 5), n = rnd(6, 10); return input(`Dãy số: ${d}, ${2 * d}, ${3 * d}, ${4 * d}, ... Số thứ ${n} của dãy là số nào?`, d * n, `Mỗi số hơn số liền trước ${d}. Số thứ ${n} là ${d} × ${n} = ${d * n}.`); },
 ]),
 
 topic("nhieu-buoc", "Bài toán nhiều bước", "🧠", true, "Giải bài toán cần hai bước tính, tổng – hiệu", [
@@ -517,10 +517,10 @@ topic("nhieu-buoc", "Bài toán nhiều bước", "🧠", true, "Giải bài to�
   () => {
     const [n1, n2] = two(), [o] = pick(OBJ), y = rnd(5, 40), d = rnd(2, 20);
     return input(`${n1} và ${n2} có tất cả ${2 * y + d} ${o}. ${n1} có nhiều hơn ${n2} ${d} ${o}. Hỏi ${n2} có bao nhiêu ${o}?`, y,
-      `Bớt ${d} ${o} của ${n1} thì hai bạn bằng nhau: ${2 * y + d} − ${d} = ${2 * y}, ${2 * y} : 2 = ${y}.`);
+      `Bớt ${d} ${o} của ${n1} thì hai bạn có số ${o} bằng nhau và cộng lại là ${2 * y + d} − ${d} = ${2 * y}. Hai số bằng nhau: ${y} + ${y} = ${2 * y}, nên mỗi số là ${y}.`);
   },
   () => {
-    const [n1] = two(), k = rnd(2, 6), q = rnd(3, 10), e = rnd(1, q - 1);
+    const [n1] = two(), k = rnd(2, 5), q = rnd(3, 10), e = rnd(1, q - 1);
     return input(`Mẹ chia đều ${k * q} cái kẹo cho ${k} bạn. Sau đó mỗi bạn ăn ${e} cái. Hỏi mỗi bạn còn lại bao nhiêu cái kẹo?`, q - e, `${k * q} : ${k} = ${q}; ${q} − ${e} = ${q - e}`);
   },
   () => {
@@ -555,15 +555,15 @@ topic("o-vuong-chu-so", "Điền số vào ô vuông", "🔲", true, "Tìm chữ
 
 topic("gap-chia-tuoi", "Gấp lên, chia đều, tuổi", "🎂", true, "Gấp một số lên nhiều lần, chia thành phần bằng nhau, bài toán tuổi", [
   () => { const [n1, n2] = two(), [o] = pick(OBJ), a = rnd(2, 20), k = rnd(2, Math.min(5, Math.floor(100 / a))); return input(`${n1} có ${a} ${o}. ${n2} có gấp ${k} lần số ${o} của ${n1}. Hỏi ${n2} có bao nhiêu ${o}?`, a * k, `${a} × ${k} = ${a * k}`); },
-  () => { const a = rnd(2, 12), k = rnd(2, 8); return input(`Sợi dây xanh dài ${a} dm, sợi dây đỏ dài ${a * k} dm. Sợi dây đỏ dài gấp mấy lần sợi dây xanh?`, k, `${a * k} : ${a} = ${k}`, { unit: "lần" }); },
+  () => { const a = rnd(2, 5), k = rnd(2, 8); return input(`Sợi dây xanh dài ${a} dm, sợi dây đỏ dài ${a * k} dm. Sợi dây đỏ dài gấp mấy lần sợi dây xanh?`, k, `Tìm ${a * k} gồm mấy lần ${a}: ${a} × ${k} = ${a * k} nên ${a * k} : ${a} = ${k}`, { unit: "lần" }); },
   () => { const a = rnd(2, 10), k = rnd(2, 5); return input(`Sợi dây dài ${a * k} dm được cắt thành ${k} đoạn bằng nhau. Mỗi đoạn dài bao nhiêu đề-xi-mét?`, a, `${a * k} : ${k} = ${a}`, { unit: "dm" }); },
-  () => { const [n1, n2] = two(), [o] = pick(OBJ), b = rnd(2, 12), k = rnd(2, 5); return input(`${n1} có ${b * k} ${o}, gấp ${k} lần số ${o} của ${n2}. Hỏi ${n2} có bao nhiêu ${o}?`, b, `${b * k} : ${k} = ${b}`); },
+  () => { const [n1, n2] = two(), [o] = pick(OBJ), b = rnd(2, 10), k = rnd(2, 5); return input(`${n1} có ${b * k} ${o}, gấp ${k} lần số ${o} của ${n2}. Hỏi ${n2} có bao nhiêu ${o}?`, b, `${b * k} : ${k} = ${b}`); },
   () => { const [n1] = two(), a = rnd(4, 12), m = rnd(20, 30); return input(`${n1} năm nay ${a} tuổi, mẹ hơn ${n1} ${m} tuổi. Hỏi năm nay mẹ bao nhiêu tuổi?`, a + m, `${a} + ${m} = ${a + m}`, { unit: "tuổi" }); },
   () => { const [n1] = two(), a = rnd(5, 10), k = rnd(2, 6); return input(`${n1} năm nay ${a} tuổi. ${k} năm nữa ${n1} bao nhiêu tuổi?`, a + k, `${a} + ${k} = ${a + k}`, { unit: "tuổi" }); },
   () => { const [n1, n2] = two(), b = rnd(4, 9), d = rnd(2, 6), k = rnd(2, 5); return input(`${n1} hơn ${n2} ${d} tuổi. Năm nay ${n2} ${b} tuổi. Hỏi ${k} năm nữa ${n1} bao nhiêu tuổi?`, b + d + k, `${b} + ${d} + ${k} = ${b + d + k}`, { unit: "tuổi" }); },
   () => { const [n1] = two(), a = rnd(7, 12), k = rnd(2, 5); return input(`Cách đây ${k} năm ${n1} ${a} tuổi. Năm nay ${n1} bao nhiêu tuổi?`, a + k, `${a} + ${k} = ${a + k}`, { unit: "tuổi" }); },
   () => { const m = rnd(28, 40), a = rnd(5, 12); return input(`Mẹ năm nay ${m} tuổi, con ${a} tuổi. Mẹ hơn con bao nhiêu tuổi?`, m - a, `${m} − ${a} = ${m - a}`, { unit: "tuổi" }); },
-  () => { const k = rnd(3, 6), q = rnd(3, 9); return input(`${k * q} bạn xếp thành ${k} hàng có số bạn bằng nhau. Mỗi hàng có bao nhiêu bạn?`, q, `${k * q} : ${k} = ${q}`); },
+  () => { const k = rnd(3, 5), q = rnd(3, 9); return input(`${k * q} bạn xếp thành ${k} hàng có số bạn bằng nhau. Mỗi hàng có bao nhiêu bạn?`, q, `${k * q} : ${k} = ${q}`); },
 ]),
 
 topic("bieu-thuc", "Biểu thức có ngoặc", "🔣", true, "Tính giá trị biểu thức có dấu ngoặc đơn và nhiều phép tính", [
@@ -585,18 +585,18 @@ topic("bieu-thuc", "Biểu thức có ngoặc", "🔣", true, "Tính giá trị 
 
 topic("tien-can-dem", "Tiền, cân, đong, đếm, suy luận", "💰", true, "Bài toán tiền Việt Nam, cân thăng bằng, đong nước, đếm cách và suy luận", [
   () => { const a = rnd(2, 9), b = rnd(2, 9), p = pick([20, 50]), [n1] = two(); return input(`${n1} mua bút giá ${a} nghìn đồng và vở giá ${b} nghìn đồng. ${n1} đưa cô bán hàng ${p} nghìn đồng. Cô trả lại ${n1} bao nhiêu nghìn đồng?`, p - a - b, `${a} + ${b} = ${a + b}; ${p} − ${a + b} = ${p - a - b}`, { unit: "nghìn đồng" }); },
-  () => { const a = rnd(2, 9), k = rnd(2, 9); return input(`Một cái kẹo mút giá ${a} nghìn đồng. Mua ${k} cái kẹo như vậy hết bao nhiêu nghìn đồng?`, a * k, `${a} × ${k} = ${a * k}`, { unit: "nghìn đồng" }); },
+  () => { const a = rnd(2, 5), k = rnd(2, 9); return input(`Một cái kẹo mút giá ${a} nghìn đồng. Mua ${k} cái kẹo như vậy hết bao nhiêu nghìn đồng?`, a * k, `${a} × ${k} = ${a * k}`, { unit: "nghìn đồng" }); },
   () => { const x = rnd(1, 9), y = rnd(1, 9); return input(`Có ${x} tờ 2 nghìn đồng và ${y} tờ 5 nghìn đồng. Tổng cộng có bao nhiêu nghìn đồng?`, 2 * x + 5 * y, `2 × ${x} = ${2 * x}; 5 × ${y} = ${5 * y}; cộng lại ${2 * x + 5 * y}`, { unit: "nghìn đồng" }); },
   () => { const a = rnd(2, 5), q = rnd(2, 9); return input(`Một quyển vở giá ${a} nghìn đồng. Có ${a * q} nghìn đồng thì mua được nhiều nhất mấy quyển vở?`, q, `${a * q} : ${a} = ${q}`, { unit: "quyển" }); },
   () => { const a = rnd(2, 9), b = rnd(2, 9), [o] = pick([["quả bí"], ["con cá"], ["gói bánh"]]); return input(`Cân thăng bằng: một đĩa đặt 1 ${o}, đĩa kia đặt quả cân ${a} kg và quả cân ${b} kg. Hỏi 1 ${o} nặng bao nhiêu ki-lô-gam?`, a + b, `${a} + ${b} = ${a + b}`, { unit: "kg" }); },
-  () => { const w = rnd(2, 6), k = rnd(2, 6); return input(`Một quả dưa nặng bằng ${k} quả cam, mỗi quả cam nặng ${w} kg. Quả dưa nặng bao nhiêu ki-lô-gam?`, w * k, `${w} × ${k} = ${w * k}`, { unit: "kg" }); },
+  () => { const w = rnd(2, 5), k = rnd(2, 6); return input(`Một quả dưa nặng bằng ${k} quả cam, mỗi quả cam nặng ${w} kg. Quả dưa nặng bao nhiêu ki-lô-gam?`, w * k, `${w} × ${k} = ${w * k}`, { unit: "kg" }); },
   () => { const c = rnd(2, 5), k = rnd(2, 8); return input(`Dùng một can ${c} lít múc nước đổ đầy một thùng, múc đúng ${k} lần thì đầy. Thùng đựng được bao nhiêu lít nước?`, c * k, `${c} × ${k} = ${c * k}`, { unit: "lít" }); },
   () => { const c = rnd(2, 5), k = rnd(3, 9); return input(`Thùng đựng ${c * k} lít nước. Dùng can ${c} lít múc đầy thùng thì cần múc mấy lần?`, k, `${c * k} : ${c} = ${k}`, { unit: "lần" }); },
   () => { const a = rnd(2, 4), b = rnd(2, 4); return input(`Bạn có ${a} chiếc áo khác nhau và ${b} chiếc quần khác nhau. Có bao nhiêu cách chọn một bộ gồm một áo và một quần?`, a * b, `${a} × ${b} = ${a * b}`); },
-  () => { const n = rnd(3, 6); return input(`Có ${n} bạn, hai bạn bất kì bắt tay nhau đúng một lần. Có tất cả bao nhiêu cái bắt tay?`, n * (n - 1) / 2, `Mỗi bạn bắt tay ${n - 1} bạn khác, nhưng mỗi cái bắt tay bị đếm hai lần: ${n} × ${n - 1} : 2 = ${n * (n - 1) / 2}.`); },
+  () => { const n = rnd(3, 6); return input(`Có ${n} bạn, hai bạn bất kì bắt tay nhau đúng một lần. Có tất cả bao nhiêu cái bắt tay?`, n * (n - 1) / 2, `Bạn thứ nhất bắt tay ${n - 1} bạn, bạn thứ hai bắt tay thêm ${n - 2} bạn (không đếm lại), cứ thế đến hết: ${Array.from({ length: n - 1 }, (_, i) => n - 1 - i).join(" + ")} = ${n * (n - 1) / 2}.`); },
   () => {
     const d = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
-    return input(`Từ ba chữ số ${d.join(", ")}, lập được bao nhiêu số có hai chữ số khác nhau?`, 6, `Mỗi chữ số làm hàng chục có 2 cách chọn hàng đơn vị: 3 × 2 = 6.`);
+    return input(`Từ ba chữ số ${d.join(", ")}, lập được bao nhiêu số có hai chữ số khác nhau?`, 6, `Mỗi chữ số làm hàng chục thì hàng đơn vị chọn 1 trong 2 chữ số còn lại. Ba chữ số, mỗi chữ số có 2 số: 2 + 2 + 2 = 6.`);
   },
   () => { const k = rnd(3, 10); return input(`Cắt một sợi dây thành ${k} đoạn bằng nhau thì phải cắt mấy lần?`, k - 1, `Mỗi lần cắt thêm một đoạn: ${k} đoạn cần ${k - 1} lần cắt.`, { unit: "lần" }); },
   () => { const [n1] = two(), a = rnd(2, 8), b = rnd(2, 8); return input(`Trong hàng, ${n1} đứng thứ ${a} tính từ đầu hàng và thứ ${b} tính từ cuối hàng. Hàng có bao nhiêu bạn?`, a + b - 1, `${a} + ${b} − 1 = ${a + b - 1} (vì ${n1} được đếm hai lần).`); },
