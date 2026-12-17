@@ -44,14 +44,6 @@ EN.routes.home = (root) => {
         h("p", {}, S.streak > 0 ? `🔥 Em đã học liên tiếp ${S.streak} ngày. Giữ vững nhé!` : "Bắt đầu một bài ngắn để có chuỗi ngày học đầu tiên."))),
     h("div", { class: "goal" }, h("span", {}, `Mục tiêu hôm nay: ${Math.min(today, goal)}/${goal} lượt luyện${today >= goal ? " ✅" : ""}`), EN.progressBar(today, goal))));
 
-  const dd = S.daily.date === EN.dateStr();
-  root.append(h("a", { class: "daily" + (dd ? " done" : ""), href: "#/daily" },
-    h("span", { class: "dicon" }, dd ? "✅" : "🎯"),
-    h("div", { class: "sbody" }, h("b", {}, dd ? "Đã xong thử thách hôm nay" : "Thử thách hôm nay"), h("small", {}, dd ? "Mai quay lại nhận thử thách mới nhé!" : "5 câu nhiều môn · nhận thêm 5 ⭐")),
-    h("span", { class: "chev", "aria-hidden": "true" }, "›")));
-  const sg = EN.suggestionCard && EN.suggestionCard();
-  if (sg) root.append(sg);
-
   root.append(h("h3", {}, "Em học lớp mấy?"),
     h("div", { class: "grades" }, [1, 2, 3, 4, 5].map((n) =>
       h("button", { class: "gbtn", type: "button", "aria-pressed": String(g === n), "aria-label": `Lớp ${n}`, onclick: () => pick("kid" + n) }, h("small", {}, "Lớp"), h("b", {}, String(n))))),
@@ -77,7 +69,7 @@ EN.routes.home = (root) => {
   const md = EN.mistakesDue(g).length;
   if (md) quick.push(["#/mistakes", "📒", `Ôn ${md} câu đã sai`]);
   if (g) quick.push(["#/learn/math~mix~basic", "🎲", "Toán 10 câu"], ["#/learn/vi~mix~basic", "✍️", "Tiếng Việt 10 câu"]);
-  quick.push(["#/more", "🎯", "Luyện thêm"]);
+  quick.push(["#/challenge", "🎯", EN.S.daily.date === EN.dateStr() ? "Thử thách" : "Thử thách hôm nay"]);
   root.append(h("h3", {}, "Học nhanh"), h("div", { class: "quick" }, quick.map(([href, icon, t]) => h("a", { class: "qbtn", href }, h("span", {}, icon), t))));
 };
 
@@ -245,11 +237,15 @@ function route() {
   document.body.classList.toggle("nologin", !EN.profile());
   EN.updateHeader();
   const ENGLISH = ["english", "flash", "quiz", "listen", "sentence", "speak", "dialogues", "dialogue", "words"];
-  const MORE = ["more", "daily", "mistakes", "exam", "shop", "leaderboard", "parent"];
+  const CHALLENGE = ["challenge", "daily", "smart", "mistakes", "exam"];
+  const MORE = ["more", "shop", "leaderboard", "parent", "guide"];
   const GAMES = ["games", "times", "trace", "dictation", "memory", "scramble", "balloon", "chess", "tetris", "robot", "robotbuild", "riddle"];
   EN.ctx = ENGLISH.includes(name) ? "en" : name;
-  const navOn = GAMES.includes(name) ? "games" : MORE.includes(name) ? "more" : name === "progress" || name === "settings" ? name : "home";
+  const navOn = GAMES.includes(name) ? "games" : CHALLENGE.includes(name) ? "challenge" : MORE.includes(name) ? "more" : name === "progress" || name === "settings" ? name : "home";
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === navOn));
+  // chấm đỏ nhắc khi chưa làm thử thách hôm nay
+  const chBtn = document.querySelector('nav a[data-r="challenge"]');
+  if (chBtn) chBtn.classList.toggle("dot", EN.profile() && EN.S.daily.date !== EN.dateStr());
   try { EN.routes[name](root, decodeURIComponent(m[2] || "")); }
   catch (e) { console.error(e); root.append(h("p", { class: "notice" }, "Có lỗi xảy ra. Hãy tải lại trang.")); }
   window.scrollTo(0, 0);
