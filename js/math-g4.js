@@ -33,6 +33,11 @@ const letters = (n) => shuffle(LET).slice(0, n);
 const coprime = (maxD, minD = 2) => {
   for (;;) { const d = rnd(minD, maxD), n = rnd(1, d - 1); if (gcd(n, d) === 1) return [n, d]; }
 };
+function mulSteps(a, b) {
+  const parts = [[100, Math.floor(b / 100)], [10, Math.floor(b / 10) % 10], [1, b % 10]].filter((p) => p[1] > 0).map((p) => [p[0] * p[1], p[0]]);
+  const prods = parts.map(([v]) => a * v);
+  return `Nhân ${fmt(a)} lần lượt với ${parts.map(([v]) => v).join(", ")}: ${parts.map(([v], i) => `${fmt(a)} × ${v} = ${fmt(prods[i])}`).join("; ")}. Cộng các tích riêng: ${prods.map(fmt).join(" + ")} = ${fmt(a * b)}.`;
+}
 const joinAnd = (arr) => (arr.length > 1 ? arr.slice(0, -1).join(", ") + " và " + arr[arr.length - 1] : arr[0]);
 
 const PLACES = [[1e6, "triệu"], [1e5, "trăm nghìn"], [1e4, "chục nghìn"], [1e3, "nghìn"], [100, "trăm"], [10, "chục"], [1, "đơn vị"]];
@@ -165,8 +170,8 @@ T.push({ id: "day-so-chan-le", name: "Dãy số tự nhiên, số chẵn, số l
 
 T.push({ id: "cong-tru-nhieu-chu-so", name: "Cộng, trừ các số nhiều chữ số", icon: "➕", adv: false, desc: "Cộng, trừ số đến lớp triệu và bài toán có lời văn", gen() {
   const k = rnd(0, 5);
-  if (k === 0) { const a = rnd(10000, 999999), b = rnd(10000, 999999); return input(`Tính: ${fmt(a)} + ${fmt(b)} = ?`, a + b, `${fmt(a)} + ${fmt(b)} = ${fmt(a + b)}.`); }
-  if (k === 1) { const a = rnd(100000, 9999999), b = rnd(10000, a - 1000); return input(`Tính: ${fmt(a)} − ${fmt(b)} = ?`, a - b, `${fmt(a)} − ${fmt(b)} = ${fmt(a - b)}.`); }
+  if (k === 0) { const a = rnd(10000, 999999), b = rnd(10000, 999999); return input(`Tính: ${fmt(a)} + ${fmt(b)} = ?`, a + b,   `Đặt tính thẳng hàng rồi cộng từ phải sang trái, nhớ khi tổng của một hàng từ 10 trở lên: ${fmt(a)} + ${fmt(b)} = ${fmt(a + b)}.`); }
+    if (k === 1) { const a = rnd(100000, 9999999), b = rnd(10000, a - 1000); return input(`Tính: ${fmt(a)} − ${fmt(b)} = ?`, a - b, `Đặt tính thẳng hàng rồi trừ từ phải sang trái, mượn khi chữ số trên bé hơn chữ số dưới: ${fmt(a)} − ${fmt(b)} = ${fmt(a - b)}.`); }
   if (k === 2) {
     const a = rnd(10000, 500000), b = rnd(10000, 500000), c = rnd(1000, Math.min(a + b - 1, 900000));
     return input(`Tính: ${fmt(a)} + ${fmt(b)} − ${fmt(c)} = ?`, a + b - c, `Làm từ trái sang phải: ${fmt(a + b)} − ${fmt(c)} = ${fmt(a + b - c)}.`);
@@ -193,15 +198,15 @@ T.push({ id: "cong-tru-nhieu-chu-so", name: "Cộng, trừ các số nhiều ch�
 
 T.push({ id: "nhan-chia-nhieu-chu-so", name: "Nhân, chia số nhiều chữ số", icon: "✖️", adv: false, desc: "Nhân với số có hai, ba chữ số; chia cho số có một, hai chữ số", gen() {
   const k = rnd(0, 7);
-  if (k === 0) { const a = rnd(100, 9999), b = rnd(11, 99); return input(`Tính: ${fmt(a)} × ${b} = ?`, a * b, `${fmt(a)} × ${b} = ${fmt(a * b)}.`); }
-  if (k === 1) { const a = rnd(100, 999), b = rnd(100, 999); return input(`Tính: ${fmt(a)} × ${b} = ?`, a * b, `${fmt(a)} × ${b} = ${fmt(a * b)}.`); }
+  if (k === 0) { const a = rnd(100, 9999), b = rnd(11, 99);   return input(`Tính: ${fmt(a)} × ${b} = ?`, a * b, mulSteps(a, b)); }
+    if (k === 1) { const a = rnd(100, 999), b = rnd(100, 999); return input(`Tính: ${fmt(a)} × ${b} = ?`, a * b, mulSteps(a, b)); }
   if (k === 2) {
     const m = pick([10, 100, 1000]);
     if (Math.random() < 0.5) { const a = rnd(11, 999); return input(`Tính nhẩm: ${fmt(a)} × ${fmt(m)} = ?`, a * m, `Nhân với ${m} thì viết thêm ${String(m).length - 1} chữ số 0 vào bên phải.`); }
     const q = rnd(11, 999); return input(`Tính nhẩm: ${fmt(q * m)} : ${fmt(m)} = ?`, q, `Chia cho ${m} thì bỏ đi ${String(m).length - 1} chữ số 0 ở bên phải.`);
   }
-  if (k === 3) { const d = rnd(2, 9), q = rnd(100, 99999); return input(`Tính: ${fmt(q * d)} : ${d} = ?`, q, `${fmt(q * d)} : ${d} = ${fmt(q)}.`); }
-  if (k === 4) { const d = rnd(11, 99), q = rnd(10, 9999); return input(`Tính: ${fmt(q * d)} : ${d} = ?`, q, `${fmt(q * d)} : ${d} = ${fmt(q)}.`); }
+  if (k === 3) { const d = rnd(2, 9), q = rnd(100, 99999); return input(`Tính: ${fmt(q * d)} : ${d} = ?`, q, `Đặt tính rồi chia lần lượt từ trái sang phải: ${fmt(q * d)} : ${d} = ${fmt(q)}. Thử lại: thương × ${d} phải bằng ${fmt(q * d)}.`); }
+  if (k === 4) { const d = rnd(11, 99), q = rnd(10, 9999); return input(`Tính: ${fmt(q * d)} : ${d} = ?`, q, `Đặt tính rồi chia từng bước: ước lượng thương, nhân với ${d}, trừ đi rồi hạ chữ số tiếp theo: ${fmt(q * d)} : ${d} = ${fmt(q)}. Thử lại: thương × ${d} phải bằng ${fmt(q * d)}.`); }
   if (k === 5) {
     const d = Math.random() < 0.5 ? rnd(2, 9) : rnd(11, 99), q = rnd(10, 9999), r = rnd(1, d - 1), a = q * d + r;
     return Math.random() < 0.5
@@ -217,7 +222,7 @@ T.push({ id: "nhan-chia-nhieu-chu-so", name: "Nhân, chia số nhiều chữ s�
     return input(`Có ${fmt(q * d + r)} học sinh xếp thành các hàng, mỗi hàng ${d} bạn. Xếp được nhiều nhất bao nhiêu hàng đầy đủ?`, q, `${fmt(q * d + r)} : ${d} = ${q} (dư ${r}), nên xếp được ${q} hàng đầy đủ.`, { unit: "hàng" });
   }
   const a = rnd(11, 999), b = rnd(11, 99), ans = a * b;
-  return numChoice(`Kết quả của phép tính ${a} × ${b} là:`, ans, `${a} × ${b} = ${fmt(ans)}.`, null, { step: pick([10, 100, a]), min: 1 });
+  return numChoice(`Kết quả của phép tính ${a} × ${b} là:`, ans, mulSteps(a, b), null, { step: pick([10, 100, a]), min: 1 });
 } });
 
 T.push({ id: "tinh-chat-bieu-thuc", name: "Tính chất phép tính và biểu thức", icon: "🧮", adv: false, desc: "Thứ tự thực hiện phép tính, biểu thức, tính chất giao hoán, kết hợp, phân phối", gen() {
@@ -250,7 +255,7 @@ T.push({ id: "tinh-chat-bieu-thuc", name: "Tính chất phép tính và biểu t
       [`(${a} × ${b}) × ${c} = ${a} × (${b} × ?)`, c], [`${a} × ${b} + ${a} × ${c} = ${a} × (${b} + ?)`, c],
       [`${a + b + c} × ${a} − ${a + b} × ${a} = ${a} × ?`, c],
     ][t];
-    return input(`Điền số thích hợp vào dấu ?:\n${o[0]}`, o[1], `Áp dụng tính chất của phép tính, số cần điền là ${o[1]}.`);
+    return input(`Điền số thích hợp vào dấu ?:\n${o[0]}`, o[1],     `${["Tính chất giao hoán của phép cộng: đổi chỗ hai số hạng thì tổng không đổi.", "Tính chất giao hoán của phép nhân: đổi chỗ hai thừa số thì tích không đổi.", "Tính chất kết hợp của phép cộng: cộng số thứ nhất với tổng hai số sau cũng được kết quả như cộng hai số đầu rồi cộng số thứ ba.", "Một số nhân với một tổng bằng tổng các tích của số đó với từng số hạng.", "Tính chất kết hợp của phép nhân: nhân hai thừa số đầu rồi nhân với số thứ ba cũng bằng nhân số thứ nhất với tích hai số sau.", "Đưa thừa số chung ra ngoài: a × b + a × c = a × (b + c).", "Đưa thừa số chung ra ngoài: hiệu của hai tích có cùng một thừa số bằng thừa số đó nhân với hiệu hai số còn lại."][t]} Số cần điền là ${o[1]}.`);
   }
   if (k === 3) {
     const a = rnd(2, 15), b = rnd(2, 15), c = rnd(2, 15), d = rnd(2, 15), t = rnd(0, 3);
@@ -449,7 +454,7 @@ T.push({ id: "phan-so", name: "Phân số", icon: "🍕", adv: false, desc: "Kh�
       const b = rnd(2, 12), d = rnd(2, 12);
       if (b === d) continue;
       const a = rnd(1, b - 1), c = rnd(1, d - 1), L = lcm(b, d), t = rnd(0, 2);
-      if (t === 0) return input(`Mẫu số chung bé nhất khi quy đồng hai phân số ${f(a, b)} và ${f(c, d)} là bao nhiêu?`, L, `Mẫu số chung bé nhất là bội chung nhỏ nhất của ${b} và ${d}, bằng ${L}.`);
+      if (t === 0) return input(`Mẫu số chung bé nhất khi quy đồng hai phân số ${f(a, b)} và ${f(c, d)} là bao nhiêu?`, L, `Mẫu số chung bé nhất là số nhỏ nhất mà cả ${b} và ${d} cùng chia hết (nhẩm theo bảng nhân): ${L}.`);
       if (t === 1) return input(`Quy đồng mẫu số hai phân số ${f(a, b)} và ${f(c, d)} với mẫu số chung bé nhất. Tử số của phân số thứ nhất sau khi quy đồng là bao nhiêu?`, a * (L / b), `Mẫu số chung là ${L}. ${f(a, b)} = ${f(a * (L / b), L)}.`);
       return input(`Quy đồng mẫu số hai phân số ${f(a, b)} và ${f(c, d)} với mẫu số chung bé nhất. Tử số của phân số thứ hai sau khi quy đồng là bao nhiêu?`, c * (L / d), `Mẫu số chung là ${L}. ${f(c, d)} = ${f(c * (L / d), L)}.`);
     }
@@ -509,7 +514,7 @@ T.push({ id: "phep-tinh-phan-so", name: "Cộng, trừ, nhân, chia phân số",
     return input(txt, a * m, `${N} : ${b} × ${a} = ${m} × ${a} = ${a * m}.`);
   }
   const b = rnd(2, 9), a = rnd(1, b - 1), m = rnd(2, 20);
-  return input(`${f(a, b)} của một số là ${a * m}. Số đó là bao nhiêu?`, b * m, `Một phần ${b} của số đó là ${a * m} : ${a} = ${m}. Số đó là ${m} × ${b} = ${b * m}.`);
+  return input(`${f(a, b)} của một số là ${a * m}. Số đó là bao nhiêu?`, b * m, `Số đó chia thành ${b} phần bằng nhau, ${a} phần là ${a * m} nên mỗi phần là ${a * m} : ${a} = ${m}. Số đó là ${m} × ${b} = ${b * m}.`);
 } });
 
 const SCALES = [100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 500000, 1000000];
@@ -708,7 +713,7 @@ T.push({ id: "tinh-nhanh", name: "Tính nhanh", icon: "⚡", adv: true, desc: "D
 T.push({ id: "tim-x-nang-cao", name: "Tìm x nhiều dạng", icon: "❓", adv: true, desc: "Tìm x trong biểu thức nhiều bước, có cả phân số", gen() {
   const k = rnd(0, 11), pre = "Tìm x, biết: ";
   const note = " (viết x là số hoặc phân số tối giản)";
-  if (k === 0) { const a = rnd(10, 90), b = rnd(3, 12), c = rnd(a / b + 1, 30); return input(`${pre}x + ${a} = ${b} × ${c}`, b * c - a, `x = ${b} × ${c} − ${a} = ${b * c} − ${a} = ${b * c - a}.`); }
+  if (k === 0) { const a = rnd(10, 90), b = rnd(3, 12), c = rnd(Math.floor(a / b) + 1, 30); return input(`${pre}x + ${a} = ${b} × ${c}`, b * c - a, `x = ${b} × ${c} − ${a} = ${b * c} − ${a} = ${b * c - a}.`); }
   if (k === 1) { const a = rnd(5, 60), x = a + rnd(2, 40), b = rnd(2, 9); return input(`${pre}(x − ${a}) × ${b} = ${(x - a) * b}`, x, `x − ${a} = ${(x - a) * b} : ${b} = ${x - a}, nên x = ${x - a} + ${a} = ${x}.`); }
   if (k === 2) { const x = rnd(2, 20), b = rnd(2, 12); return input(`${pre}${x * b} : x = ${b}`, x, `x = ${x * b} : ${b} = ${x}.`); }
   if (k === 3) { const a = rnd(2, 12), b = rnd(2, 40), c = rnd(2, 9); return input(`${pre}x : ${a} + ${c} = ${b + c}`, a * b, `x : ${a} = ${b + c} − ${c} = ${b}, nên x = ${b} × ${a} = ${a * b}.`); }
@@ -860,7 +865,7 @@ T.push({ id: "chu-so-dem-suy-luan", name: "Chữ số, đếm và suy luận", i
   }
   if (k === 8) {
     const d = rnd(2, 9), c = rnd(0, 1) ? 100 : 1000, cnt = [...Array(c * 9)].filter((_, i) => (i + c) % d === 0).length;
-    return input(`Có bao nhiêu số có ${c === 100 ? "ba" : "bốn"} chữ số chia hết cho ${d}?`, cnt, `Số các số có ${c === 100 ? "ba" : "bốn"} chữ số chia hết cho ${d} là ${cnt}.`);
+    return input(`Có bao nhiêu số có ${c === 100 ? "ba" : "bốn"} chữ số chia hết cho ${d}?`, cnt, `Số nhỏ nhất có ${c === 100 ? "ba" : "bốn"} chữ số chia hết cho ${d} là ${Math.ceil(c / d) * d} và số lớn nhất là ${Math.floor((c * 10 - 1) / d) * d}. Số các số = (${Math.floor((c * 10 - 1) / d) * d} − ${Math.ceil(c / d) * d}) : ${d} + 1 = ${cnt}.`);
   }
   const ds = [rnd(1, 9), rnd(0, 9), rnd(0, 9)], x = rnd(0, 8);
   const hits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter((v) => Number(`${ds[0]}${v}${ds[1]}`) % 9 === 0);
