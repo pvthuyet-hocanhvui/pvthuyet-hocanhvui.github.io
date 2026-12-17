@@ -90,7 +90,7 @@ EN.suggestionCard = () => {
 /* ----- Luyện thông minh ----- */
 EN.routes.smart = (root) => {
   const g = EN.gradeNo();
-  root.append(h("a", { class: "back", href: "#/home" }, "← Trang chủ"));
+  root.append(h("a", { class: "back", href: "#/challenge" }, "← Thử thách"));
   if (!g) return root.append(h("section", { class: "card center" }, h("div", { class: "emoji" }, "🙂"), h("h2", {}, "Luyện thông minh dành cho Bé lớp 1–5"), h("p", {}, "Hãy chọn một lớp ở trang chủ nhé.")));
   const box = h("div");
   root.append(h("h2", {}, "🧠 Luyện thông minh"), box);
