@@ -372,10 +372,13 @@ MATH.grades[1] = { topics: [
       },
       () => {
         const q = pick([
-          ["Số bé nhất có hai chữ số là số nào?", 10], ["Số lớn nhất có hai chữ số là số nào?", 99],
-          ["Số lớn nhất có một chữ số là số nào?", 9], ["Số 100 là số liền sau của số nào?", 99], ["Số liền sau của 99 là số nào?", 100],
+          ["Số bé nhất có hai chữ số là số nào?", 10, "Chữ số hàng chục bé nhất có thể là 1, chữ số hàng đơn vị bé nhất là 0."],
+          ["Số lớn nhất có hai chữ số là số nào?", 99, "Chữ số lớn nhất là 9, nên cả hàng chục và hàng đơn vị đều là chữ số 9."],
+          ["Số lớn nhất có một chữ số là số nào?", 9, "Các số có một chữ số bắt đầu từ 0, số cuối cùng trước số có hai chữ số là số lớn nhất."],
+          ["Số 100 là số liền sau của số nào?", 99, "Số liền trước là số bớt đi 1."],
+          ["Số liền sau của 99 là số nào?", 100, "Số liền sau là số thêm 1."],
         ]);
-        return numChoice(q[0], q[1], `Đáp án là ${q[1]}.`, {}, { min: 0, max: 100 });
+        return numChoice(q[0], q[1], `${q[2]} Đáp án là ${q[1]}.`, {}, { min: 0, max: 100 });
       },
     ]);
   } },
@@ -504,10 +507,10 @@ MATH.grades[1] = { topics: [
       },
       () => {
         const q = pick([
-          ["Một tuần lễ có mấy ngày?", 7], ["Từ thứ Hai đến Chủ nhật có tất cả mấy ngày?", 7], ["Từ thứ Hai đến thứ Sáu có tất cả mấy ngày?", 5],
-          ["Cuối tuần có hai ngày nghỉ là thứ Bảy và Chủ nhật. Hai ngày đó là mấy ngày?", 2],
+          ["Một tuần lễ có mấy ngày?", 7, "Đếm: thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu, thứ Bảy, Chủ nhật."], ["Từ thứ Hai đến Chủ nhật có tất cả mấy ngày?", 7, "Đếm: thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu, thứ Bảy, Chủ nhật."], ["Từ thứ Hai đến thứ Sáu có tất cả mấy ngày?", 5, "Đếm: thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu."],
+          ["Cuối tuần có hai ngày nghỉ là thứ Bảy và Chủ nhật. Hai ngày đó là mấy ngày?", 2, "Đếm: thứ Bảy, Chủ nhật."],
         ]);
-        return numChoice(q[0], q[1], `Đáp án là ${q[1]}.`, {}, { min: 1, max: 9 });
+        return numChoice(q[0], q[1], `${q[2]} Có ${q[1]} ngày.`, {}, { min: 1, max: 9 });
       },
       () => {
         const i = rnd(1, 6);
@@ -619,10 +622,10 @@ MATH.grades[1] = { topics: [
   { id: "nc-so-bi-che", name: "Tìm số bị che", icon: "❓", adv: true, desc: "Tìm số còn thiếu trong phép tính", gen() {
     const E2 = [["🍎", "🍌"], ["🐱", "🐶"], ["⭐", "🌙"], ["🚗", "🚲"]];
     return call([
-      () => { const b = rnd(1, 9), c = rnd(b + 1, 20); return input(`□ + ${b} = ${c}`, c - b, `Số cần tìm là ${c} − ${b} = ${c - b}.`); },
-      () => { const a = rnd(1, 12), c = rnd(a + 1, 20); return input(`${a} + □ = ${c}`, c - a, `Số cần tìm là ${c} − ${a} = ${c - a}.`); },
-      () => { const b = rnd(1, 9), c = rnd(1, 20 - b); return input(`□ − ${b} = ${c}`, b + c, `Số cần tìm là ${c} + ${b} = ${b + c}.`); },
-      () => { const a = rnd(5, 20), c = rnd(1, a - 1); return input(`${a} − □ = ${c}`, a - c, `Số cần tìm là ${a} − ${c} = ${a - c}.`); },
+      () => { const b = rnd(1, 9), c = rnd(b + 1, 20); return input(`□ + ${b} = ${c}`, c - b,       `Lấy kết quả ${c} trừ đi số đã biết ${b}: ${c} − ${b} = ${c - b}.`); },
+            () => { const a = rnd(1, 12), c = rnd(a + 1, 20); return input(`${a} + □ = ${c}`, c - a, `Lấy kết quả ${c} trừ đi số đã biết ${a}: ${c} − ${a} = ${c - a}.`); },
+            () => { const b = rnd(1, 9), c = rnd(1, 20 - b); return input(`□ − ${b} = ${c}`, b + c, `Lấy kết quả ${c} cộng với số đã bớt đi ${b}: ${c} + ${b} = ${b + c}.`); },
+            () => { const a = rnd(5, 20), c = rnd(1, a - 1); return input(`${a} − □ = ${c}`, a - c, `Lấy số ban đầu ${a} trừ đi kết quả ${c}: ${a} − ${c} = ${a - c}.`); },
       () => { const h = rnd(1, 10); return input(`□ + □ = ${2 * h}\n(hai ô □ chứa cùng một số)`, h, `${h} + ${h} = ${2 * h}.`); },
       () => {
         const a = rnd(1, 8), b = rnd(1, 8), c = rnd(1, a + b - 1), v = a + b - c;
@@ -635,7 +638,7 @@ MATH.grades[1] = { topics: [
       () => { const a = rnd(1, 6), b = rnd(1, 6), c = rnd(1, 6); return input(`□ + ${b} + ${c} = ${a + b + c}`, a, `${a + b + c} − ${b} − ${c} = ${a}.`); },
       () => {
         const [A, B] = pick(E2), x = rnd(1, 9), y = rnd(1, 9);
-        return input(`${A} + ${A} = ${2 * x}\n${A} + ${B} = ${x + y}\nHỏi ${B} bằng mấy?`, y, `${A} = ${2 * x} : 2 = ${x}. Vậy ${B} = ${x + y} − ${x} = ${y}.`);
+        return input(`${A} + ${A} = ${2 * x}\n${A} + ${B} = ${x + y}\nHỏi ${B} bằng mấy?`, y, `Hai số giống nhau cộng lại được ${2 * x}, mà ${x} + ${x} = ${2 * x} nên ${A} = ${x}. Vậy ${B} = ${x + y} − ${x} = ${y}.`);
       },
       () => {
         const a = rnd(2, 9), b = rnd(1, 20 - a), c = a + b;
