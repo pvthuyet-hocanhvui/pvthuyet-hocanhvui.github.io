@@ -1,27 +1,52 @@
-/* Luyện thêm: thử thách hằng ngày, sổ tay lỗi sai, đề kiểm tra */
+/* Thử thách (tab riêng): thử thách hằng ngày, gợi ý, luyện thông minh, sổ tay lỗi sai, đề kiểm tra. Thêm: cửa hàng, xếp hạng, phụ huynh */
 (function () {
 const { h } = EN;
 
-const back = (href = "#/more", text = "← Luyện thêm") => h("a", { class: "back", href }, text);
+const back = (href = "#/challenge", text = "← Thử thách") => h("a", { class: "back", href }, text);
 const grade = () => EN.gradeNo();
 const subjInfo = (k) => (k === "en" ? { name: "Tiếng Anh", icon: "🗣️" } : EN.SUBJ[k]);
 const dec = (n) => String(n).replace(".", ",");
 
-/* ================= Màn hình "Luyện thêm" ================= */
-EN.routes.more = (root) => {
+/* ================= Tab "Thử thách" ================= */
+EN.routes.challenge = (root) => {
   const S = EN.S, g = grade();
-  const due = EN.mistakesDue(g).length;
+  const done = S.daily.date === EN.dateStr(), due = EN.mistakesDue(g).length;
+  const goal = S.set.goal, today = EN.todayCount();
+
+  root.append(h("h2", {}, "🎯 Thử thách"),
+    h("p", { class: "muted" }, "Làm thử thách mỗi ngày để nhận sao và giữ chuỗi ngày học nhé!"));
+  root.append(h("a", { class: "daily" + (done ? " done" : ""), href: "#/daily" },
+    h("span", { class: "dicon" }, done ? "✅" : "🎯"),
+    h("div", { class: "sbody" }, h("b", {}, done ? "Đã xong thử thách hôm nay" : "Thử thách hôm nay"),
+      h("small", {}, done ? "Mai quay lại nhận thử thách mới nhé!" : "5 câu nhiều môn · nhận thêm 5 ⭐")),
+    h("span", { class: "chev", "aria-hidden": "true" }, "›")));
+  root.append(h("div", { class: "card goalcard" },
+    h("div", { class: "row between" }, h("b", {}, "Mục tiêu hôm nay"), h("span", { class: "muted" }, `${Math.min(today, goal)}/${goal} lượt luyện${today >= goal ? " ✅" : ""}`)),
+    EN.progressBar(today, goal)));
+
+  const sg = EN.suggestionCard && EN.suggestionCard();
+  if (sg) root.append(sg);
+
+  const tiles = [];
+  if (g) tiles.push(["#/smart", "🧠", "Luyện thông minh", "Máy chọn câu em còn yếu"]);
+  tiles.push(["#/mistakes", "📒", "Sổ tay lỗi sai", due ? `${due} câu cần ôn` : "Chưa có câu cần ôn"],
+    ["#/exam", "📝", "Đề kiểm tra", "Thi thử, có bấm giờ"]);
+  root.append(h("h3", {}, "Luyện tập"),
+    h("div", { class: "grid more" }, tiles.map(([href, icon, title, sub]) =>
+      h("a", { class: "tile", href }, h("div", { class: "emoji" }, icon), h("b", {}, title), h("small", {}, sub)))));
+};
+
+/* ================= Tab "Thêm" ================= */
+EN.routes.more = (root) => {
   const profiles = EN.profiles.list.length;
   const items = [
-    ["#/daily", "🎯", "Thử thách hôm nay", S.daily.date === EN.dateStr() ? "Đã xong ✅" : "5 câu · +5 ⭐"],
-    ["#/mistakes", "📒", "Sổ tay lỗi sai", due ? `${due} câu cần ôn` : "Chưa có câu cần ôn"],
-    ["#/exam", "📝", "Đề kiểm tra", "Thi thử, có bấm giờ"],
     ["#/shop", "🛍️", "Cửa hàng", `${EN.balance()} ⭐ đang có`],
     ["#/leaderboard", "🏆", "Bảng xếp hạng", profiles > 1 ? "Thi đua cùng các bạn" : "Thêm bạn để thi đua"],
     ["#/parent", "👪", "Dành cho phụ huynh", "Báo cáo học tập"],
+    ["#/guide", "📘", "Hướng dẫn cho phụ huynh", "Cách dùng ứng dụng"],
     ["#/words", "📖", "Danh sách từ vựng", "Tra từ tiếng Anh"]
-  ].filter(Boolean);
-  root.append(h("h2", {}, "🎯 Luyện thêm"),
+  ];
+  root.append(h("h2", {}, "🎁 Thêm"),
     h("div", { class: "grid more" }, items.map(([href, icon, title, sub]) =>
       h("a", { class: "tile", href }, h("div", { class: "emoji" }, icon), h("b", {}, title), h("small", {}, sub)))));
 };
@@ -44,9 +69,9 @@ EN.routes.daily = (root) => {
   const start = (bonus) => {
     root.textContent = "";
     const qs = dailyQuestions();
-    if (qs.length < 3) return root.append(back("#/home", "← Trang chủ"), h("p", { class: "notice" }, "Chưa đủ câu hỏi cho thử thách hôm nay."));
+    if (qs.length < 3) return root.append(back(), h("p", { class: "notice" }, "Chưa đủ câu hỏi cho thử thách hôm nay."));
     EN.runQuestions(root, {
-      title: "🎯 Thử thách hôm nay", qs, listHref: "#/home", listText: "← Trang chủ", again: () => start(false),
+      title: "🎯 Thử thách hôm nay", qs, listHref: "#/challenge", listText: "← Thử thách", again: () => start(false),
       onDone: ({ right }) => {
         if (!bonus) return null;
         const b = right >= 3 ? 5 : 2;
@@ -58,12 +83,12 @@ EN.routes.daily = (root) => {
     });
   };
   if (S.daily.date === today) {
-    return root.append(back("#/home", "← Trang chủ"), h("section", { class: "card center" },
+    return root.append(back(), h("section", { class: "card center" },
       h("div", { class: "emoji big" }, "✅"), h("h2", {}, "Em đã hoàn thành thử thách hôm nay!"),
       h("p", { class: "muted" }, `Tổng cộng em đã hoàn thành ${S.daily.done} thử thách. Mai quay lại nhận thử thách mới nhé!`),
       h("div", { class: "row center" },
         h("button", { class: "btn", type: "button", onclick: () => start(false) }, "Chơi thêm (không tính thưởng)"),
-        h("a", { class: "btn ghost", href: "#/home" }, "Trang chủ"))));
+        h("a", { class: "btn ghost", href: "#/challenge" }, "Thử thách"))));
   }
   start(true);
 };
@@ -76,7 +101,7 @@ EN.routes.mistakes = (root) => {
   const go = (list) => {
     root.textContent = "";
     EN.runQuestions(root, {
-      title: "📒 Ôn lại câu đã sai", qs: EN.mistakeQuestions(list.slice(0, 10)), listHref: "#/more", listText: "← Luyện thêm",
+      title: "📒 Ôn lại câu đã sai", qs: EN.mistakeQuestions(list.slice(0, 10)), listHref: "#/challenge", listText: "← Thử thách",
       onDone: ({ right, n }) => h("p", { class: "muted" }, right === n ? "Tất cả đã nhớ! Những câu đúng sẽ dần biến khỏi sổ tay." : "Câu nào còn sai sẽ quay lại sớm để em ôn.")
     });
   };
