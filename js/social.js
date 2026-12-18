@@ -58,10 +58,10 @@ const rank = (learners, mode, days) =>
 
 /* ================= Tên chủ đề & môn ================= */
 const ENGLISH_CTX = ["en", "english", "flash", "quiz", "listen", "speak", "dialogues", "dialogue", "words"];
-const OTHER_NAMES = { daily: "Thử thách", exam: "Kiểm tra", mistakes: "Ôn câu sai", times: "Bảng cửu chương", trace: "Tập viết", dictation: "Chính tả" };
-const SG_COLOR = { en: "#2f80ed", math: "#f08a00", vi: "#0fa968", tnxh: "#7cb342", kh: "#9c5cf5", lsdl: "#d9534f", tin: "#14b8c4", other: "#8a9bab" };
-const subjGroup = (k) => (ENGLISH_CTX.includes(k) ? "en" : EN.SUBJ && EN.SUBJ[k] ? k : "other");
-const subjLabel = (k) => (k === "en" ? ["🗣️", "Tiếng Anh"] : k === "other" ? ["🧩", "Khác"] : [EN.SUBJ[k].icon, EN.SUBJ[k].name]);
+const OTHER_NAMES = { daily: "Thử thách", exam: "Kiểm tra", mistakes: "Ôn câu sai", times: "Bảng cửu chương", trace: "Tập viết", dictation: "Chính tả", homework: "Bài của cô" };
+const SG_COLOR = { en: "#2f80ed", math: "#f08a00", vi: "#0fa968", tnxh: "#7cb342", kh: "#9c5cf5", lsdl: "#d9534f", tin: "#14b8c4", homework: "#e0589a", other: "#8a9bab" };
+const subjGroup = (k) => (ENGLISH_CTX.includes(k) ? "en" : k === "homework" ? "homework" : EN.SUBJ && EN.SUBJ[k] ? k : "other");
+const subjLabel = (k) => (k === "en" ? ["🗣️", "Tiếng Anh"] : k === "homework" ? ["📥", "Bài của cô"] : k === "other" ? ["🧩", "Khác"] : [EN.SUBJ[k].icon, EN.SUBJ[k].name]);
 const subjName = (k) => {
   if (ENGLISH_CTX.includes(k)) return "Tiếng Anh";
   if (EN.SUBJ && EN.SUBJ[k]) return EN.SUBJ[k].name;
