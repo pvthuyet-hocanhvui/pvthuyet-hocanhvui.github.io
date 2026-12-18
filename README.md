@@ -37,6 +37,7 @@ Mở http://localhost:8000.
 - Khi đổi tệp, tăng `CACHE` trong `sw.js` để máy đã cài nhận bản mới.
 - Tiếng Việt: `js/vi-g1.js` … `js/vi-g5.js`. Chủ đề dạng `quiz` (câu hỏi), `read` (bài đọc hiểu) hoặc `write` (tập làm văn).
 - Tự nhiên và Xã hội, Khoa học, Lịch sử và Địa lí, Tin học: `js/qb-<môn>-g<lớp>.js` (cùng định dạng `quiz`/`read` như Tiếng Việt).
+- Bảo mật: `index.html` có Content-Security-Policy (chỉ chạy script cùng nguồn, chặn kết nối ra ngoài, không cho `eval`); PDF được mở với `isEvalSupported: false`; service worker chỉ phục vụ tệp của ứng dụng (xem `sw.js`). Khi nâng cấp pdf.js hãy kiểm tra lại CVE; không nên đặt thêm trang web khác trên cùng origin `*.github.io` vì chung localStorage.
 - Tính năng: `js/quest.js` (thử thách, sổ lỗi sai, đề kiểm tra), `js/games.js` (cửu chương, tập viết, chính tả), `js/fun.js` (bóng bay, lật thẻ, xếp chữ, màn hình Trò chơi), `js/chess-engine.js` + `js/chess-ui.js` (cờ vua), `js/blocks.js` (xếp hình), `js/social.js` (phụ huynh, cửa hàng, xếp hạng, chuyển dữ liệu), `js/homework.js` + `js/homework-parse.js` (Bài của cô: đọc PDF/Word/ảnh, tách câu hỏi, làm bài; thư viện đọc tệp nằm ở `vendor/`: pdf.js, mammoth, tesseract.js và dữ liệu tiếng Việt/Anh, mỗi thư viện có tệp LICENSE), `js/guide.js` (hướng dẫn cho phụ huynh, sửa nội dung tại mảng SECTIONS).
 
 Khi đổi file, tăng `CACHE` trong `sw.js` để người dùng nhận bản mới.
