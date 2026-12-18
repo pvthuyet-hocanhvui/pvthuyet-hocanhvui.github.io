@@ -24,6 +24,25 @@ function splitInline(line) {
   return { head: clean(line.slice(0, seq[0].at)), choices };
 }
 
+// Tính biểu thức + - * / và ngoặc bằng bộ phân tích riêng (không dùng eval/Function); lỗi trả về NaN
+function calc(expr) {
+  const toks = expr.match(/\d+(?:\.\d+)?|\.\d+|[+\-*/()]/g) || [];
+  if (toks.join("") !== expr.replace(/\s+/g, "")) return NaN;
+  let i = 0;
+  const fail = () => { throw new Error("bad"); };
+  const factor = () => {
+    const t = toks[i++];
+    if (t === "-") return -factor();
+    if (t === "+") return factor();
+    if (t === "(") { const v = sum(); if (toks[i++] !== ")") fail(); return v; }
+    if (t === undefined || /^[*/)]$/.test(t)) fail();
+    return parseFloat(t);
+  };
+  const prod = () => { let v = factor(); while (toks[i] === "*" || toks[i] === "/") v = toks[i++] === "*" ? v * factor() : v / factor(); return v; };
+  const sum = () => { let v = prod(); while (toks[i] === "+" || toks[i] === "-") v = toks[i++] === "+" ? v + prod() : v - prod(); return v; };
+  try { const v = sum(); return i === toks.length ? v : NaN; } catch (err) { return NaN; }
+}
+
 // Phép tính "12 + 5 = ?" -> { q, answer } nếu tính được chính xác
 function arith(line) {
   const src = line.replace(/^(?:\d{1,3}\s*[.)]|[a-e]\s*[.)]|[-•*]|bài\s*\d+\s*[:.]?|câu\s*\d+\s*[:.]?)\s+/i, "").replace(/^tính\s*:?\s*/i, "").trim();
@@ -34,9 +53,8 @@ function arith(line) {
   if (/\d\.\d{3}(?!\d)/.test(e)) e = e.replace(/(\d)\.(?=\d{3}(?!\d))/g, "$1");
   e = e.replace(/,/g, ".").replace(/[×x]/g, "*").replace(/[÷:]/g, "/").replace(/[−–]/g, "-");
   if (!/^[\d+\-*/().\s]+$/.test(e) || /\d\s+\d/.test(e)) return null;
-  let v;
-  try { v = Function(`"use strict";return (${e})`)(); } catch (err) { return null; }
-  if (typeof v !== "number" || !isFinite(v) || Math.abs(v) > 1e12) return null;
+  const v = calc(e);
+  if (!isFinite(v) || Math.abs(v) > 1e12) return null;
   const r = Math.round(v * 1e6) / 1e6;
   if (Math.abs(v - r) > 1e-9) return null; // không chia hết thì bỏ qua để người dùng tự nhập
   let ans = String(r);
