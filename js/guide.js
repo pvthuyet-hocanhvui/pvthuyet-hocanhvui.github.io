@@ -38,9 +38,9 @@ const SECTIONS = [
   ["menu", "🧭", "Các mục trong ứng dụng", () => [
     ul([
       "🏠 Trang chủ: chọn lớp, chọn môn, mục tiêu hôm nay và các nút Học nhanh.",
-      "🎯 Thử thách: thử thách hằng ngày, gợi ý “Hôm nay em nên làm gì?”, Luyện thông minh, Sổ tay lỗi sai, Đề kiểm tra. Chấm đỏ trên mục này nhắc bé chưa làm thử thách hôm nay.",
+      "🎯 Thử thách: thử thách hằng ngày, gợi ý “Hôm nay em nên làm gì?”, Luyện thông minh, Sổ tay lỗi sai, Bài của cô, Đề kiểm tra. Chấm đỏ trên mục này nhắc bé chưa làm thử thách hôm nay.",
       "🎮 Trò chơi: cờ vua, xếp hình, robot lập trình, đố vui dân gian, lật thẻ, xếp chữ, bảng cửu chương, tập viết, nghe viết chính tả…",
-      "🎁 Thêm: Cửa hàng, Bảng xếp hạng, Dành cho phụ huynh, Danh sách từ vựng và hướng dẫn này.",
+      "🎁 Thêm: Cửa hàng, Bài của cô, Bảng xếp hạng, Dành cho phụ huynh, Danh sách từ vựng và hướng dẫn này.",
       "📊 Tiến độ: số sao, chuỗi ngày, huy hiệu và biểu đồ học tập.",
       "⚙️ Cài đặt: giao diện sáng/tối, giọng đọc và tốc độ đọc, mục tiêu mỗi ngày, sao lưu và chuyển dữ liệu."
     ])
@@ -53,6 +53,24 @@ const SECTIONS = [
       "Tiếng Anh: thẻ từ vựng (từ bé hay quên sẽ được nhắc lại thường hơn), trắc nghiệm, luyện nghe, luyện nói, hội thoại chọn vai và Ghép câu.",
       "Tự nhiên và Xã hội, Khoa học, Lịch sử và Địa lí, Tin học: câu trắc nghiệm theo chủ đề, có tình huống và câu gõ đáp án ngắn."
     ])
+  ]],
+  ["bai-cua-co", "📥", "Bài của cô: đưa đề bài lên làm trắc nghiệm", () => [
+    p("Ba mẹ có thể đưa bài tập cô giáo giao vào ứng dụng để bé làm dưới dạng câu hỏi trắc nghiệm hoặc điền đáp án. Vào tab Thêm hoặc Thử thách rồi chọn Bài của cô."),
+    ol([
+      "Bấm Thêm bài mới, đặt tên bài và chọn môn.",
+      "Đưa đề vào: chọn ảnh chụp, tệp PDF, Word (.docx) hoặc tệp .txt; hoặc gõ/dán trực tiếp vào ô văn bản. Có thể chọn nhiều ảnh một lúc.",
+      "Bấm Tạo câu hỏi. Ứng dụng tự tách câu, lựa chọn A/B/C/D, đáp án, giải thích. Phép tính dạng “12 + 5 = ?” được tự tính đáp án.",
+      "Kiểm tra lại từng câu: sửa chữ bị nhận sai, chọn đáp án đúng, thêm hoặc xoá câu. Câu thiếu đáp án sẽ có viền đỏ và chưa thể lưu.",
+      "Bấm Lưu bài. Bé vào Bài của cô, chọn Làm bài. Kết quả tính sao và hiện trong báo cáo phụ huynh."
+    ]),
+    ul([
+      "Đọc ảnh chụp và PDF dạng ảnh quét dùng nhận dạng chữ ngay trên máy (không gửi đề đi đâu). Lần đầu cần có mạng để tải bộ nhận dạng (khoảng 10 MB), sau đó dùng được khi không có mạng. Ảnh nên chụp thẳng, rõ nét, đủ sáng.",
+      "Nhận dạng chữ không hoàn hảo, nhất là chữ viết tay hoặc ảnh mờ. Hãy luôn đọc lại và đối chiếu đáp án với đề của cô.",
+      "Đề chỉ có câu hỏi mà không có đáp án: ba mẹ cần tự chọn đáp án đúng ở bước kiểm tra. Ứng dụng không tự giải được các bài văn, bài tự luận.",
+      "Nếu ảnh mờ hoặc chữ viết tay: dùng nút Nhờ AI chuyển đề thành câu hỏi. Sao chép câu lệnh, gửi cùng ảnh cho ChatGPT, Copilot hoặc Gemini, rồi dán kết quả vào ô văn bản."
+    ]),
+    warn("Khi gửi ảnh cho dịch vụ AI bên ngoài, ảnh sẽ đến dịch vụ đó. Nên che tên và thông tin cá nhân của bé."),
+    note("Bài lưu trên máy đang dùng. Muốn chuyển sang máy khác hoặc gửi cho phụ huynh khác cùng lớp, bấm Chia sẻ để tải tệp .json rồi dùng Nhập bài ở máy kia. Bài nằm riêng, không đi theo mã chuyển dữ liệu học tập.")
   ]],
   ["thu-thach", "🎯", "Thử thách, Luyện thông minh và Sổ tay lỗi sai", () => [
     ul([
