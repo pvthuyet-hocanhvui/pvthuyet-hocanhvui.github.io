@@ -98,4 +98,13 @@ nav a.dot::after{content:"";position:absolute;top:6px;left:calc(50% + 10px);widt
 .guide-row span:first-child{text-align:left;padding-left:10px}
 .guide-row.head{font-weight:800;background:var(--bg)}
 .guide-row.head span{border-top:0}
+.hw-set small{color:var(--muted)}
+.hw-q.bad{border-color:var(--bad);box-shadow:0 0 0 2px var(--badbg)}
+.hw-ch{display:flex;align-items:center;gap:6px;margin:6px 0}
+.hw-ch input[type=text]{flex:1;min-width:0}
+.hw-ch input[type=radio]{width:22px;height:22px;flex:none}
+.hw-q textarea,.hw-q select,.hw-q>div>input{margin:6px 0}
+.hw-sum{font-weight:700}
+.hw-bar{width:100%;height:10px}
+.hw-sample{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;white-space:pre-wrap;font:inherit;font-size:14px}
 @media print{header,nav,.guide-noprint,.skip{display:none!important}body{background:#fff}.guide-sec{box-shadow:none;break-inside:avoid}}
