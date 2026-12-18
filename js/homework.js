@@ -126,7 +126,7 @@ function pageText(tc) {
 async function readPdf(file, lang, say) {
   await loadScript("vendor/pdf.min.js");
   pdfjsLib.GlobalWorkerOptions.workerSrc = abs("vendor/pdf.worker.min.js");
-  const doc = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const doc = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
   const pages = [], max = Math.min(doc.numPages, 30);
   for (let p = 1; p <= max; p++) {
     say(`Đọc PDF: trang ${p}/${max}…`);
