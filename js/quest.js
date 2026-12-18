@@ -30,6 +30,7 @@ EN.routes.challenge = (root) => {
   const tiles = [];
   if (g) tiles.push(["#/smart", "🧠", "Luyện thông minh", "Máy chọn câu em còn yếu"]);
   tiles.push(["#/mistakes", "📒", "Sổ tay lỗi sai", due ? `${due} câu cần ôn` : "Chưa có câu cần ôn"],
+    ["#/homework", "📥", "Bài của cô", "Đưa đề lên làm trắc nghiệm"],
     ["#/exam", "📝", "Đề kiểm tra", "Thi thử, có bấm giờ"]);
   root.append(h("h3", {}, "Luyện tập"),
     h("div", { class: "grid more" }, tiles.map(([href, icon, title, sub]) =>
@@ -41,6 +42,7 @@ EN.routes.more = (root) => {
   const profiles = EN.profiles.list.length;
   const items = [
     ["#/shop", "🛍️", "Cửa hàng", `${EN.balance()} ⭐ đang có`],
+    ["#/homework", "📥", "Bài của cô", "Đưa đề lên làm trắc nghiệm"],
     ["#/leaderboard", "🏆", "Bảng xếp hạng", profiles > 1 ? "Thi đua cùng các bạn" : "Thêm bạn để thi đua"],
     ["#/parent", "👪", "Dành cho phụ huynh", "Báo cáo học tập"],
     ["#/guide", "📘", "Hướng dẫn cho phụ huynh", "Cách dùng ứng dụng"],
