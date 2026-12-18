@@ -238,7 +238,7 @@ function route() {
   EN.updateHeader();
   const ENGLISH = ["english", "flash", "quiz", "listen", "sentence", "speak", "dialogues", "dialogue", "words"];
   const CHALLENGE = ["challenge", "daily", "smart", "mistakes", "exam"];
-  const MORE = ["more", "shop", "leaderboard", "parent", "guide"];
+  const MORE = ["more", "shop", "leaderboard", "parent", "guide", "homework", "hwedit", "hwdo"];
   const GAMES = ["games", "times", "trace", "dictation", "memory", "scramble", "balloon", "chess", "tetris", "robot", "robotbuild", "riddle"];
   EN.ctx = ENGLISH.includes(name) ? "en" : name;
   const navOn = GAMES.includes(name) ? "games" : CHALLENGE.includes(name) ? "challenge" : MORE.includes(name) ? "more" : name === "progress" || name === "settings" ? name : "home";
