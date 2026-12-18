@@ -1,4 +1,4 @@
-const CACHE = "hoc-anh-vui-v21";
+const CACHE = "hoc-anh-vui-v22";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css", "css/quest.css", "css/games.css", "css/fun.css", "css/board.css", "css/social.css", "css/extra.css",
   "js/data-grade1.js", "js/data-grade2.js", "js/data-grade3.js", "js/data-grade4.js", "js/data-grade5.js", "js/data-adult.js", "js/data-extra.js", "js/data-it1.js", "js/data-it2.js",
@@ -10,7 +10,7 @@ const FILES = [
   "js/ext-tnxh-g1.js", "js/ext-tnxh-g2.js", "js/ext-tnxh-g3.js", "js/ext-kh-g4.js", "js/ext-kh-g5.js", "js/ext-kh-g5b.js", "js/ext-kh-g5c.js",
   "js/ext-lsdl-g4.js", "js/ext-lsdl-g4b.js", "js/ext-lsdl-g4c.js", "js/ext-lsdl-g5.js", "js/ext-lsdl-g5b.js", "js/ext-lsdl-g5c.js",
   "js/ext-tin-g3.js", "js/ext-tin-g3b.js", "js/ext-tin-g4.js", "js/ext-tin-g4b.js", "js/ext-tin-g5.js", "js/folk-data.js", "js/vi-story.js",
-  "js/util.js", "js/practice.js", "js/study.js", "js/quest.js", "js/games.js", "js/fun.js", "js/chess-engine.js", "js/chess-ui.js", "js/blocks.js", "js/robot.js", "js/sentence.js", "js/smart.js", "js/folk.js", "js/social.js", "js/guide.js", "js/app.js",
+  "js/util.js", "js/practice.js", "js/study.js", "js/quest.js", "js/games.js", "js/fun.js", "js/chess-engine.js", "js/chess-ui.js", "js/blocks.js", "js/robot.js", "js/sentence.js", "js/smart.js", "js/folk.js", "js/social.js", "js/guide.js", "js/homework-parse.js", "js/homework.js", "js/app.js",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"
 ];
 
