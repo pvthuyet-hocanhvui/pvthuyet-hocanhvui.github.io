@@ -1,4 +1,4 @@
-const CACHE = "hoc-anh-vui-v22";
+const CACHE = "hoc-anh-vui-v23";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css", "css/quest.css", "css/games.css", "css/fun.css", "css/board.css", "css/social.css", "css/extra.css",
   "js/data-grade1.js", "js/data-grade2.js", "js/data-grade3.js", "js/data-grade4.js", "js/data-grade5.js", "js/data-adult.js", "js/data-extra.js", "js/data-it1.js", "js/data-it2.js",
@@ -21,13 +21,18 @@ self.addEventListener("install", (e) => {
     .then(() => self.skipWaiting()));
 });
 
+// Chỉ xoá các bản lưu cũ của chính ứng dụng này (origin github.io có thể còn chứa dự án khác)
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("hoc-anh-vui-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
+
+// Chỉ xử lý các tệp của ứng dụng; trang của dự án khác trên cùng origin đi thẳng ra mạng
+const OWN = /^\/(?:$|index\.html$|manifest\.webmanifest$|sw\.js$|(?:js|css|icons|vendor)\/)/;
 
 // Dùng ngay bản đã lưu cho nhanh, đồng thời cập nhật ngầm cho lần mở sau
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== location.origin || !OWN.test(url.pathname)) return;
   e.respondWith(caches.open(CACHE).then(async (cache) => {
     const cached = await cache.match(e.request, { ignoreSearch: true });
     const update = fetch(e.request).then((res) => {
